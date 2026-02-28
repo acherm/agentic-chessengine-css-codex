@@ -1,0 +1,43 @@
+:root {
+  --search-depth: 3;
+  --blunder-probability: 0.015;
+  --eval-noise-cp: 12;
+  --mobility-weight: 2.8;
+  --tempo-bonus: 12;
+  --check-bonus: 25;
+  --mate-score: 100000;
+
+  --value-pawn: 100;
+  --value-knight: 325;
+  --value-bishop: 335;
+  --value-rook: 505;
+  --value-queen: 910;
+  --value-king: 0;
+}
+
+[piece="P"] { --bonus: var(--value-pawn); }
+[piece="N"] { --bonus: var(--value-knight); }
+[piece="B"] { --bonus: var(--value-bishop); }
+[piece="R"] { --bonus: var(--value-rook); }
+[piece="Q"] { --bonus: var(--value-queen); }
+[piece="K"] { --bonus: var(--value-king); }
+
+[piece="P"][advanced="true"] { --bonus: 12; }
+[piece="P"][passed="true"] { --bonus: 35; }
+[piece="P"][isolated="true"] { --bonus: -18; }
+[piece="P"][doubled="true"] { --bonus: -16; }
+[piece="P"][near-center="true"] { --bonus: 6; }
+
+[piece="N"][center="true"] { --bonus: 30; }
+[piece="N"][edge="true"] { --bonus: -30; }
+[piece="N"][developed="false"] { --bonus: -24; }
+
+[piece="B"][developed="false"] { --bonus: -20; }
+[piece="B"][near-center="true"] { --bonus: 14; }
+[piece="B"][king-ring="true"] { --bonus: 10; }
+
+[piece="R"][advanced="true"] { --bonus: 12; }
+[piece="R"][king-ring="true"] { --bonus: 10; }
+
+[piece="Q"][advanced="true"] { --bonus: -4; }
+[piece="Q"][king-ring="true"] { --bonus: 18; }

@@ -1,0 +1,37 @@
+:root {
+  --search-depth: 1;
+  --blunder-probability: 0.35;
+  --eval-noise-cp: 180;
+  --mobility-weight: 1.0;
+  --tempo-bonus: 6;
+  --check-bonus: 8;
+  --mate-score: 100000;
+
+  --value-pawn: 100;
+  --value-knight: 300;
+  --value-bishop: 310;
+  --value-rook: 500;
+  --value-queen: 900;
+  --value-king: 0;
+}
+
+[piece="P"] { --bonus: var(--value-pawn); }
+[piece="N"] { --bonus: var(--value-knight); }
+[piece="B"] { --bonus: var(--value-bishop); }
+[piece="R"] { --bonus: var(--value-rook); }
+[piece="Q"] { --bonus: var(--value-queen); }
+[piece="K"] { --bonus: var(--value-king); }
+
+[piece="P"][advanced="true"] { --bonus: 4; }
+[piece="P"][passed="true"] { --bonus: 10; }
+[piece="P"][isolated="true"] { --bonus: -8; }
+[piece="P"][doubled="true"] { --bonus: -8; }
+
+[piece="N"][center="true"] { --bonus: 10; }
+[piece="N"][edge="true"] { --bonus: -15; }
+[piece="B"][developed="false"] { --bonus: -12; }
+[piece="N"][developed="false"] { --bonus: -12; }
+
+[piece="Q"][advanced="true"] { --bonus: -10; }
+[piece="R"][file="a"] { --bonus: -4; }
+[piece="R"][file="h"] { --bonus: -4; }

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "CSS-Novice",
+    "cmd": "{python} scripts/css_engine.py --style styles/novice.css",
+    "rating": 900
+  },
+  {
+    "name": "CSS-Club",
+    "cmd": "{python} scripts/css_engine.py --style styles/club.css",
+    "rating": 1300
+  },
+  {
+    "name": "CSS-Expert",
+    "cmd": "{python} scripts/css_engine.py --style styles/expert.css",
+    "rating": 1750
+  }
+]

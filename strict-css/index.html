@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strict CSS Chess Engine</title>
+    <link rel="stylesheet" href="engine.css" />
+  </head>
+  <body>
+    <form class="machine">
+      <!-- State machine (no JS): one checked radio = one board state -->
+      <input type="radio" name="state" id="s0" checked />
+
+      <input type="radio" name="state" id="s1_e4" />
+      <input type="radio" name="state" id="s1_d4" />
+      <input type="radio" name="state" id="s1_nf3" />
+      <input type="radio" name="state" id="s1_c4" />
+
+      <input type="radio" name="state" id="s2_e4_c5" />
+      <input type="radio" name="state" id="s2_d4_nf6" />
+      <input type="radio" name="state" id="s2_nf3_d5" />
+      <input type="radio" name="state" id="s2_c4_e5" />
+
+      <input type="radio" name="state" id="s3_e4_c5_nf3" />
+      <input type="radio" name="state" id="s3_e4_c5_d4" />
+      <input type="radio" name="state" id="s3_e4_c5_nc3" />
+      <input type="radio" name="state" id="s3_d4_nf6_c4" />
+      <input type="radio" name="state" id="s3_d4_nf6_nf3" />
+      <input type="radio" name="state" id="s3_nf3_d5_d4" />
+      <input type="radio" name="state" id="s3_nf3_d5_g3" />
+      <input type="radio" name="state" id="s3_c4_e5_nc3" />
+      <input type="radio" name="state" id="s3_c4_e5_g3" />
+
+      <input type="radio" name="state" id="s4_sicilian_kan" />
+      <input type="radio" name="state" id="s4_open_sicilian" />
+      <input type="radio" name="state" id="s4_closed_sicilian" />
+      <input type="radio" name="state" id="s4_qid_setup" />
+      <input type="radio" name="state" id="s4_kings_indian_setup" />
+      <input type="radio" name="state" id="s4_reti_main" />
+      <input type="radio" name="state" id="s4_reti_c6" />
+      <input type="radio" name="state" id="s4_english_four_knights" />
+      <input type="radio" name="state" id="s4_english_fianchetto" />
+
+      <main class="app">
+        <header>
+          <h1>Strict CSS Chess Engine</h1>
+          <p>
+            No JavaScript. No Python. Engine behavior is encoded in CSS selectors
+            and custom properties.
+          </p>
+        </header>
+
+        <section class="status">
+          <p><strong>State:</strong> <span class="state-value"></span></p>
+          <p><strong>Turn:</strong> <span class="turn-value"></span></p>
+          <p><strong>Engine Move:</strong> <span class="engine-value"></span></p>
+          <p><strong>Static Eval:</strong> <span class="eval-value"></span></p>
+          <p><strong>FEN:</strong> <span class="fen-value"></span></p>
+        </section>
+
+        <section class="panel white-panel">
+          <h2>White Move Choices</h2>
+          <div class="moves">
+            <label class="move when-s0" for="s1_e4">1. e4</label>
+            <label class="move when-s0" for="s1_d4">1. d4</label>
+            <label class="move when-s0" for="s1_nf3">1. Nf3</label>
+            <label class="move when-s0" for="s1_c4">1. c4</label>
+
+            <label class="move when-s2_e4_c5" for="s3_e4_c5_nf3">2. Nf3</label>
+            <label class="move when-s2_e4_c5" for="s3_e4_c5_d4">2. d4</label>
+            <label class="move when-s2_e4_c5" for="s3_e4_c5_nc3">2. Nc3</label>
+
+            <label class="move when-s2_d4_nf6" for="s3_d4_nf6_c4">2. c4</label>
+            <label class="move when-s2_d4_nf6" for="s3_d4_nf6_nf3">2. Nf3</label>
+
+            <label class="move when-s2_nf3_d5" for="s3_nf3_d5_d4">2. d4</label>
+            <label class="move when-s2_nf3_d5" for="s3_nf3_d5_g3">2. g3</label>
+
+            <label class="move when-s2_c4_e5" for="s3_c4_e5_nc3">2. Nc3</label>
+            <label class="move when-s2_c4_e5" for="s3_c4_e5_g3">2. g3</label>
+          </div>
+        </section>
+
+        <section class="panel black-panel">
+          <h2>CSS Engine Reply</h2>
+          <p class="hint">Press to apply the engine reply for this state:</p>
+          <div class="moves">
+            <label class="move when-s1_e4" for="s2_e4_c5">... c5</label>
+            <label class="move when-s1_d4" for="s2_d4_nf6">... Nf6</label>
+            <label class="move when-s1_nf3" for="s2_nf3_d5">... d5</label>
+            <label class="move when-s1_c4" for="s2_c4_e5">... e5</label>
+
+            <label class="move when-s3_e4_c5_nf3" for="s4_sicilian_kan">... d6</label>
+            <label class="move when-s3_e4_c5_d4" for="s4_open_sicilian">... cxd4</label>
+            <label class="move when-s3_e4_c5_nc3" for="s4_closed_sicilian">... Nc6</label>
+
+            <label class="move when-s3_d4_nf6_c4" for="s4_qid_setup">... e6</label>
+            <label class="move when-s3_d4_nf6_nf3" for="s4_kings_indian_setup">... g6</label>
+
+            <label class="move when-s3_nf3_d5_d4" for="s4_reti_main">... Nf6</label>
+            <label class="move when-s3_nf3_d5_g3" for="s4_reti_c6">... c6</label>
+
+            <label class="move when-s3_c4_e5_nc3" for="s4_english_four_knights">... Nf6</label>
+            <label class="move when-s3_c4_e5_g3" for="s4_english_fianchetto">... Nf6</label>
+          </div>
+        </section>
+
+        <section class="panel terminal-panel">
+          <h2>Book Line Reached</h2>
+          <p class="result-value"></p>
+          <div class="moves">
+            <label class="move reset" for="s0">Restart From Initial Position</label>
+          </div>
+        </section>
+
+        <footer>
+          <p>
+            This is a finite-state opening-book engine. It is strict CSS but not
+            a full chess search engine.
+          </p>
+        </footer>
+      </main>
+    </form>
+  </body>
+</html>
