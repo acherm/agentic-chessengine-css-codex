@@ -7,15 +7,33 @@ This repository contains a chess engine whose evaluation function is authored in
 If you want a strict HTML+CSS-only implementation (no Python, no JavaScript), use:
 
 - [/Users/mathieuacher/SANDBOX/chess-css-codex/strict-css/index.html](/Users/mathieuacher/SANDBOX/chess-css-codex/strict-css/index.html)
+- [/Users/mathieuacher/SANDBOX/chess-css-codex/strict-css/pseudo-legal.html](/Users/mathieuacher/SANDBOX/chess-css-codex/strict-css/pseudo-legal.html)
+- [/Users/mathieuacher/SANDBOX/chess-css-codex/strict-css/stateful-game.html](/Users/mathieuacher/SANDBOX/chess-css-codex/strict-css/stateful-game.html)
 - [/Users/mathieuacher/SANDBOX/chess-css-codex/strict-css/README.md](/Users/mathieuacher/SANDBOX/chess-css-codex/strict-css/README.md)
 
-That variant is a finite-state opening-book engine and intentionally does not use any runtime code.
+That variant is a larger finite-state engine emulation (v2, 6-ply book horizon) and intentionally does not use any runtime code.
+
+It also includes:
+
+- a strict CSS board-first pseudo-legal/play lab with a quick-play UI, real chess-piece squares, occupancy-aware move masks, and a roulette-style random move picker;
+- a strict CSS stateful playable game graph where each click commits a full board/status transition.
 
 ## What is “pure CSS” here?
 
 - Chess strength/tuning rules are written in `styles/*.css`.
 - Engine I/O and search are provided by a thin Python UCI runtime.
 - You can create stronger/weaker engines by editing only CSS files.
+
+## Full Search Engine Core
+
+The runtime engine implements:
+
+- Iterative deepening alpha-beta search
+- Quiescence search (captures/promotions/check evasions)
+- Transposition table (`Hash` UCI option)
+- Killer and history heuristics for move ordering
+- Principal variation output in UCI `info` lines
+- `Clear Hash` UCI option
 
 ## Quick start
 

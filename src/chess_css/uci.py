@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import shlex
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import chess
@@ -34,12 +34,23 @@ class UciEngine:
         self.style = compile_style(style_path)
         self.searcher = Searcher(self.style)
         self.forced_depth = forced_depth
+        self.hash_mb = 64
+        self.searcher.set_hash_size_mb(self.hash_mb)
 
     def reload_style(self, style_path: str) -> None:
         path = Path(style_path).expanduser().resolve()
         self.style_path = path
         self.style = compile_style(path)
         self.searcher = Searcher(self.style)
+        self.searcher.set_hash_size_mb(self.hash_mb)
+
+    def _rebuild_searcher(self) -> None:
+        self.searcher = Searcher(self.style)
+        self.searcher.set_hash_size_mb(self.hash_mb)
+
+    def _set_tuning(self, **kwargs: float | int) -> None:
+        self.style = replace(self.style, tuning=replace(self.style.tuning, **kwargs))
+        self._rebuild_searcher()
 
     def handle_command(self, line: str) -> bool:
         line = line.strip()
@@ -49,12 +60,14 @@ class UciEngine:
         if line == "uci":
             self._send(f"id name {ENGINE_NAME}")
             self._send(f"id author {ENGINE_AUTHOR}")
-            self._send(f"option name Depth type spin default {self.style.tuning.search_depth} min 1 max 8")
+            self._send(f"option name Depth type spin default {self.style.tuning.search_depth} min 1 max 32")
             self._send(f"option name Style type string default {self.style_path}")
             self._send(
                 f"option name BlunderProbability type spin default {int(self.style.tuning.blunder_probability * 100)} min 0 max 100"
             )
             self._send(f"option name EvalNoise type spin default {int(self.style.tuning.eval_noise_cp)} min 0 max 500")
+            self._send(f"option name Hash type spin default {self.hash_mb} min 1 max 1024")
+            self._send("option name Clear Hash type button")
             self._send("uciok")
             return True
 
@@ -64,6 +77,7 @@ class UciEngine:
 
         if line == "ucinewgame":
             self.board = chess.Board()
+            self.searcher.clear_tables()
             return True
 
         if line.startswith("setoption"):
@@ -77,8 +91,9 @@ class UciEngine:
         if line.startswith("go"):
             settings = self._parse_go(line)
             result = self._search(settings)
+            pv_text = " ".join(move.uci() for move in result.pv) if result.pv else result.best_move.uci()
             self._send(
-                f"info depth {result.depth} score cp {result.score_cp} nodes {result.nodes} time {result.elapsed_ms} pv {result.best_move.uci()}"
+                f"info depth {result.depth} score cp {result.score_cp} nodes {result.nodes} time {result.elapsed_ms} pv {pv_text}"
             )
             self._send(f"bestmove {result.best_move.uci()}")
             return True
@@ -96,6 +111,7 @@ class UciEngine:
         tokens = shlex.split(line)
         if "name" not in tokens:
             return
+
         try:
             name_index = tokens.index("name") + 1
             if "value" in tokens:
@@ -127,22 +143,7 @@ class UciEngine:
         if normalized == "blunderprobability" and value:
             try:
                 percent = max(0.0, min(100.0, float(value)))
-                self.searcher.style = self.searcher.style.__class__(
-                    path=self.searcher.style.path,
-                    variables=self.searcher.style.variables,
-                    rules=self.searcher.style.rules,
-                    tuning=self.searcher.style.tuning.__class__(
-                        search_depth=self.searcher.style.tuning.search_depth,
-                        blunder_probability=percent / 100.0,
-                        eval_noise_cp=self.searcher.style.tuning.eval_noise_cp,
-                        mobility_weight=self.searcher.style.tuning.mobility_weight,
-                        tempo_bonus=self.searcher.style.tuning.tempo_bonus,
-                        check_bonus=self.searcher.style.tuning.check_bonus,
-                        mate_score=self.searcher.style.tuning.mate_score,
-                        draw_score=self.searcher.style.tuning.draw_score,
-                        random_seed=self.searcher.style.tuning.random_seed,
-                    ),
-                )
+                self._set_tuning(blunder_probability=percent / 100.0)
             except ValueError:
                 pass
             return
@@ -150,24 +151,21 @@ class UciEngine:
         if normalized == "evalnoise" and value:
             try:
                 noise = max(0.0, float(value))
-                self.searcher.style = self.searcher.style.__class__(
-                    path=self.searcher.style.path,
-                    variables=self.searcher.style.variables,
-                    rules=self.searcher.style.rules,
-                    tuning=self.searcher.style.tuning.__class__(
-                        search_depth=self.searcher.style.tuning.search_depth,
-                        blunder_probability=self.searcher.style.tuning.blunder_probability,
-                        eval_noise_cp=noise,
-                        mobility_weight=self.searcher.style.tuning.mobility_weight,
-                        tempo_bonus=self.searcher.style.tuning.tempo_bonus,
-                        check_bonus=self.searcher.style.tuning.check_bonus,
-                        mate_score=self.searcher.style.tuning.mate_score,
-                        draw_score=self.searcher.style.tuning.draw_score,
-                        random_seed=self.searcher.style.tuning.random_seed,
-                    ),
-                )
+                self._set_tuning(eval_noise_cp=noise)
             except ValueError:
                 pass
+            return
+
+        if normalized == "hash" and value:
+            try:
+                self.hash_mb = max(1, min(1024, int(value)))
+                self.searcher.set_hash_size_mb(self.hash_mb)
+            except ValueError:
+                pass
+            return
+
+        if normalized == "clear hash":
+            self.searcher.clear_tables()
 
     def _handle_position(self, line: str) -> None:
         tokens = line.split()

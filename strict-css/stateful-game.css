@@ -1,0 +1,1474 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: "Trebuchet MS", "Segoe UI", sans-serif; color: #172016; background: linear-gradient(135deg, #e8f0db, #d7e7c5 45%, #bfd3a3); }
+.machine > input { position: fixed; left: -9999px; }
+.app { max-width: 1060px; margin: 1rem auto; padding: 1rem; border: 2px solid #4b6237; border-radius: 14px; background: rgba(250, 252, 246, 0.96); box-shadow: 0 10px 28px rgba(30, 46, 24, 0.14); }
+header h1 { margin: 0; }
+header p { margin: 0.45rem 0 0; }
+.toolbar { margin-top: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+button { padding: 0.5rem 0.75rem; border: 1px solid #58713f; border-radius: 8px; background: #dbe8c8; font-weight: 700; cursor: pointer; }
+button:hover { background: #cfe0b5; }
+.hint { margin: 0; color: #2d3f23; font-size: 0.92rem; }
+.infos, .boards, .movesets { margin-top: 0.85rem; }
+.info, .board, .moves { display: none; }
+.info { padding: 0.7rem; border: 1px solid #8ba876; border-radius: 10px; background: #edf5e1; }
+.info p { margin: 0.2rem 0; }
+.board { border: 2px solid #4b6237; border-radius: 10px; overflow: hidden; }
+.board { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.sq { position: relative; min-height: 62px; border: 1px solid rgba(26,38,18,0.22); }
+.sq.light { background: #efe3c6; }
+.sq.dark { background: #c9af75; }
+.coord { position: absolute; left: 4px; bottom: 2px; font-size: 0.66rem; color: rgba(18, 23, 14, 0.75); }
+.piece { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; font-family: "Segoe UI Symbol", "Noto Sans Symbols", serif; text-shadow: 0 1px 0 rgba(255,255,255,0.4); }
+.moves { padding: 0.75rem; border: 1px solid #8ba876; border-radius: 10px; background: #edf5e1; }
+.moves h2 { margin: 0; font-size: 1rem; }
+.buttons { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.buttons label { padding: 0.4rem 0.62rem; border: 1px solid #58713f; border-radius: 8px; background: #dce8cb; font-weight: 700; cursor: pointer; }
+.buttons label:hover { background: #cfe0b5; }
+footer { margin-top: 0.9rem; font-size: 0.9rem; color: #33472a; }
+
+#st_0:checked ~ .app .info-0,
+#st_0:checked ~ .app .moves-0 { display: block; }
+#st_0:checked ~ .app .board-0 { display: grid; }
+#st_1:checked ~ .app .info-1,
+#st_1:checked ~ .app .moves-1 { display: block; }
+#st_1:checked ~ .app .board-1 { display: grid; }
+#st_2:checked ~ .app .info-2,
+#st_2:checked ~ .app .moves-2 { display: block; }
+#st_2:checked ~ .app .board-2 { display: grid; }
+#st_3:checked ~ .app .info-3,
+#st_3:checked ~ .app .moves-3 { display: block; }
+#st_3:checked ~ .app .board-3 { display: grid; }
+#st_4:checked ~ .app .info-4,
+#st_4:checked ~ .app .moves-4 { display: block; }
+#st_4:checked ~ .app .board-4 { display: grid; }
+#st_5:checked ~ .app .info-5,
+#st_5:checked ~ .app .moves-5 { display: block; }
+#st_5:checked ~ .app .board-5 { display: grid; }
+#st_6:checked ~ .app .info-6,
+#st_6:checked ~ .app .moves-6 { display: block; }
+#st_6:checked ~ .app .board-6 { display: grid; }
+#st_7:checked ~ .app .info-7,
+#st_7:checked ~ .app .moves-7 { display: block; }
+#st_7:checked ~ .app .board-7 { display: grid; }
+#st_8:checked ~ .app .info-8,
+#st_8:checked ~ .app .moves-8 { display: block; }
+#st_8:checked ~ .app .board-8 { display: grid; }
+#st_9:checked ~ .app .info-9,
+#st_9:checked ~ .app .moves-9 { display: block; }
+#st_9:checked ~ .app .board-9 { display: grid; }
+#st_10:checked ~ .app .info-10,
+#st_10:checked ~ .app .moves-10 { display: block; }
+#st_10:checked ~ .app .board-10 { display: grid; }
+#st_11:checked ~ .app .info-11,
+#st_11:checked ~ .app .moves-11 { display: block; }
+#st_11:checked ~ .app .board-11 { display: grid; }
+#st_12:checked ~ .app .info-12,
+#st_12:checked ~ .app .moves-12 { display: block; }
+#st_12:checked ~ .app .board-12 { display: grid; }
+#st_13:checked ~ .app .info-13,
+#st_13:checked ~ .app .moves-13 { display: block; }
+#st_13:checked ~ .app .board-13 { display: grid; }
+#st_14:checked ~ .app .info-14,
+#st_14:checked ~ .app .moves-14 { display: block; }
+#st_14:checked ~ .app .board-14 { display: grid; }
+#st_15:checked ~ .app .info-15,
+#st_15:checked ~ .app .moves-15 { display: block; }
+#st_15:checked ~ .app .board-15 { display: grid; }
+#st_16:checked ~ .app .info-16,
+#st_16:checked ~ .app .moves-16 { display: block; }
+#st_16:checked ~ .app .board-16 { display: grid; }
+#st_17:checked ~ .app .info-17,
+#st_17:checked ~ .app .moves-17 { display: block; }
+#st_17:checked ~ .app .board-17 { display: grid; }
+#st_18:checked ~ .app .info-18,
+#st_18:checked ~ .app .moves-18 { display: block; }
+#st_18:checked ~ .app .board-18 { display: grid; }
+#st_19:checked ~ .app .info-19,
+#st_19:checked ~ .app .moves-19 { display: block; }
+#st_19:checked ~ .app .board-19 { display: grid; }
+#st_20:checked ~ .app .info-20,
+#st_20:checked ~ .app .moves-20 { display: block; }
+#st_20:checked ~ .app .board-20 { display: grid; }
+#st_21:checked ~ .app .info-21,
+#st_21:checked ~ .app .moves-21 { display: block; }
+#st_21:checked ~ .app .board-21 { display: grid; }
+#st_22:checked ~ .app .info-22,
+#st_22:checked ~ .app .moves-22 { display: block; }
+#st_22:checked ~ .app .board-22 { display: grid; }
+#st_23:checked ~ .app .info-23,
+#st_23:checked ~ .app .moves-23 { display: block; }
+#st_23:checked ~ .app .board-23 { display: grid; }
+#st_24:checked ~ .app .info-24,
+#st_24:checked ~ .app .moves-24 { display: block; }
+#st_24:checked ~ .app .board-24 { display: grid; }
+#st_25:checked ~ .app .info-25,
+#st_25:checked ~ .app .moves-25 { display: block; }
+#st_25:checked ~ .app .board-25 { display: grid; }
+#st_26:checked ~ .app .info-26,
+#st_26:checked ~ .app .moves-26 { display: block; }
+#st_26:checked ~ .app .board-26 { display: grid; }
+#st_27:checked ~ .app .info-27,
+#st_27:checked ~ .app .moves-27 { display: block; }
+#st_27:checked ~ .app .board-27 { display: grid; }
+#st_28:checked ~ .app .info-28,
+#st_28:checked ~ .app .moves-28 { display: block; }
+#st_28:checked ~ .app .board-28 { display: grid; }
+#st_29:checked ~ .app .info-29,
+#st_29:checked ~ .app .moves-29 { display: block; }
+#st_29:checked ~ .app .board-29 { display: grid; }
+#st_30:checked ~ .app .info-30,
+#st_30:checked ~ .app .moves-30 { display: block; }
+#st_30:checked ~ .app .board-30 { display: grid; }
+#st_31:checked ~ .app .info-31,
+#st_31:checked ~ .app .moves-31 { display: block; }
+#st_31:checked ~ .app .board-31 { display: grid; }
+#st_32:checked ~ .app .info-32,
+#st_32:checked ~ .app .moves-32 { display: block; }
+#st_32:checked ~ .app .board-32 { display: grid; }
+#st_33:checked ~ .app .info-33,
+#st_33:checked ~ .app .moves-33 { display: block; }
+#st_33:checked ~ .app .board-33 { display: grid; }
+#st_34:checked ~ .app .info-34,
+#st_34:checked ~ .app .moves-34 { display: block; }
+#st_34:checked ~ .app .board-34 { display: grid; }
+#st_35:checked ~ .app .info-35,
+#st_35:checked ~ .app .moves-35 { display: block; }
+#st_35:checked ~ .app .board-35 { display: grid; }
+#st_36:checked ~ .app .info-36,
+#st_36:checked ~ .app .moves-36 { display: block; }
+#st_36:checked ~ .app .board-36 { display: grid; }
+#st_37:checked ~ .app .info-37,
+#st_37:checked ~ .app .moves-37 { display: block; }
+#st_37:checked ~ .app .board-37 { display: grid; }
+#st_38:checked ~ .app .info-38,
+#st_38:checked ~ .app .moves-38 { display: block; }
+#st_38:checked ~ .app .board-38 { display: grid; }
+#st_39:checked ~ .app .info-39,
+#st_39:checked ~ .app .moves-39 { display: block; }
+#st_39:checked ~ .app .board-39 { display: grid; }
+#st_40:checked ~ .app .info-40,
+#st_40:checked ~ .app .moves-40 { display: block; }
+#st_40:checked ~ .app .board-40 { display: grid; }
+#st_41:checked ~ .app .info-41,
+#st_41:checked ~ .app .moves-41 { display: block; }
+#st_41:checked ~ .app .board-41 { display: grid; }
+#st_42:checked ~ .app .info-42,
+#st_42:checked ~ .app .moves-42 { display: block; }
+#st_42:checked ~ .app .board-42 { display: grid; }
+#st_43:checked ~ .app .info-43,
+#st_43:checked ~ .app .moves-43 { display: block; }
+#st_43:checked ~ .app .board-43 { display: grid; }
+#st_44:checked ~ .app .info-44,
+#st_44:checked ~ .app .moves-44 { display: block; }
+#st_44:checked ~ .app .board-44 { display: grid; }
+#st_45:checked ~ .app .info-45,
+#st_45:checked ~ .app .moves-45 { display: block; }
+#st_45:checked ~ .app .board-45 { display: grid; }
+#st_46:checked ~ .app .info-46,
+#st_46:checked ~ .app .moves-46 { display: block; }
+#st_46:checked ~ .app .board-46 { display: grid; }
+#st_47:checked ~ .app .info-47,
+#st_47:checked ~ .app .moves-47 { display: block; }
+#st_47:checked ~ .app .board-47 { display: grid; }
+#st_48:checked ~ .app .info-48,
+#st_48:checked ~ .app .moves-48 { display: block; }
+#st_48:checked ~ .app .board-48 { display: grid; }
+#st_49:checked ~ .app .info-49,
+#st_49:checked ~ .app .moves-49 { display: block; }
+#st_49:checked ~ .app .board-49 { display: grid; }
+#st_50:checked ~ .app .info-50,
+#st_50:checked ~ .app .moves-50 { display: block; }
+#st_50:checked ~ .app .board-50 { display: grid; }
+#st_51:checked ~ .app .info-51,
+#st_51:checked ~ .app .moves-51 { display: block; }
+#st_51:checked ~ .app .board-51 { display: grid; }
+#st_52:checked ~ .app .info-52,
+#st_52:checked ~ .app .moves-52 { display: block; }
+#st_52:checked ~ .app .board-52 { display: grid; }
+#st_53:checked ~ .app .info-53,
+#st_53:checked ~ .app .moves-53 { display: block; }
+#st_53:checked ~ .app .board-53 { display: grid; }
+#st_54:checked ~ .app .info-54,
+#st_54:checked ~ .app .moves-54 { display: block; }
+#st_54:checked ~ .app .board-54 { display: grid; }
+#st_55:checked ~ .app .info-55,
+#st_55:checked ~ .app .moves-55 { display: block; }
+#st_55:checked ~ .app .board-55 { display: grid; }
+#st_56:checked ~ .app .info-56,
+#st_56:checked ~ .app .moves-56 { display: block; }
+#st_56:checked ~ .app .board-56 { display: grid; }
+#st_57:checked ~ .app .info-57,
+#st_57:checked ~ .app .moves-57 { display: block; }
+#st_57:checked ~ .app .board-57 { display: grid; }
+#st_58:checked ~ .app .info-58,
+#st_58:checked ~ .app .moves-58 { display: block; }
+#st_58:checked ~ .app .board-58 { display: grid; }
+#st_59:checked ~ .app .info-59,
+#st_59:checked ~ .app .moves-59 { display: block; }
+#st_59:checked ~ .app .board-59 { display: grid; }
+#st_60:checked ~ .app .info-60,
+#st_60:checked ~ .app .moves-60 { display: block; }
+#st_60:checked ~ .app .board-60 { display: grid; }
+#st_61:checked ~ .app .info-61,
+#st_61:checked ~ .app .moves-61 { display: block; }
+#st_61:checked ~ .app .board-61 { display: grid; }
+#st_62:checked ~ .app .info-62,
+#st_62:checked ~ .app .moves-62 { display: block; }
+#st_62:checked ~ .app .board-62 { display: grid; }
+#st_63:checked ~ .app .info-63,
+#st_63:checked ~ .app .moves-63 { display: block; }
+#st_63:checked ~ .app .board-63 { display: grid; }
+#st_64:checked ~ .app .info-64,
+#st_64:checked ~ .app .moves-64 { display: block; }
+#st_64:checked ~ .app .board-64 { display: grid; }
+#st_65:checked ~ .app .info-65,
+#st_65:checked ~ .app .moves-65 { display: block; }
+#st_65:checked ~ .app .board-65 { display: grid; }
+#st_66:checked ~ .app .info-66,
+#st_66:checked ~ .app .moves-66 { display: block; }
+#st_66:checked ~ .app .board-66 { display: grid; }
+#st_67:checked ~ .app .info-67,
+#st_67:checked ~ .app .moves-67 { display: block; }
+#st_67:checked ~ .app .board-67 { display: grid; }
+#st_68:checked ~ .app .info-68,
+#st_68:checked ~ .app .moves-68 { display: block; }
+#st_68:checked ~ .app .board-68 { display: grid; }
+#st_69:checked ~ .app .info-69,
+#st_69:checked ~ .app .moves-69 { display: block; }
+#st_69:checked ~ .app .board-69 { display: grid; }
+#st_70:checked ~ .app .info-70,
+#st_70:checked ~ .app .moves-70 { display: block; }
+#st_70:checked ~ .app .board-70 { display: grid; }
+#st_71:checked ~ .app .info-71,
+#st_71:checked ~ .app .moves-71 { display: block; }
+#st_71:checked ~ .app .board-71 { display: grid; }
+#st_72:checked ~ .app .info-72,
+#st_72:checked ~ .app .moves-72 { display: block; }
+#st_72:checked ~ .app .board-72 { display: grid; }
+#st_73:checked ~ .app .info-73,
+#st_73:checked ~ .app .moves-73 { display: block; }
+#st_73:checked ~ .app .board-73 { display: grid; }
+#st_74:checked ~ .app .info-74,
+#st_74:checked ~ .app .moves-74 { display: block; }
+#st_74:checked ~ .app .board-74 { display: grid; }
+#st_75:checked ~ .app .info-75,
+#st_75:checked ~ .app .moves-75 { display: block; }
+#st_75:checked ~ .app .board-75 { display: grid; }
+#st_76:checked ~ .app .info-76,
+#st_76:checked ~ .app .moves-76 { display: block; }
+#st_76:checked ~ .app .board-76 { display: grid; }
+#st_77:checked ~ .app .info-77,
+#st_77:checked ~ .app .moves-77 { display: block; }
+#st_77:checked ~ .app .board-77 { display: grid; }
+#st_78:checked ~ .app .info-78,
+#st_78:checked ~ .app .moves-78 { display: block; }
+#st_78:checked ~ .app .board-78 { display: grid; }
+#st_79:checked ~ .app .info-79,
+#st_79:checked ~ .app .moves-79 { display: block; }
+#st_79:checked ~ .app .board-79 { display: grid; }
+#st_80:checked ~ .app .info-80,
+#st_80:checked ~ .app .moves-80 { display: block; }
+#st_80:checked ~ .app .board-80 { display: grid; }
+#st_81:checked ~ .app .info-81,
+#st_81:checked ~ .app .moves-81 { display: block; }
+#st_81:checked ~ .app .board-81 { display: grid; }
+#st_82:checked ~ .app .info-82,
+#st_82:checked ~ .app .moves-82 { display: block; }
+#st_82:checked ~ .app .board-82 { display: grid; }
+#st_83:checked ~ .app .info-83,
+#st_83:checked ~ .app .moves-83 { display: block; }
+#st_83:checked ~ .app .board-83 { display: grid; }
+#st_84:checked ~ .app .info-84,
+#st_84:checked ~ .app .moves-84 { display: block; }
+#st_84:checked ~ .app .board-84 { display: grid; }
+#st_85:checked ~ .app .info-85,
+#st_85:checked ~ .app .moves-85 { display: block; }
+#st_85:checked ~ .app .board-85 { display: grid; }
+#st_86:checked ~ .app .info-86,
+#st_86:checked ~ .app .moves-86 { display: block; }
+#st_86:checked ~ .app .board-86 { display: grid; }
+#st_87:checked ~ .app .info-87,
+#st_87:checked ~ .app .moves-87 { display: block; }
+#st_87:checked ~ .app .board-87 { display: grid; }
+#st_88:checked ~ .app .info-88,
+#st_88:checked ~ .app .moves-88 { display: block; }
+#st_88:checked ~ .app .board-88 { display: grid; }
+#st_89:checked ~ .app .info-89,
+#st_89:checked ~ .app .moves-89 { display: block; }
+#st_89:checked ~ .app .board-89 { display: grid; }
+#st_90:checked ~ .app .info-90,
+#st_90:checked ~ .app .moves-90 { display: block; }
+#st_90:checked ~ .app .board-90 { display: grid; }
+#st_91:checked ~ .app .info-91,
+#st_91:checked ~ .app .moves-91 { display: block; }
+#st_91:checked ~ .app .board-91 { display: grid; }
+#st_92:checked ~ .app .info-92,
+#st_92:checked ~ .app .moves-92 { display: block; }
+#st_92:checked ~ .app .board-92 { display: grid; }
+#st_93:checked ~ .app .info-93,
+#st_93:checked ~ .app .moves-93 { display: block; }
+#st_93:checked ~ .app .board-93 { display: grid; }
+#st_94:checked ~ .app .info-94,
+#st_94:checked ~ .app .moves-94 { display: block; }
+#st_94:checked ~ .app .board-94 { display: grid; }
+#st_95:checked ~ .app .info-95,
+#st_95:checked ~ .app .moves-95 { display: block; }
+#st_95:checked ~ .app .board-95 { display: grid; }
+#st_96:checked ~ .app .info-96,
+#st_96:checked ~ .app .moves-96 { display: block; }
+#st_96:checked ~ .app .board-96 { display: grid; }
+#st_97:checked ~ .app .info-97,
+#st_97:checked ~ .app .moves-97 { display: block; }
+#st_97:checked ~ .app .board-97 { display: grid; }
+#st_98:checked ~ .app .info-98,
+#st_98:checked ~ .app .moves-98 { display: block; }
+#st_98:checked ~ .app .board-98 { display: grid; }
+#st_99:checked ~ .app .info-99,
+#st_99:checked ~ .app .moves-99 { display: block; }
+#st_99:checked ~ .app .board-99 { display: grid; }
+#st_100:checked ~ .app .info-100,
+#st_100:checked ~ .app .moves-100 { display: block; }
+#st_100:checked ~ .app .board-100 { display: grid; }
+#st_101:checked ~ .app .info-101,
+#st_101:checked ~ .app .moves-101 { display: block; }
+#st_101:checked ~ .app .board-101 { display: grid; }
+#st_102:checked ~ .app .info-102,
+#st_102:checked ~ .app .moves-102 { display: block; }
+#st_102:checked ~ .app .board-102 { display: grid; }
+#st_103:checked ~ .app .info-103,
+#st_103:checked ~ .app .moves-103 { display: block; }
+#st_103:checked ~ .app .board-103 { display: grid; }
+#st_104:checked ~ .app .info-104,
+#st_104:checked ~ .app .moves-104 { display: block; }
+#st_104:checked ~ .app .board-104 { display: grid; }
+#st_105:checked ~ .app .info-105,
+#st_105:checked ~ .app .moves-105 { display: block; }
+#st_105:checked ~ .app .board-105 { display: grid; }
+#st_106:checked ~ .app .info-106,
+#st_106:checked ~ .app .moves-106 { display: block; }
+#st_106:checked ~ .app .board-106 { display: grid; }
+#st_107:checked ~ .app .info-107,
+#st_107:checked ~ .app .moves-107 { display: block; }
+#st_107:checked ~ .app .board-107 { display: grid; }
+#st_108:checked ~ .app .info-108,
+#st_108:checked ~ .app .moves-108 { display: block; }
+#st_108:checked ~ .app .board-108 { display: grid; }
+#st_109:checked ~ .app .info-109,
+#st_109:checked ~ .app .moves-109 { display: block; }
+#st_109:checked ~ .app .board-109 { display: grid; }
+#st_110:checked ~ .app .info-110,
+#st_110:checked ~ .app .moves-110 { display: block; }
+#st_110:checked ~ .app .board-110 { display: grid; }
+#st_111:checked ~ .app .info-111,
+#st_111:checked ~ .app .moves-111 { display: block; }
+#st_111:checked ~ .app .board-111 { display: grid; }
+#st_112:checked ~ .app .info-112,
+#st_112:checked ~ .app .moves-112 { display: block; }
+#st_112:checked ~ .app .board-112 { display: grid; }
+#st_113:checked ~ .app .info-113,
+#st_113:checked ~ .app .moves-113 { display: block; }
+#st_113:checked ~ .app .board-113 { display: grid; }
+#st_114:checked ~ .app .info-114,
+#st_114:checked ~ .app .moves-114 { display: block; }
+#st_114:checked ~ .app .board-114 { display: grid; }
+#st_115:checked ~ .app .info-115,
+#st_115:checked ~ .app .moves-115 { display: block; }
+#st_115:checked ~ .app .board-115 { display: grid; }
+#st_116:checked ~ .app .info-116,
+#st_116:checked ~ .app .moves-116 { display: block; }
+#st_116:checked ~ .app .board-116 { display: grid; }
+#st_117:checked ~ .app .info-117,
+#st_117:checked ~ .app .moves-117 { display: block; }
+#st_117:checked ~ .app .board-117 { display: grid; }
+#st_118:checked ~ .app .info-118,
+#st_118:checked ~ .app .moves-118 { display: block; }
+#st_118:checked ~ .app .board-118 { display: grid; }
+#st_119:checked ~ .app .info-119,
+#st_119:checked ~ .app .moves-119 { display: block; }
+#st_119:checked ~ .app .board-119 { display: grid; }
+#st_120:checked ~ .app .info-120,
+#st_120:checked ~ .app .moves-120 { display: block; }
+#st_120:checked ~ .app .board-120 { display: grid; }
+#st_121:checked ~ .app .info-121,
+#st_121:checked ~ .app .moves-121 { display: block; }
+#st_121:checked ~ .app .board-121 { display: grid; }
+#st_122:checked ~ .app .info-122,
+#st_122:checked ~ .app .moves-122 { display: block; }
+#st_122:checked ~ .app .board-122 { display: grid; }
+#st_123:checked ~ .app .info-123,
+#st_123:checked ~ .app .moves-123 { display: block; }
+#st_123:checked ~ .app .board-123 { display: grid; }
+#st_124:checked ~ .app .info-124,
+#st_124:checked ~ .app .moves-124 { display: block; }
+#st_124:checked ~ .app .board-124 { display: grid; }
+#st_125:checked ~ .app .info-125,
+#st_125:checked ~ .app .moves-125 { display: block; }
+#st_125:checked ~ .app .board-125 { display: grid; }
+#st_126:checked ~ .app .info-126,
+#st_126:checked ~ .app .moves-126 { display: block; }
+#st_126:checked ~ .app .board-126 { display: grid; }
+#st_127:checked ~ .app .info-127,
+#st_127:checked ~ .app .moves-127 { display: block; }
+#st_127:checked ~ .app .board-127 { display: grid; }
+#st_128:checked ~ .app .info-128,
+#st_128:checked ~ .app .moves-128 { display: block; }
+#st_128:checked ~ .app .board-128 { display: grid; }
+#st_129:checked ~ .app .info-129,
+#st_129:checked ~ .app .moves-129 { display: block; }
+#st_129:checked ~ .app .board-129 { display: grid; }
+#st_130:checked ~ .app .info-130,
+#st_130:checked ~ .app .moves-130 { display: block; }
+#st_130:checked ~ .app .board-130 { display: grid; }
+#st_131:checked ~ .app .info-131,
+#st_131:checked ~ .app .moves-131 { display: block; }
+#st_131:checked ~ .app .board-131 { display: grid; }
+#st_132:checked ~ .app .info-132,
+#st_132:checked ~ .app .moves-132 { display: block; }
+#st_132:checked ~ .app .board-132 { display: grid; }
+#st_133:checked ~ .app .info-133,
+#st_133:checked ~ .app .moves-133 { display: block; }
+#st_133:checked ~ .app .board-133 { display: grid; }
+#st_134:checked ~ .app .info-134,
+#st_134:checked ~ .app .moves-134 { display: block; }
+#st_134:checked ~ .app .board-134 { display: grid; }
+#st_135:checked ~ .app .info-135,
+#st_135:checked ~ .app .moves-135 { display: block; }
+#st_135:checked ~ .app .board-135 { display: grid; }
+#st_136:checked ~ .app .info-136,
+#st_136:checked ~ .app .moves-136 { display: block; }
+#st_136:checked ~ .app .board-136 { display: grid; }
+#st_137:checked ~ .app .info-137,
+#st_137:checked ~ .app .moves-137 { display: block; }
+#st_137:checked ~ .app .board-137 { display: grid; }
+#st_138:checked ~ .app .info-138,
+#st_138:checked ~ .app .moves-138 { display: block; }
+#st_138:checked ~ .app .board-138 { display: grid; }
+#st_139:checked ~ .app .info-139,
+#st_139:checked ~ .app .moves-139 { display: block; }
+#st_139:checked ~ .app .board-139 { display: grid; }
+#st_140:checked ~ .app .info-140,
+#st_140:checked ~ .app .moves-140 { display: block; }
+#st_140:checked ~ .app .board-140 { display: grid; }
+#st_141:checked ~ .app .info-141,
+#st_141:checked ~ .app .moves-141 { display: block; }
+#st_141:checked ~ .app .board-141 { display: grid; }
+#st_142:checked ~ .app .info-142,
+#st_142:checked ~ .app .moves-142 { display: block; }
+#st_142:checked ~ .app .board-142 { display: grid; }
+#st_143:checked ~ .app .info-143,
+#st_143:checked ~ .app .moves-143 { display: block; }
+#st_143:checked ~ .app .board-143 { display: grid; }
+#st_144:checked ~ .app .info-144,
+#st_144:checked ~ .app .moves-144 { display: block; }
+#st_144:checked ~ .app .board-144 { display: grid; }
+#st_145:checked ~ .app .info-145,
+#st_145:checked ~ .app .moves-145 { display: block; }
+#st_145:checked ~ .app .board-145 { display: grid; }
+#st_146:checked ~ .app .info-146,
+#st_146:checked ~ .app .moves-146 { display: block; }
+#st_146:checked ~ .app .board-146 { display: grid; }
+#st_147:checked ~ .app .info-147,
+#st_147:checked ~ .app .moves-147 { display: block; }
+#st_147:checked ~ .app .board-147 { display: grid; }
+#st_148:checked ~ .app .info-148,
+#st_148:checked ~ .app .moves-148 { display: block; }
+#st_148:checked ~ .app .board-148 { display: grid; }
+#st_149:checked ~ .app .info-149,
+#st_149:checked ~ .app .moves-149 { display: block; }
+#st_149:checked ~ .app .board-149 { display: grid; }
+#st_150:checked ~ .app .info-150,
+#st_150:checked ~ .app .moves-150 { display: block; }
+#st_150:checked ~ .app .board-150 { display: grid; }
+#st_151:checked ~ .app .info-151,
+#st_151:checked ~ .app .moves-151 { display: block; }
+#st_151:checked ~ .app .board-151 { display: grid; }
+#st_152:checked ~ .app .info-152,
+#st_152:checked ~ .app .moves-152 { display: block; }
+#st_152:checked ~ .app .board-152 { display: grid; }
+#st_153:checked ~ .app .info-153,
+#st_153:checked ~ .app .moves-153 { display: block; }
+#st_153:checked ~ .app .board-153 { display: grid; }
+#st_154:checked ~ .app .info-154,
+#st_154:checked ~ .app .moves-154 { display: block; }
+#st_154:checked ~ .app .board-154 { display: grid; }
+#st_155:checked ~ .app .info-155,
+#st_155:checked ~ .app .moves-155 { display: block; }
+#st_155:checked ~ .app .board-155 { display: grid; }
+#st_156:checked ~ .app .info-156,
+#st_156:checked ~ .app .moves-156 { display: block; }
+#st_156:checked ~ .app .board-156 { display: grid; }
+#st_157:checked ~ .app .info-157,
+#st_157:checked ~ .app .moves-157 { display: block; }
+#st_157:checked ~ .app .board-157 { display: grid; }
+#st_158:checked ~ .app .info-158,
+#st_158:checked ~ .app .moves-158 { display: block; }
+#st_158:checked ~ .app .board-158 { display: grid; }
+#st_159:checked ~ .app .info-159,
+#st_159:checked ~ .app .moves-159 { display: block; }
+#st_159:checked ~ .app .board-159 { display: grid; }
+#st_160:checked ~ .app .info-160,
+#st_160:checked ~ .app .moves-160 { display: block; }
+#st_160:checked ~ .app .board-160 { display: grid; }
+#st_161:checked ~ .app .info-161,
+#st_161:checked ~ .app .moves-161 { display: block; }
+#st_161:checked ~ .app .board-161 { display: grid; }
+#st_162:checked ~ .app .info-162,
+#st_162:checked ~ .app .moves-162 { display: block; }
+#st_162:checked ~ .app .board-162 { display: grid; }
+#st_163:checked ~ .app .info-163,
+#st_163:checked ~ .app .moves-163 { display: block; }
+#st_163:checked ~ .app .board-163 { display: grid; }
+#st_164:checked ~ .app .info-164,
+#st_164:checked ~ .app .moves-164 { display: block; }
+#st_164:checked ~ .app .board-164 { display: grid; }
+#st_165:checked ~ .app .info-165,
+#st_165:checked ~ .app .moves-165 { display: block; }
+#st_165:checked ~ .app .board-165 { display: grid; }
+#st_166:checked ~ .app .info-166,
+#st_166:checked ~ .app .moves-166 { display: block; }
+#st_166:checked ~ .app .board-166 { display: grid; }
+#st_167:checked ~ .app .info-167,
+#st_167:checked ~ .app .moves-167 { display: block; }
+#st_167:checked ~ .app .board-167 { display: grid; }
+#st_168:checked ~ .app .info-168,
+#st_168:checked ~ .app .moves-168 { display: block; }
+#st_168:checked ~ .app .board-168 { display: grid; }
+#st_169:checked ~ .app .info-169,
+#st_169:checked ~ .app .moves-169 { display: block; }
+#st_169:checked ~ .app .board-169 { display: grid; }
+#st_170:checked ~ .app .info-170,
+#st_170:checked ~ .app .moves-170 { display: block; }
+#st_170:checked ~ .app .board-170 { display: grid; }
+#st_171:checked ~ .app .info-171,
+#st_171:checked ~ .app .moves-171 { display: block; }
+#st_171:checked ~ .app .board-171 { display: grid; }
+#st_172:checked ~ .app .info-172,
+#st_172:checked ~ .app .moves-172 { display: block; }
+#st_172:checked ~ .app .board-172 { display: grid; }
+#st_173:checked ~ .app .info-173,
+#st_173:checked ~ .app .moves-173 { display: block; }
+#st_173:checked ~ .app .board-173 { display: grid; }
+#st_174:checked ~ .app .info-174,
+#st_174:checked ~ .app .moves-174 { display: block; }
+#st_174:checked ~ .app .board-174 { display: grid; }
+#st_175:checked ~ .app .info-175,
+#st_175:checked ~ .app .moves-175 { display: block; }
+#st_175:checked ~ .app .board-175 { display: grid; }
+#st_176:checked ~ .app .info-176,
+#st_176:checked ~ .app .moves-176 { display: block; }
+#st_176:checked ~ .app .board-176 { display: grid; }
+#st_177:checked ~ .app .info-177,
+#st_177:checked ~ .app .moves-177 { display: block; }
+#st_177:checked ~ .app .board-177 { display: grid; }
+#st_178:checked ~ .app .info-178,
+#st_178:checked ~ .app .moves-178 { display: block; }
+#st_178:checked ~ .app .board-178 { display: grid; }
+#st_179:checked ~ .app .info-179,
+#st_179:checked ~ .app .moves-179 { display: block; }
+#st_179:checked ~ .app .board-179 { display: grid; }
+#st_180:checked ~ .app .info-180,
+#st_180:checked ~ .app .moves-180 { display: block; }
+#st_180:checked ~ .app .board-180 { display: grid; }
+#st_181:checked ~ .app .info-181,
+#st_181:checked ~ .app .moves-181 { display: block; }
+#st_181:checked ~ .app .board-181 { display: grid; }
+#st_182:checked ~ .app .info-182,
+#st_182:checked ~ .app .moves-182 { display: block; }
+#st_182:checked ~ .app .board-182 { display: grid; }
+#st_183:checked ~ .app .info-183,
+#st_183:checked ~ .app .moves-183 { display: block; }
+#st_183:checked ~ .app .board-183 { display: grid; }
+#st_184:checked ~ .app .info-184,
+#st_184:checked ~ .app .moves-184 { display: block; }
+#st_184:checked ~ .app .board-184 { display: grid; }
+#st_185:checked ~ .app .info-185,
+#st_185:checked ~ .app .moves-185 { display: block; }
+#st_185:checked ~ .app .board-185 { display: grid; }
+#st_186:checked ~ .app .info-186,
+#st_186:checked ~ .app .moves-186 { display: block; }
+#st_186:checked ~ .app .board-186 { display: grid; }
+#st_187:checked ~ .app .info-187,
+#st_187:checked ~ .app .moves-187 { display: block; }
+#st_187:checked ~ .app .board-187 { display: grid; }
+#st_188:checked ~ .app .info-188,
+#st_188:checked ~ .app .moves-188 { display: block; }
+#st_188:checked ~ .app .board-188 { display: grid; }
+#st_189:checked ~ .app .info-189,
+#st_189:checked ~ .app .moves-189 { display: block; }
+#st_189:checked ~ .app .board-189 { display: grid; }
+#st_190:checked ~ .app .info-190,
+#st_190:checked ~ .app .moves-190 { display: block; }
+#st_190:checked ~ .app .board-190 { display: grid; }
+#st_191:checked ~ .app .info-191,
+#st_191:checked ~ .app .moves-191 { display: block; }
+#st_191:checked ~ .app .board-191 { display: grid; }
+#st_192:checked ~ .app .info-192,
+#st_192:checked ~ .app .moves-192 { display: block; }
+#st_192:checked ~ .app .board-192 { display: grid; }
+#st_193:checked ~ .app .info-193,
+#st_193:checked ~ .app .moves-193 { display: block; }
+#st_193:checked ~ .app .board-193 { display: grid; }
+#st_194:checked ~ .app .info-194,
+#st_194:checked ~ .app .moves-194 { display: block; }
+#st_194:checked ~ .app .board-194 { display: grid; }
+#st_195:checked ~ .app .info-195,
+#st_195:checked ~ .app .moves-195 { display: block; }
+#st_195:checked ~ .app .board-195 { display: grid; }
+#st_196:checked ~ .app .info-196,
+#st_196:checked ~ .app .moves-196 { display: block; }
+#st_196:checked ~ .app .board-196 { display: grid; }
+#st_197:checked ~ .app .info-197,
+#st_197:checked ~ .app .moves-197 { display: block; }
+#st_197:checked ~ .app .board-197 { display: grid; }
+#st_198:checked ~ .app .info-198,
+#st_198:checked ~ .app .moves-198 { display: block; }
+#st_198:checked ~ .app .board-198 { display: grid; }
+#st_199:checked ~ .app .info-199,
+#st_199:checked ~ .app .moves-199 { display: block; }
+#st_199:checked ~ .app .board-199 { display: grid; }
+#st_200:checked ~ .app .info-200,
+#st_200:checked ~ .app .moves-200 { display: block; }
+#st_200:checked ~ .app .board-200 { display: grid; }
+#st_201:checked ~ .app .info-201,
+#st_201:checked ~ .app .moves-201 { display: block; }
+#st_201:checked ~ .app .board-201 { display: grid; }
+#st_202:checked ~ .app .info-202,
+#st_202:checked ~ .app .moves-202 { display: block; }
+#st_202:checked ~ .app .board-202 { display: grid; }
+#st_203:checked ~ .app .info-203,
+#st_203:checked ~ .app .moves-203 { display: block; }
+#st_203:checked ~ .app .board-203 { display: grid; }
+#st_204:checked ~ .app .info-204,
+#st_204:checked ~ .app .moves-204 { display: block; }
+#st_204:checked ~ .app .board-204 { display: grid; }
+#st_205:checked ~ .app .info-205,
+#st_205:checked ~ .app .moves-205 { display: block; }
+#st_205:checked ~ .app .board-205 { display: grid; }
+#st_206:checked ~ .app .info-206,
+#st_206:checked ~ .app .moves-206 { display: block; }
+#st_206:checked ~ .app .board-206 { display: grid; }
+#st_207:checked ~ .app .info-207,
+#st_207:checked ~ .app .moves-207 { display: block; }
+#st_207:checked ~ .app .board-207 { display: grid; }
+#st_208:checked ~ .app .info-208,
+#st_208:checked ~ .app .moves-208 { display: block; }
+#st_208:checked ~ .app .board-208 { display: grid; }
+#st_209:checked ~ .app .info-209,
+#st_209:checked ~ .app .moves-209 { display: block; }
+#st_209:checked ~ .app .board-209 { display: grid; }
+#st_210:checked ~ .app .info-210,
+#st_210:checked ~ .app .moves-210 { display: block; }
+#st_210:checked ~ .app .board-210 { display: grid; }
+#st_211:checked ~ .app .info-211,
+#st_211:checked ~ .app .moves-211 { display: block; }
+#st_211:checked ~ .app .board-211 { display: grid; }
+#st_212:checked ~ .app .info-212,
+#st_212:checked ~ .app .moves-212 { display: block; }
+#st_212:checked ~ .app .board-212 { display: grid; }
+#st_213:checked ~ .app .info-213,
+#st_213:checked ~ .app .moves-213 { display: block; }
+#st_213:checked ~ .app .board-213 { display: grid; }
+#st_214:checked ~ .app .info-214,
+#st_214:checked ~ .app .moves-214 { display: block; }
+#st_214:checked ~ .app .board-214 { display: grid; }
+#st_215:checked ~ .app .info-215,
+#st_215:checked ~ .app .moves-215 { display: block; }
+#st_215:checked ~ .app .board-215 { display: grid; }
+#st_216:checked ~ .app .info-216,
+#st_216:checked ~ .app .moves-216 { display: block; }
+#st_216:checked ~ .app .board-216 { display: grid; }
+#st_217:checked ~ .app .info-217,
+#st_217:checked ~ .app .moves-217 { display: block; }
+#st_217:checked ~ .app .board-217 { display: grid; }
+#st_218:checked ~ .app .info-218,
+#st_218:checked ~ .app .moves-218 { display: block; }
+#st_218:checked ~ .app .board-218 { display: grid; }
+#st_219:checked ~ .app .info-219,
+#st_219:checked ~ .app .moves-219 { display: block; }
+#st_219:checked ~ .app .board-219 { display: grid; }
+#st_220:checked ~ .app .info-220,
+#st_220:checked ~ .app .moves-220 { display: block; }
+#st_220:checked ~ .app .board-220 { display: grid; }
+#st_221:checked ~ .app .info-221,
+#st_221:checked ~ .app .moves-221 { display: block; }
+#st_221:checked ~ .app .board-221 { display: grid; }
+#st_222:checked ~ .app .info-222,
+#st_222:checked ~ .app .moves-222 { display: block; }
+#st_222:checked ~ .app .board-222 { display: grid; }
+#st_223:checked ~ .app .info-223,
+#st_223:checked ~ .app .moves-223 { display: block; }
+#st_223:checked ~ .app .board-223 { display: grid; }
+#st_224:checked ~ .app .info-224,
+#st_224:checked ~ .app .moves-224 { display: block; }
+#st_224:checked ~ .app .board-224 { display: grid; }
+#st_225:checked ~ .app .info-225,
+#st_225:checked ~ .app .moves-225 { display: block; }
+#st_225:checked ~ .app .board-225 { display: grid; }
+#st_226:checked ~ .app .info-226,
+#st_226:checked ~ .app .moves-226 { display: block; }
+#st_226:checked ~ .app .board-226 { display: grid; }
+#st_227:checked ~ .app .info-227,
+#st_227:checked ~ .app .moves-227 { display: block; }
+#st_227:checked ~ .app .board-227 { display: grid; }
+#st_228:checked ~ .app .info-228,
+#st_228:checked ~ .app .moves-228 { display: block; }
+#st_228:checked ~ .app .board-228 { display: grid; }
+#st_229:checked ~ .app .info-229,
+#st_229:checked ~ .app .moves-229 { display: block; }
+#st_229:checked ~ .app .board-229 { display: grid; }
+#st_230:checked ~ .app .info-230,
+#st_230:checked ~ .app .moves-230 { display: block; }
+#st_230:checked ~ .app .board-230 { display: grid; }
+#st_231:checked ~ .app .info-231,
+#st_231:checked ~ .app .moves-231 { display: block; }
+#st_231:checked ~ .app .board-231 { display: grid; }
+#st_232:checked ~ .app .info-232,
+#st_232:checked ~ .app .moves-232 { display: block; }
+#st_232:checked ~ .app .board-232 { display: grid; }
+#st_233:checked ~ .app .info-233,
+#st_233:checked ~ .app .moves-233 { display: block; }
+#st_233:checked ~ .app .board-233 { display: grid; }
+#st_234:checked ~ .app .info-234,
+#st_234:checked ~ .app .moves-234 { display: block; }
+#st_234:checked ~ .app .board-234 { display: grid; }
+#st_235:checked ~ .app .info-235,
+#st_235:checked ~ .app .moves-235 { display: block; }
+#st_235:checked ~ .app .board-235 { display: grid; }
+#st_236:checked ~ .app .info-236,
+#st_236:checked ~ .app .moves-236 { display: block; }
+#st_236:checked ~ .app .board-236 { display: grid; }
+#st_237:checked ~ .app .info-237,
+#st_237:checked ~ .app .moves-237 { display: block; }
+#st_237:checked ~ .app .board-237 { display: grid; }
+#st_238:checked ~ .app .info-238,
+#st_238:checked ~ .app .moves-238 { display: block; }
+#st_238:checked ~ .app .board-238 { display: grid; }
+#st_239:checked ~ .app .info-239,
+#st_239:checked ~ .app .moves-239 { display: block; }
+#st_239:checked ~ .app .board-239 { display: grid; }
+#st_240:checked ~ .app .info-240,
+#st_240:checked ~ .app .moves-240 { display: block; }
+#st_240:checked ~ .app .board-240 { display: grid; }
+#st_241:checked ~ .app .info-241,
+#st_241:checked ~ .app .moves-241 { display: block; }
+#st_241:checked ~ .app .board-241 { display: grid; }
+#st_242:checked ~ .app .info-242,
+#st_242:checked ~ .app .moves-242 { display: block; }
+#st_242:checked ~ .app .board-242 { display: grid; }
+#st_243:checked ~ .app .info-243,
+#st_243:checked ~ .app .moves-243 { display: block; }
+#st_243:checked ~ .app .board-243 { display: grid; }
+#st_244:checked ~ .app .info-244,
+#st_244:checked ~ .app .moves-244 { display: block; }
+#st_244:checked ~ .app .board-244 { display: grid; }
+#st_245:checked ~ .app .info-245,
+#st_245:checked ~ .app .moves-245 { display: block; }
+#st_245:checked ~ .app .board-245 { display: grid; }
+#st_246:checked ~ .app .info-246,
+#st_246:checked ~ .app .moves-246 { display: block; }
+#st_246:checked ~ .app .board-246 { display: grid; }
+#st_247:checked ~ .app .info-247,
+#st_247:checked ~ .app .moves-247 { display: block; }
+#st_247:checked ~ .app .board-247 { display: grid; }
+#st_248:checked ~ .app .info-248,
+#st_248:checked ~ .app .moves-248 { display: block; }
+#st_248:checked ~ .app .board-248 { display: grid; }
+#st_249:checked ~ .app .info-249,
+#st_249:checked ~ .app .moves-249 { display: block; }
+#st_249:checked ~ .app .board-249 { display: grid; }
+#st_250:checked ~ .app .info-250,
+#st_250:checked ~ .app .moves-250 { display: block; }
+#st_250:checked ~ .app .board-250 { display: grid; }
+#st_251:checked ~ .app .info-251,
+#st_251:checked ~ .app .moves-251 { display: block; }
+#st_251:checked ~ .app .board-251 { display: grid; }
+#st_252:checked ~ .app .info-252,
+#st_252:checked ~ .app .moves-252 { display: block; }
+#st_252:checked ~ .app .board-252 { display: grid; }
+#st_253:checked ~ .app .info-253,
+#st_253:checked ~ .app .moves-253 { display: block; }
+#st_253:checked ~ .app .board-253 { display: grid; }
+#st_254:checked ~ .app .info-254,
+#st_254:checked ~ .app .moves-254 { display: block; }
+#st_254:checked ~ .app .board-254 { display: grid; }
+#st_255:checked ~ .app .info-255,
+#st_255:checked ~ .app .moves-255 { display: block; }
+#st_255:checked ~ .app .board-255 { display: grid; }
+#st_256:checked ~ .app .info-256,
+#st_256:checked ~ .app .moves-256 { display: block; }
+#st_256:checked ~ .app .board-256 { display: grid; }
+#st_257:checked ~ .app .info-257,
+#st_257:checked ~ .app .moves-257 { display: block; }
+#st_257:checked ~ .app .board-257 { display: grid; }
+#st_258:checked ~ .app .info-258,
+#st_258:checked ~ .app .moves-258 { display: block; }
+#st_258:checked ~ .app .board-258 { display: grid; }
+#st_259:checked ~ .app .info-259,
+#st_259:checked ~ .app .moves-259 { display: block; }
+#st_259:checked ~ .app .board-259 { display: grid; }
+#st_260:checked ~ .app .info-260,
+#st_260:checked ~ .app .moves-260 { display: block; }
+#st_260:checked ~ .app .board-260 { display: grid; }
+#st_261:checked ~ .app .info-261,
+#st_261:checked ~ .app .moves-261 { display: block; }
+#st_261:checked ~ .app .board-261 { display: grid; }
+#st_262:checked ~ .app .info-262,
+#st_262:checked ~ .app .moves-262 { display: block; }
+#st_262:checked ~ .app .board-262 { display: grid; }
+#st_263:checked ~ .app .info-263,
+#st_263:checked ~ .app .moves-263 { display: block; }
+#st_263:checked ~ .app .board-263 { display: grid; }
+#st_264:checked ~ .app .info-264,
+#st_264:checked ~ .app .moves-264 { display: block; }
+#st_264:checked ~ .app .board-264 { display: grid; }
+#st_265:checked ~ .app .info-265,
+#st_265:checked ~ .app .moves-265 { display: block; }
+#st_265:checked ~ .app .board-265 { display: grid; }
+#st_266:checked ~ .app .info-266,
+#st_266:checked ~ .app .moves-266 { display: block; }
+#st_266:checked ~ .app .board-266 { display: grid; }
+#st_267:checked ~ .app .info-267,
+#st_267:checked ~ .app .moves-267 { display: block; }
+#st_267:checked ~ .app .board-267 { display: grid; }
+#st_268:checked ~ .app .info-268,
+#st_268:checked ~ .app .moves-268 { display: block; }
+#st_268:checked ~ .app .board-268 { display: grid; }
+#st_269:checked ~ .app .info-269,
+#st_269:checked ~ .app .moves-269 { display: block; }
+#st_269:checked ~ .app .board-269 { display: grid; }
+#st_270:checked ~ .app .info-270,
+#st_270:checked ~ .app .moves-270 { display: block; }
+#st_270:checked ~ .app .board-270 { display: grid; }
+#st_271:checked ~ .app .info-271,
+#st_271:checked ~ .app .moves-271 { display: block; }
+#st_271:checked ~ .app .board-271 { display: grid; }
+#st_272:checked ~ .app .info-272,
+#st_272:checked ~ .app .moves-272 { display: block; }
+#st_272:checked ~ .app .board-272 { display: grid; }
+#st_273:checked ~ .app .info-273,
+#st_273:checked ~ .app .moves-273 { display: block; }
+#st_273:checked ~ .app .board-273 { display: grid; }
+#st_274:checked ~ .app .info-274,
+#st_274:checked ~ .app .moves-274 { display: block; }
+#st_274:checked ~ .app .board-274 { display: grid; }
+#st_275:checked ~ .app .info-275,
+#st_275:checked ~ .app .moves-275 { display: block; }
+#st_275:checked ~ .app .board-275 { display: grid; }
+#st_276:checked ~ .app .info-276,
+#st_276:checked ~ .app .moves-276 { display: block; }
+#st_276:checked ~ .app .board-276 { display: grid; }
+#st_277:checked ~ .app .info-277,
+#st_277:checked ~ .app .moves-277 { display: block; }
+#st_277:checked ~ .app .board-277 { display: grid; }
+#st_278:checked ~ .app .info-278,
+#st_278:checked ~ .app .moves-278 { display: block; }
+#st_278:checked ~ .app .board-278 { display: grid; }
+#st_279:checked ~ .app .info-279,
+#st_279:checked ~ .app .moves-279 { display: block; }
+#st_279:checked ~ .app .board-279 { display: grid; }
+#st_280:checked ~ .app .info-280,
+#st_280:checked ~ .app .moves-280 { display: block; }
+#st_280:checked ~ .app .board-280 { display: grid; }
+#st_281:checked ~ .app .info-281,
+#st_281:checked ~ .app .moves-281 { display: block; }
+#st_281:checked ~ .app .board-281 { display: grid; }
+#st_282:checked ~ .app .info-282,
+#st_282:checked ~ .app .moves-282 { display: block; }
+#st_282:checked ~ .app .board-282 { display: grid; }
+#st_283:checked ~ .app .info-283,
+#st_283:checked ~ .app .moves-283 { display: block; }
+#st_283:checked ~ .app .board-283 { display: grid; }
+#st_284:checked ~ .app .info-284,
+#st_284:checked ~ .app .moves-284 { display: block; }
+#st_284:checked ~ .app .board-284 { display: grid; }
+#st_285:checked ~ .app .info-285,
+#st_285:checked ~ .app .moves-285 { display: block; }
+#st_285:checked ~ .app .board-285 { display: grid; }
+#st_286:checked ~ .app .info-286,
+#st_286:checked ~ .app .moves-286 { display: block; }
+#st_286:checked ~ .app .board-286 { display: grid; }
+#st_287:checked ~ .app .info-287,
+#st_287:checked ~ .app .moves-287 { display: block; }
+#st_287:checked ~ .app .board-287 { display: grid; }
+#st_288:checked ~ .app .info-288,
+#st_288:checked ~ .app .moves-288 { display: block; }
+#st_288:checked ~ .app .board-288 { display: grid; }
+#st_289:checked ~ .app .info-289,
+#st_289:checked ~ .app .moves-289 { display: block; }
+#st_289:checked ~ .app .board-289 { display: grid; }
+#st_290:checked ~ .app .info-290,
+#st_290:checked ~ .app .moves-290 { display: block; }
+#st_290:checked ~ .app .board-290 { display: grid; }
+#st_291:checked ~ .app .info-291,
+#st_291:checked ~ .app .moves-291 { display: block; }
+#st_291:checked ~ .app .board-291 { display: grid; }
+#st_292:checked ~ .app .info-292,
+#st_292:checked ~ .app .moves-292 { display: block; }
+#st_292:checked ~ .app .board-292 { display: grid; }
+#st_293:checked ~ .app .info-293,
+#st_293:checked ~ .app .moves-293 { display: block; }
+#st_293:checked ~ .app .board-293 { display: grid; }
+#st_294:checked ~ .app .info-294,
+#st_294:checked ~ .app .moves-294 { display: block; }
+#st_294:checked ~ .app .board-294 { display: grid; }
+#st_295:checked ~ .app .info-295,
+#st_295:checked ~ .app .moves-295 { display: block; }
+#st_295:checked ~ .app .board-295 { display: grid; }
+#st_296:checked ~ .app .info-296,
+#st_296:checked ~ .app .moves-296 { display: block; }
+#st_296:checked ~ .app .board-296 { display: grid; }
+#st_297:checked ~ .app .info-297,
+#st_297:checked ~ .app .moves-297 { display: block; }
+#st_297:checked ~ .app .board-297 { display: grid; }
+#st_298:checked ~ .app .info-298,
+#st_298:checked ~ .app .moves-298 { display: block; }
+#st_298:checked ~ .app .board-298 { display: grid; }
+#st_299:checked ~ .app .info-299,
+#st_299:checked ~ .app .moves-299 { display: block; }
+#st_299:checked ~ .app .board-299 { display: grid; }
+#st_300:checked ~ .app .info-300,
+#st_300:checked ~ .app .moves-300 { display: block; }
+#st_300:checked ~ .app .board-300 { display: grid; }
+#st_301:checked ~ .app .info-301,
+#st_301:checked ~ .app .moves-301 { display: block; }
+#st_301:checked ~ .app .board-301 { display: grid; }
+#st_302:checked ~ .app .info-302,
+#st_302:checked ~ .app .moves-302 { display: block; }
+#st_302:checked ~ .app .board-302 { display: grid; }
+#st_303:checked ~ .app .info-303,
+#st_303:checked ~ .app .moves-303 { display: block; }
+#st_303:checked ~ .app .board-303 { display: grid; }
+#st_304:checked ~ .app .info-304,
+#st_304:checked ~ .app .moves-304 { display: block; }
+#st_304:checked ~ .app .board-304 { display: grid; }
+#st_305:checked ~ .app .info-305,
+#st_305:checked ~ .app .moves-305 { display: block; }
+#st_305:checked ~ .app .board-305 { display: grid; }
+#st_306:checked ~ .app .info-306,
+#st_306:checked ~ .app .moves-306 { display: block; }
+#st_306:checked ~ .app .board-306 { display: grid; }
+#st_307:checked ~ .app .info-307,
+#st_307:checked ~ .app .moves-307 { display: block; }
+#st_307:checked ~ .app .board-307 { display: grid; }
+#st_308:checked ~ .app .info-308,
+#st_308:checked ~ .app .moves-308 { display: block; }
+#st_308:checked ~ .app .board-308 { display: grid; }
+#st_309:checked ~ .app .info-309,
+#st_309:checked ~ .app .moves-309 { display: block; }
+#st_309:checked ~ .app .board-309 { display: grid; }
+#st_310:checked ~ .app .info-310,
+#st_310:checked ~ .app .moves-310 { display: block; }
+#st_310:checked ~ .app .board-310 { display: grid; }
+#st_311:checked ~ .app .info-311,
+#st_311:checked ~ .app .moves-311 { display: block; }
+#st_311:checked ~ .app .board-311 { display: grid; }
+#st_312:checked ~ .app .info-312,
+#st_312:checked ~ .app .moves-312 { display: block; }
+#st_312:checked ~ .app .board-312 { display: grid; }
+#st_313:checked ~ .app .info-313,
+#st_313:checked ~ .app .moves-313 { display: block; }
+#st_313:checked ~ .app .board-313 { display: grid; }
+#st_314:checked ~ .app .info-314,
+#st_314:checked ~ .app .moves-314 { display: block; }
+#st_314:checked ~ .app .board-314 { display: grid; }
+#st_315:checked ~ .app .info-315,
+#st_315:checked ~ .app .moves-315 { display: block; }
+#st_315:checked ~ .app .board-315 { display: grid; }
+#st_316:checked ~ .app .info-316,
+#st_316:checked ~ .app .moves-316 { display: block; }
+#st_316:checked ~ .app .board-316 { display: grid; }
+#st_317:checked ~ .app .info-317,
+#st_317:checked ~ .app .moves-317 { display: block; }
+#st_317:checked ~ .app .board-317 { display: grid; }
+#st_318:checked ~ .app .info-318,
+#st_318:checked ~ .app .moves-318 { display: block; }
+#st_318:checked ~ .app .board-318 { display: grid; }
+#st_319:checked ~ .app .info-319,
+#st_319:checked ~ .app .moves-319 { display: block; }
+#st_319:checked ~ .app .board-319 { display: grid; }
+#st_320:checked ~ .app .info-320,
+#st_320:checked ~ .app .moves-320 { display: block; }
+#st_320:checked ~ .app .board-320 { display: grid; }
+#st_321:checked ~ .app .info-321,
+#st_321:checked ~ .app .moves-321 { display: block; }
+#st_321:checked ~ .app .board-321 { display: grid; }
+#st_322:checked ~ .app .info-322,
+#st_322:checked ~ .app .moves-322 { display: block; }
+#st_322:checked ~ .app .board-322 { display: grid; }
+#st_323:checked ~ .app .info-323,
+#st_323:checked ~ .app .moves-323 { display: block; }
+#st_323:checked ~ .app .board-323 { display: grid; }
+#st_324:checked ~ .app .info-324,
+#st_324:checked ~ .app .moves-324 { display: block; }
+#st_324:checked ~ .app .board-324 { display: grid; }
+#st_325:checked ~ .app .info-325,
+#st_325:checked ~ .app .moves-325 { display: block; }
+#st_325:checked ~ .app .board-325 { display: grid; }
+#st_326:checked ~ .app .info-326,
+#st_326:checked ~ .app .moves-326 { display: block; }
+#st_326:checked ~ .app .board-326 { display: grid; }
+#st_327:checked ~ .app .info-327,
+#st_327:checked ~ .app .moves-327 { display: block; }
+#st_327:checked ~ .app .board-327 { display: grid; }
+#st_328:checked ~ .app .info-328,
+#st_328:checked ~ .app .moves-328 { display: block; }
+#st_328:checked ~ .app .board-328 { display: grid; }
+#st_329:checked ~ .app .info-329,
+#st_329:checked ~ .app .moves-329 { display: block; }
+#st_329:checked ~ .app .board-329 { display: grid; }
+#st_330:checked ~ .app .info-330,
+#st_330:checked ~ .app .moves-330 { display: block; }
+#st_330:checked ~ .app .board-330 { display: grid; }
+#st_331:checked ~ .app .info-331,
+#st_331:checked ~ .app .moves-331 { display: block; }
+#st_331:checked ~ .app .board-331 { display: grid; }
+#st_332:checked ~ .app .info-332,
+#st_332:checked ~ .app .moves-332 { display: block; }
+#st_332:checked ~ .app .board-332 { display: grid; }
+#st_333:checked ~ .app .info-333,
+#st_333:checked ~ .app .moves-333 { display: block; }
+#st_333:checked ~ .app .board-333 { display: grid; }
+#st_334:checked ~ .app .info-334,
+#st_334:checked ~ .app .moves-334 { display: block; }
+#st_334:checked ~ .app .board-334 { display: grid; }
+#st_335:checked ~ .app .info-335,
+#st_335:checked ~ .app .moves-335 { display: block; }
+#st_335:checked ~ .app .board-335 { display: grid; }
+#st_336:checked ~ .app .info-336,
+#st_336:checked ~ .app .moves-336 { display: block; }
+#st_336:checked ~ .app .board-336 { display: grid; }
+#st_337:checked ~ .app .info-337,
+#st_337:checked ~ .app .moves-337 { display: block; }
+#st_337:checked ~ .app .board-337 { display: grid; }
+#st_338:checked ~ .app .info-338,
+#st_338:checked ~ .app .moves-338 { display: block; }
+#st_338:checked ~ .app .board-338 { display: grid; }
+#st_339:checked ~ .app .info-339,
+#st_339:checked ~ .app .moves-339 { display: block; }
+#st_339:checked ~ .app .board-339 { display: grid; }
+#st_340:checked ~ .app .info-340,
+#st_340:checked ~ .app .moves-340 { display: block; }
+#st_340:checked ~ .app .board-340 { display: grid; }
+#st_341:checked ~ .app .info-341,
+#st_341:checked ~ .app .moves-341 { display: block; }
+#st_341:checked ~ .app .board-341 { display: grid; }
+#st_342:checked ~ .app .info-342,
+#st_342:checked ~ .app .moves-342 { display: block; }
+#st_342:checked ~ .app .board-342 { display: grid; }
+#st_343:checked ~ .app .info-343,
+#st_343:checked ~ .app .moves-343 { display: block; }
+#st_343:checked ~ .app .board-343 { display: grid; }
+#st_344:checked ~ .app .info-344,
+#st_344:checked ~ .app .moves-344 { display: block; }
+#st_344:checked ~ .app .board-344 { display: grid; }
+#st_345:checked ~ .app .info-345,
+#st_345:checked ~ .app .moves-345 { display: block; }
+#st_345:checked ~ .app .board-345 { display: grid; }
+#st_346:checked ~ .app .info-346,
+#st_346:checked ~ .app .moves-346 { display: block; }
+#st_346:checked ~ .app .board-346 { display: grid; }
+#st_347:checked ~ .app .info-347,
+#st_347:checked ~ .app .moves-347 { display: block; }
+#st_347:checked ~ .app .board-347 { display: grid; }
+#st_348:checked ~ .app .info-348,
+#st_348:checked ~ .app .moves-348 { display: block; }
+#st_348:checked ~ .app .board-348 { display: grid; }
+#st_349:checked ~ .app .info-349,
+#st_349:checked ~ .app .moves-349 { display: block; }
+#st_349:checked ~ .app .board-349 { display: grid; }
+#st_350:checked ~ .app .info-350,
+#st_350:checked ~ .app .moves-350 { display: block; }
+#st_350:checked ~ .app .board-350 { display: grid; }
+#st_351:checked ~ .app .info-351,
+#st_351:checked ~ .app .moves-351 { display: block; }
+#st_351:checked ~ .app .board-351 { display: grid; }
+#st_352:checked ~ .app .info-352,
+#st_352:checked ~ .app .moves-352 { display: block; }
+#st_352:checked ~ .app .board-352 { display: grid; }
+#st_353:checked ~ .app .info-353,
+#st_353:checked ~ .app .moves-353 { display: block; }
+#st_353:checked ~ .app .board-353 { display: grid; }
+#st_354:checked ~ .app .info-354,
+#st_354:checked ~ .app .moves-354 { display: block; }
+#st_354:checked ~ .app .board-354 { display: grid; }
+#st_355:checked ~ .app .info-355,
+#st_355:checked ~ .app .moves-355 { display: block; }
+#st_355:checked ~ .app .board-355 { display: grid; }
+#st_356:checked ~ .app .info-356,
+#st_356:checked ~ .app .moves-356 { display: block; }
+#st_356:checked ~ .app .board-356 { display: grid; }
+#st_357:checked ~ .app .info-357,
+#st_357:checked ~ .app .moves-357 { display: block; }
+#st_357:checked ~ .app .board-357 { display: grid; }
+#st_358:checked ~ .app .info-358,
+#st_358:checked ~ .app .moves-358 { display: block; }
+#st_358:checked ~ .app .board-358 { display: grid; }
+#st_359:checked ~ .app .info-359,
+#st_359:checked ~ .app .moves-359 { display: block; }
+#st_359:checked ~ .app .board-359 { display: grid; }
+#st_360:checked ~ .app .info-360,
+#st_360:checked ~ .app .moves-360 { display: block; }
+#st_360:checked ~ .app .board-360 { display: grid; }
+#st_361:checked ~ .app .info-361,
+#st_361:checked ~ .app .moves-361 { display: block; }
+#st_361:checked ~ .app .board-361 { display: grid; }
+#st_362:checked ~ .app .info-362,
+#st_362:checked ~ .app .moves-362 { display: block; }
+#st_362:checked ~ .app .board-362 { display: grid; }
+#st_363:checked ~ .app .info-363,
+#st_363:checked ~ .app .moves-363 { display: block; }
+#st_363:checked ~ .app .board-363 { display: grid; }
+#st_364:checked ~ .app .info-364,
+#st_364:checked ~ .app .moves-364 { display: block; }
+#st_364:checked ~ .app .board-364 { display: grid; }
+#st_365:checked ~ .app .info-365,
+#st_365:checked ~ .app .moves-365 { display: block; }
+#st_365:checked ~ .app .board-365 { display: grid; }
+#st_366:checked ~ .app .info-366,
+#st_366:checked ~ .app .moves-366 { display: block; }
+#st_366:checked ~ .app .board-366 { display: grid; }
+#st_367:checked ~ .app .info-367,
+#st_367:checked ~ .app .moves-367 { display: block; }
+#st_367:checked ~ .app .board-367 { display: grid; }
+#st_368:checked ~ .app .info-368,
+#st_368:checked ~ .app .moves-368 { display: block; }
+#st_368:checked ~ .app .board-368 { display: grid; }
+#st_369:checked ~ .app .info-369,
+#st_369:checked ~ .app .moves-369 { display: block; }
+#st_369:checked ~ .app .board-369 { display: grid; }
+#st_370:checked ~ .app .info-370,
+#st_370:checked ~ .app .moves-370 { display: block; }
+#st_370:checked ~ .app .board-370 { display: grid; }
+#st_371:checked ~ .app .info-371,
+#st_371:checked ~ .app .moves-371 { display: block; }
+#st_371:checked ~ .app .board-371 { display: grid; }
+#st_372:checked ~ .app .info-372,
+#st_372:checked ~ .app .moves-372 { display: block; }
+#st_372:checked ~ .app .board-372 { display: grid; }
+#st_373:checked ~ .app .info-373,
+#st_373:checked ~ .app .moves-373 { display: block; }
+#st_373:checked ~ .app .board-373 { display: grid; }
+#st_374:checked ~ .app .info-374,
+#st_374:checked ~ .app .moves-374 { display: block; }
+#st_374:checked ~ .app .board-374 { display: grid; }
+#st_375:checked ~ .app .info-375,
+#st_375:checked ~ .app .moves-375 { display: block; }
+#st_375:checked ~ .app .board-375 { display: grid; }
+#st_376:checked ~ .app .info-376,
+#st_376:checked ~ .app .moves-376 { display: block; }
+#st_376:checked ~ .app .board-376 { display: grid; }
+#st_377:checked ~ .app .info-377,
+#st_377:checked ~ .app .moves-377 { display: block; }
+#st_377:checked ~ .app .board-377 { display: grid; }
+#st_378:checked ~ .app .info-378,
+#st_378:checked ~ .app .moves-378 { display: block; }
+#st_378:checked ~ .app .board-378 { display: grid; }
+#st_379:checked ~ .app .info-379,
+#st_379:checked ~ .app .moves-379 { display: block; }
+#st_379:checked ~ .app .board-379 { display: grid; }
+#st_380:checked ~ .app .info-380,
+#st_380:checked ~ .app .moves-380 { display: block; }
+#st_380:checked ~ .app .board-380 { display: grid; }
+#st_381:checked ~ .app .info-381,
+#st_381:checked ~ .app .moves-381 { display: block; }
+#st_381:checked ~ .app .board-381 { display: grid; }
+#st_382:checked ~ .app .info-382,
+#st_382:checked ~ .app .moves-382 { display: block; }
+#st_382:checked ~ .app .board-382 { display: grid; }
+#st_383:checked ~ .app .info-383,
+#st_383:checked ~ .app .moves-383 { display: block; }
+#st_383:checked ~ .app .board-383 { display: grid; }
+#st_384:checked ~ .app .info-384,
+#st_384:checked ~ .app .moves-384 { display: block; }
+#st_384:checked ~ .app .board-384 { display: grid; }
+#st_385:checked ~ .app .info-385,
+#st_385:checked ~ .app .moves-385 { display: block; }
+#st_385:checked ~ .app .board-385 { display: grid; }
+#st_386:checked ~ .app .info-386,
+#st_386:checked ~ .app .moves-386 { display: block; }
+#st_386:checked ~ .app .board-386 { display: grid; }
+#st_387:checked ~ .app .info-387,
+#st_387:checked ~ .app .moves-387 { display: block; }
+#st_387:checked ~ .app .board-387 { display: grid; }
+#st_388:checked ~ .app .info-388,
+#st_388:checked ~ .app .moves-388 { display: block; }
+#st_388:checked ~ .app .board-388 { display: grid; }
+#st_389:checked ~ .app .info-389,
+#st_389:checked ~ .app .moves-389 { display: block; }
+#st_389:checked ~ .app .board-389 { display: grid; }
+#st_390:checked ~ .app .info-390,
+#st_390:checked ~ .app .moves-390 { display: block; }
+#st_390:checked ~ .app .board-390 { display: grid; }
+#st_391:checked ~ .app .info-391,
+#st_391:checked ~ .app .moves-391 { display: block; }
+#st_391:checked ~ .app .board-391 { display: grid; }
+#st_392:checked ~ .app .info-392,
+#st_392:checked ~ .app .moves-392 { display: block; }
+#st_392:checked ~ .app .board-392 { display: grid; }
+#st_393:checked ~ .app .info-393,
+#st_393:checked ~ .app .moves-393 { display: block; }
+#st_393:checked ~ .app .board-393 { display: grid; }
+#st_394:checked ~ .app .info-394,
+#st_394:checked ~ .app .moves-394 { display: block; }
+#st_394:checked ~ .app .board-394 { display: grid; }
+#st_395:checked ~ .app .info-395,
+#st_395:checked ~ .app .moves-395 { display: block; }
+#st_395:checked ~ .app .board-395 { display: grid; }
+#st_396:checked ~ .app .info-396,
+#st_396:checked ~ .app .moves-396 { display: block; }
+#st_396:checked ~ .app .board-396 { display: grid; }
+#st_397:checked ~ .app .info-397,
+#st_397:checked ~ .app .moves-397 { display: block; }
+#st_397:checked ~ .app .board-397 { display: grid; }
+#st_398:checked ~ .app .info-398,
+#st_398:checked ~ .app .moves-398 { display: block; }
+#st_398:checked ~ .app .board-398 { display: grid; }
+#st_399:checked ~ .app .info-399,
+#st_399:checked ~ .app .moves-399 { display: block; }
+#st_399:checked ~ .app .board-399 { display: grid; }
+#st_400:checked ~ .app .info-400,
+#st_400:checked ~ .app .moves-400 { display: block; }
+#st_400:checked ~ .app .board-400 { display: grid; }
+#st_401:checked ~ .app .info-401,
+#st_401:checked ~ .app .moves-401 { display: block; }
+#st_401:checked ~ .app .board-401 { display: grid; }
+#st_402:checked ~ .app .info-402,
+#st_402:checked ~ .app .moves-402 { display: block; }
+#st_402:checked ~ .app .board-402 { display: grid; }
+#st_403:checked ~ .app .info-403,
+#st_403:checked ~ .app .moves-403 { display: block; }
+#st_403:checked ~ .app .board-403 { display: grid; }
+#st_404:checked ~ .app .info-404,
+#st_404:checked ~ .app .moves-404 { display: block; }
+#st_404:checked ~ .app .board-404 { display: grid; }
+#st_405:checked ~ .app .info-405,
+#st_405:checked ~ .app .moves-405 { display: block; }
+#st_405:checked ~ .app .board-405 { display: grid; }
+#st_406:checked ~ .app .info-406,
+#st_406:checked ~ .app .moves-406 { display: block; }
+#st_406:checked ~ .app .board-406 { display: grid; }
+#st_407:checked ~ .app .info-407,
+#st_407:checked ~ .app .moves-407 { display: block; }
+#st_407:checked ~ .app .board-407 { display: grid; }
+#st_408:checked ~ .app .info-408,
+#st_408:checked ~ .app .moves-408 { display: block; }
+#st_408:checked ~ .app .board-408 { display: grid; }
+#st_409:checked ~ .app .info-409,
+#st_409:checked ~ .app .moves-409 { display: block; }
+#st_409:checked ~ .app .board-409 { display: grid; }
+#st_410:checked ~ .app .info-410,
+#st_410:checked ~ .app .moves-410 { display: block; }
+#st_410:checked ~ .app .board-410 { display: grid; }
+#st_411:checked ~ .app .info-411,
+#st_411:checked ~ .app .moves-411 { display: block; }
+#st_411:checked ~ .app .board-411 { display: grid; }
+#st_412:checked ~ .app .info-412,
+#st_412:checked ~ .app .moves-412 { display: block; }
+#st_412:checked ~ .app .board-412 { display: grid; }
+#st_413:checked ~ .app .info-413,
+#st_413:checked ~ .app .moves-413 { display: block; }
+#st_413:checked ~ .app .board-413 { display: grid; }
+#st_414:checked ~ .app .info-414,
+#st_414:checked ~ .app .moves-414 { display: block; }
+#st_414:checked ~ .app .board-414 { display: grid; }
+#st_415:checked ~ .app .info-415,
+#st_415:checked ~ .app .moves-415 { display: block; }
+#st_415:checked ~ .app .board-415 { display: grid; }
+#st_416:checked ~ .app .info-416,
+#st_416:checked ~ .app .moves-416 { display: block; }
+#st_416:checked ~ .app .board-416 { display: grid; }
+#st_417:checked ~ .app .info-417,
+#st_417:checked ~ .app .moves-417 { display: block; }
+#st_417:checked ~ .app .board-417 { display: grid; }
+#st_418:checked ~ .app .info-418,
+#st_418:checked ~ .app .moves-418 { display: block; }
+#st_418:checked ~ .app .board-418 { display: grid; }
+#st_419:checked ~ .app .info-419,
+#st_419:checked ~ .app .moves-419 { display: block; }
+#st_419:checked ~ .app .board-419 { display: grid; }
+#st_420:checked ~ .app .info-420,
+#st_420:checked ~ .app .moves-420 { display: block; }
+#st_420:checked ~ .app .board-420 { display: grid; }
+#st_421:checked ~ .app .info-421,
+#st_421:checked ~ .app .moves-421 { display: block; }
+#st_421:checked ~ .app .board-421 { display: grid; }
+#st_422:checked ~ .app .info-422,
+#st_422:checked ~ .app .moves-422 { display: block; }
+#st_422:checked ~ .app .board-422 { display: grid; }
+#st_423:checked ~ .app .info-423,
+#st_423:checked ~ .app .moves-423 { display: block; }
+#st_423:checked ~ .app .board-423 { display: grid; }
+#st_424:checked ~ .app .info-424,
+#st_424:checked ~ .app .moves-424 { display: block; }
+#st_424:checked ~ .app .board-424 { display: grid; }
+#st_425:checked ~ .app .info-425,
+#st_425:checked ~ .app .moves-425 { display: block; }
+#st_425:checked ~ .app .board-425 { display: grid; }
+#st_426:checked ~ .app .info-426,
+#st_426:checked ~ .app .moves-426 { display: block; }
+#st_426:checked ~ .app .board-426 { display: grid; }
+#st_427:checked ~ .app .info-427,
+#st_427:checked ~ .app .moves-427 { display: block; }
+#st_427:checked ~ .app .board-427 { display: grid; }
+#st_428:checked ~ .app .info-428,
+#st_428:checked ~ .app .moves-428 { display: block; }
+#st_428:checked ~ .app .board-428 { display: grid; }
+#st_429:checked ~ .app .info-429,
+#st_429:checked ~ .app .moves-429 { display: block; }
+#st_429:checked ~ .app .board-429 { display: grid; }
+#st_430:checked ~ .app .info-430,
+#st_430:checked ~ .app .moves-430 { display: block; }
+#st_430:checked ~ .app .board-430 { display: grid; }
+#st_431:checked ~ .app .info-431,
+#st_431:checked ~ .app .moves-431 { display: block; }
+#st_431:checked ~ .app .board-431 { display: grid; }
+#st_432:checked ~ .app .info-432,
+#st_432:checked ~ .app .moves-432 { display: block; }
+#st_432:checked ~ .app .board-432 { display: grid; }
+#st_433:checked ~ .app .info-433,
+#st_433:checked ~ .app .moves-433 { display: block; }
+#st_433:checked ~ .app .board-433 { display: grid; }
+#st_434:checked ~ .app .info-434,
+#st_434:checked ~ .app .moves-434 { display: block; }
+#st_434:checked ~ .app .board-434 { display: grid; }
+#st_435:checked ~ .app .info-435,
+#st_435:checked ~ .app .moves-435 { display: block; }
+#st_435:checked ~ .app .board-435 { display: grid; }
+#st_436:checked ~ .app .info-436,
+#st_436:checked ~ .app .moves-436 { display: block; }
+#st_436:checked ~ .app .board-436 { display: grid; }
+#st_437:checked ~ .app .info-437,
+#st_437:checked ~ .app .moves-437 { display: block; }
+#st_437:checked ~ .app .board-437 { display: grid; }
+#st_438:checked ~ .app .info-438,
+#st_438:checked ~ .app .moves-438 { display: block; }
+#st_438:checked ~ .app .board-438 { display: grid; }
+#st_439:checked ~ .app .info-439,
+#st_439:checked ~ .app .moves-439 { display: block; }
+#st_439:checked ~ .app .board-439 { display: grid; }
+#st_440:checked ~ .app .info-440,
+#st_440:checked ~ .app .moves-440 { display: block; }
+#st_440:checked ~ .app .board-440 { display: grid; }
+#st_441:checked ~ .app .info-441,
+#st_441:checked ~ .app .moves-441 { display: block; }
+#st_441:checked ~ .app .board-441 { display: grid; }
+#st_442:checked ~ .app .info-442,
+#st_442:checked ~ .app .moves-442 { display: block; }
+#st_442:checked ~ .app .board-442 { display: grid; }
+#st_443:checked ~ .app .info-443,
+#st_443:checked ~ .app .moves-443 { display: block; }
+#st_443:checked ~ .app .board-443 { display: grid; }
+#st_444:checked ~ .app .info-444,
+#st_444:checked ~ .app .moves-444 { display: block; }
+#st_444:checked ~ .app .board-444 { display: grid; }
+#st_445:checked ~ .app .info-445,
+#st_445:checked ~ .app .moves-445 { display: block; }
+#st_445:checked ~ .app .board-445 { display: grid; }
+#st_446:checked ~ .app .info-446,
+#st_446:checked ~ .app .moves-446 { display: block; }
+#st_446:checked ~ .app .board-446 { display: grid; }
+#st_447:checked ~ .app .info-447,
+#st_447:checked ~ .app .moves-447 { display: block; }
+#st_447:checked ~ .app .board-447 { display: grid; }
+#st_448:checked ~ .app .info-448,
+#st_448:checked ~ .app .moves-448 { display: block; }
+#st_448:checked ~ .app .board-448 { display: grid; }
+#st_449:checked ~ .app .info-449,
+#st_449:checked ~ .app .moves-449 { display: block; }
+#st_449:checked ~ .app .board-449 { display: grid; }
+#st_450:checked ~ .app .info-450,
+#st_450:checked ~ .app .moves-450 { display: block; }
+#st_450:checked ~ .app .board-450 { display: grid; }
+#st_451:checked ~ .app .info-451,
+#st_451:checked ~ .app .moves-451 { display: block; }
+#st_451:checked ~ .app .board-451 { display: grid; }
+#st_452:checked ~ .app .info-452,
+#st_452:checked ~ .app .moves-452 { display: block; }
+#st_452:checked ~ .app .board-452 { display: grid; }
+#st_453:checked ~ .app .info-453,
+#st_453:checked ~ .app .moves-453 { display: block; }
+#st_453:checked ~ .app .board-453 { display: grid; }
+#st_454:checked ~ .app .info-454,
+#st_454:checked ~ .app .moves-454 { display: block; }
+#st_454:checked ~ .app .board-454 { display: grid; }
+#st_455:checked ~ .app .info-455,
+#st_455:checked ~ .app .moves-455 { display: block; }
+#st_455:checked ~ .app .board-455 { display: grid; }
+#st_456:checked ~ .app .info-456,
+#st_456:checked ~ .app .moves-456 { display: block; }
+#st_456:checked ~ .app .board-456 { display: grid; }
+#st_457:checked ~ .app .info-457,
+#st_457:checked ~ .app .moves-457 { display: block; }
+#st_457:checked ~ .app .board-457 { display: grid; }
+#st_458:checked ~ .app .info-458,
+#st_458:checked ~ .app .moves-458 { display: block; }
+#st_458:checked ~ .app .board-458 { display: grid; }
+#st_459:checked ~ .app .info-459,
+#st_459:checked ~ .app .moves-459 { display: block; }
+#st_459:checked ~ .app .board-459 { display: grid; }
+#st_460:checked ~ .app .info-460,
+#st_460:checked ~ .app .moves-460 { display: block; }
+#st_460:checked ~ .app .board-460 { display: grid; }
+#st_461:checked ~ .app .info-461,
+#st_461:checked ~ .app .moves-461 { display: block; }
+#st_461:checked ~ .app .board-461 { display: grid; }
+#st_462:checked ~ .app .info-462,
+#st_462:checked ~ .app .moves-462 { display: block; }
+#st_462:checked ~ .app .board-462 { display: grid; }
+#st_463:checked ~ .app .info-463,
+#st_463:checked ~ .app .moves-463 { display: block; }
+#st_463:checked ~ .app .board-463 { display: grid; }
+#st_464:checked ~ .app .info-464,
+#st_464:checked ~ .app .moves-464 { display: block; }
+#st_464:checked ~ .app .board-464 { display: grid; }
+#st_465:checked ~ .app .info-465,
+#st_465:checked ~ .app .moves-465 { display: block; }
+#st_465:checked ~ .app .board-465 { display: grid; }
+#st_466:checked ~ .app .info-466,
+#st_466:checked ~ .app .moves-466 { display: block; }
+#st_466:checked ~ .app .board-466 { display: grid; }
+#st_467:checked ~ .app .info-467,
+#st_467:checked ~ .app .moves-467 { display: block; }
+#st_467:checked ~ .app .board-467 { display: grid; }
+#st_468:checked ~ .app .info-468,
+#st_468:checked ~ .app .moves-468 { display: block; }
+#st_468:checked ~ .app .board-468 { display: grid; }
+#st_469:checked ~ .app .info-469,
+#st_469:checked ~ .app .moves-469 { display: block; }
+#st_469:checked ~ .app .board-469 { display: grid; }
+#st_470:checked ~ .app .info-470,
+#st_470:checked ~ .app .moves-470 { display: block; }
+#st_470:checked ~ .app .board-470 { display: grid; }
+#st_471:checked ~ .app .info-471,
+#st_471:checked ~ .app .moves-471 { display: block; }
+#st_471:checked ~ .app .board-471 { display: grid; }
+#st_472:checked ~ .app .info-472,
+#st_472:checked ~ .app .moves-472 { display: block; }
+#st_472:checked ~ .app .board-472 { display: grid; }
+#st_473:checked ~ .app .info-473,
+#st_473:checked ~ .app .moves-473 { display: block; }
+#st_473:checked ~ .app .board-473 { display: grid; }
+#st_474:checked ~ .app .info-474,
+#st_474:checked ~ .app .moves-474 { display: block; }
+#st_474:checked ~ .app .board-474 { display: grid; }
+#st_475:checked ~ .app .info-475,
+#st_475:checked ~ .app .moves-475 { display: block; }
+#st_475:checked ~ .app .board-475 { display: grid; }
+#st_476:checked ~ .app .info-476,
+#st_476:checked ~ .app .moves-476 { display: block; }
+#st_476:checked ~ .app .board-476 { display: grid; }
+#st_477:checked ~ .app .info-477,
+#st_477:checked ~ .app .moves-477 { display: block; }
+#st_477:checked ~ .app .board-477 { display: grid; }
+#st_478:checked ~ .app .info-478,
+#st_478:checked ~ .app .moves-478 { display: block; }
+#st_478:checked ~ .app .board-478 { display: grid; }
+#st_479:checked ~ .app .info-479,
+#st_479:checked ~ .app .moves-479 { display: block; }
+#st_479:checked ~ .app .board-479 { display: grid; }
+
+@media (max-width: 760px) {
+  .sq { min-height: 52px; }
+  .piece { font-size: 1.65rem; }
+}

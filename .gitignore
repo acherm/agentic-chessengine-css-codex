@@ -2,3 +2,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .DS_Store
+
+# --- agentic-chessengine ignore (auto-added) ---
+node_modules/
+.parcel-cache/
+dist/
+build/

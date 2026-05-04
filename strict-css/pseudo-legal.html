@@ -1,0 +1,2254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strict CSS Random Chess Board Lab</title>
+    <link rel="stylesheet" href="pseudo-legal.css" />
+  </head>
+  <body>
+    <form class="machine">
+      <!-- Move piece -->
+      <input type="radio" name="move_piece" id="move_wn" />
+      <input type="radio" name="move_piece" id="move_wb" />
+      <input type="radio" name="move_piece" id="move_wr" />
+      <input type="radio" name="move_piece" id="move_wq" />
+      <input type="radio" name="move_piece" id="move_wk" />
+      <input type="radio" name="move_piece" id="move_wp" checked />
+      <input type="radio" name="move_piece" id="move_bn" />
+      <input type="radio" name="move_piece" id="move_bb" />
+      <input type="radio" name="move_piece" id="move_br" />
+      <input type="radio" name="move_piece" id="move_bq" />
+      <input type="radio" name="move_piece" id="move_bk" />
+      <input type="radio" name="move_piece" id="move_bp" />
+      <!-- Origin -->
+      <input type="radio" name="origin" id="origin_a1" />
+      <input type="radio" name="origin" id="origin_b1" />
+      <input type="radio" name="origin" id="origin_c1" />
+      <input type="radio" name="origin" id="origin_d1" />
+      <input type="radio" name="origin" id="origin_e1" />
+      <input type="radio" name="origin" id="origin_f1" />
+      <input type="radio" name="origin" id="origin_g1" />
+      <input type="radio" name="origin" id="origin_h1" />
+      <input type="radio" name="origin" id="origin_a2" />
+      <input type="radio" name="origin" id="origin_b2" />
+      <input type="radio" name="origin" id="origin_c2" />
+      <input type="radio" name="origin" id="origin_d2" />
+      <input type="radio" name="origin" id="origin_e2" checked />
+      <input type="radio" name="origin" id="origin_f2" />
+      <input type="radio" name="origin" id="origin_g2" />
+      <input type="radio" name="origin" id="origin_h2" />
+      <input type="radio" name="origin" id="origin_a3" />
+      <input type="radio" name="origin" id="origin_b3" />
+      <input type="radio" name="origin" id="origin_c3" />
+      <input type="radio" name="origin" id="origin_d3" />
+      <input type="radio" name="origin" id="origin_e3" />
+      <input type="radio" name="origin" id="origin_f3" />
+      <input type="radio" name="origin" id="origin_g3" />
+      <input type="radio" name="origin" id="origin_h3" />
+      <input type="radio" name="origin" id="origin_a4" />
+      <input type="radio" name="origin" id="origin_b4" />
+      <input type="radio" name="origin" id="origin_c4" />
+      <input type="radio" name="origin" id="origin_d4" />
+      <input type="radio" name="origin" id="origin_e4" />
+      <input type="radio" name="origin" id="origin_f4" />
+      <input type="radio" name="origin" id="origin_g4" />
+      <input type="radio" name="origin" id="origin_h4" />
+      <input type="radio" name="origin" id="origin_a5" />
+      <input type="radio" name="origin" id="origin_b5" />
+      <input type="radio" name="origin" id="origin_c5" />
+      <input type="radio" name="origin" id="origin_d5" />
+      <input type="radio" name="origin" id="origin_e5" />
+      <input type="radio" name="origin" id="origin_f5" />
+      <input type="radio" name="origin" id="origin_g5" />
+      <input type="radio" name="origin" id="origin_h5" />
+      <input type="radio" name="origin" id="origin_a6" />
+      <input type="radio" name="origin" id="origin_b6" />
+      <input type="radio" name="origin" id="origin_c6" />
+      <input type="radio" name="origin" id="origin_d6" />
+      <input type="radio" name="origin" id="origin_e6" />
+      <input type="radio" name="origin" id="origin_f6" />
+      <input type="radio" name="origin" id="origin_g6" />
+      <input type="radio" name="origin" id="origin_h6" />
+      <input type="radio" name="origin" id="origin_a7" />
+      <input type="radio" name="origin" id="origin_b7" />
+      <input type="radio" name="origin" id="origin_c7" />
+      <input type="radio" name="origin" id="origin_d7" />
+      <input type="radio" name="origin" id="origin_e7" />
+      <input type="radio" name="origin" id="origin_f7" />
+      <input type="radio" name="origin" id="origin_g7" />
+      <input type="radio" name="origin" id="origin_h7" />
+      <input type="radio" name="origin" id="origin_a8" />
+      <input type="radio" name="origin" id="origin_b8" />
+      <input type="radio" name="origin" id="origin_c8" />
+      <input type="radio" name="origin" id="origin_d8" />
+      <input type="radio" name="origin" id="origin_e8" />
+      <input type="radio" name="origin" id="origin_f8" />
+      <input type="radio" name="origin" id="origin_g8" />
+      <input type="radio" name="origin" id="origin_h8" />
+      <!-- Modes -->
+      <input type="radio" name="interaction" id="interaction_edit" />
+      <input type="radio" name="interaction" id="interaction_play" checked />
+      <input type="radio" name="side" id="side_w" checked />
+      <input type="radio" name="side" id="side_b" />
+      <input type="radio" name="rng" id="rng_off" checked />
+      <input type="radio" name="rng" id="rng_on" />
+      <!-- Brush -->
+      <input type="radio" name="brush" id="brush_e" checked />
+      <input type="radio" name="brush" id="brush_wp" />
+      <input type="radio" name="brush" id="brush_wn" />
+      <input type="radio" name="brush" id="brush_wb" />
+      <input type="radio" name="brush" id="brush_wr" />
+      <input type="radio" name="brush" id="brush_wq" />
+      <input type="radio" name="brush" id="brush_wk" />
+      <input type="radio" name="brush" id="brush_bp" />
+      <input type="radio" name="brush" id="brush_bn" />
+      <input type="radio" name="brush" id="brush_bb" />
+      <input type="radio" name="brush" id="brush_br" />
+      <input type="radio" name="brush" id="brush_bq" />
+      <input type="radio" name="brush" id="brush_bk" />
+      <!-- Square piece states -->
+      <input type="radio" name="sq_a1" id="sq_a1_e" />
+      <input type="radio" name="sq_a1" id="sq_a1_wp" />
+      <input type="radio" name="sq_a1" id="sq_a1_wn" />
+      <input type="radio" name="sq_a1" id="sq_a1_wb" />
+      <input type="radio" name="sq_a1" id="sq_a1_wr" checked />
+      <input type="radio" name="sq_a1" id="sq_a1_wq" />
+      <input type="radio" name="sq_a1" id="sq_a1_wk" />
+      <input type="radio" name="sq_a1" id="sq_a1_bp" />
+      <input type="radio" name="sq_a1" id="sq_a1_bn" />
+      <input type="radio" name="sq_a1" id="sq_a1_bb" />
+      <input type="radio" name="sq_a1" id="sq_a1_br" />
+      <input type="radio" name="sq_a1" id="sq_a1_bq" />
+      <input type="radio" name="sq_a1" id="sq_a1_bk" />
+      <input type="radio" name="sq_b1" id="sq_b1_e" />
+      <input type="radio" name="sq_b1" id="sq_b1_wp" />
+      <input type="radio" name="sq_b1" id="sq_b1_wn" checked />
+      <input type="radio" name="sq_b1" id="sq_b1_wb" />
+      <input type="radio" name="sq_b1" id="sq_b1_wr" />
+      <input type="radio" name="sq_b1" id="sq_b1_wq" />
+      <input type="radio" name="sq_b1" id="sq_b1_wk" />
+      <input type="radio" name="sq_b1" id="sq_b1_bp" />
+      <input type="radio" name="sq_b1" id="sq_b1_bn" />
+      <input type="radio" name="sq_b1" id="sq_b1_bb" />
+      <input type="radio" name="sq_b1" id="sq_b1_br" />
+      <input type="radio" name="sq_b1" id="sq_b1_bq" />
+      <input type="radio" name="sq_b1" id="sq_b1_bk" />
+      <input type="radio" name="sq_c1" id="sq_c1_e" />
+      <input type="radio" name="sq_c1" id="sq_c1_wp" />
+      <input type="radio" name="sq_c1" id="sq_c1_wn" />
+      <input type="radio" name="sq_c1" id="sq_c1_wb" checked />
+      <input type="radio" name="sq_c1" id="sq_c1_wr" />
+      <input type="radio" name="sq_c1" id="sq_c1_wq" />
+      <input type="radio" name="sq_c1" id="sq_c1_wk" />
+      <input type="radio" name="sq_c1" id="sq_c1_bp" />
+      <input type="radio" name="sq_c1" id="sq_c1_bn" />
+      <input type="radio" name="sq_c1" id="sq_c1_bb" />
+      <input type="radio" name="sq_c1" id="sq_c1_br" />
+      <input type="radio" name="sq_c1" id="sq_c1_bq" />
+      <input type="radio" name="sq_c1" id="sq_c1_bk" />
+      <input type="radio" name="sq_d1" id="sq_d1_e" />
+      <input type="radio" name="sq_d1" id="sq_d1_wp" />
+      <input type="radio" name="sq_d1" id="sq_d1_wn" />
+      <input type="radio" name="sq_d1" id="sq_d1_wb" />
+      <input type="radio" name="sq_d1" id="sq_d1_wr" />
+      <input type="radio" name="sq_d1" id="sq_d1_wq" checked />
+      <input type="radio" name="sq_d1" id="sq_d1_wk" />
+      <input type="radio" name="sq_d1" id="sq_d1_bp" />
+      <input type="radio" name="sq_d1" id="sq_d1_bn" />
+      <input type="radio" name="sq_d1" id="sq_d1_bb" />
+      <input type="radio" name="sq_d1" id="sq_d1_br" />
+      <input type="radio" name="sq_d1" id="sq_d1_bq" />
+      <input type="radio" name="sq_d1" id="sq_d1_bk" />
+      <input type="radio" name="sq_e1" id="sq_e1_e" />
+      <input type="radio" name="sq_e1" id="sq_e1_wp" />
+      <input type="radio" name="sq_e1" id="sq_e1_wn" />
+      <input type="radio" name="sq_e1" id="sq_e1_wb" />
+      <input type="radio" name="sq_e1" id="sq_e1_wr" />
+      <input type="radio" name="sq_e1" id="sq_e1_wq" />
+      <input type="radio" name="sq_e1" id="sq_e1_wk" checked />
+      <input type="radio" name="sq_e1" id="sq_e1_bp" />
+      <input type="radio" name="sq_e1" id="sq_e1_bn" />
+      <input type="radio" name="sq_e1" id="sq_e1_bb" />
+      <input type="radio" name="sq_e1" id="sq_e1_br" />
+      <input type="radio" name="sq_e1" id="sq_e1_bq" />
+      <input type="radio" name="sq_e1" id="sq_e1_bk" />
+      <input type="radio" name="sq_f1" id="sq_f1_e" />
+      <input type="radio" name="sq_f1" id="sq_f1_wp" />
+      <input type="radio" name="sq_f1" id="sq_f1_wn" />
+      <input type="radio" name="sq_f1" id="sq_f1_wb" checked />
+      <input type="radio" name="sq_f1" id="sq_f1_wr" />
+      <input type="radio" name="sq_f1" id="sq_f1_wq" />
+      <input type="radio" name="sq_f1" id="sq_f1_wk" />
+      <input type="radio" name="sq_f1" id="sq_f1_bp" />
+      <input type="radio" name="sq_f1" id="sq_f1_bn" />
+      <input type="radio" name="sq_f1" id="sq_f1_bb" />
+      <input type="radio" name="sq_f1" id="sq_f1_br" />
+      <input type="radio" name="sq_f1" id="sq_f1_bq" />
+      <input type="radio" name="sq_f1" id="sq_f1_bk" />
+      <input type="radio" name="sq_g1" id="sq_g1_e" />
+      <input type="radio" name="sq_g1" id="sq_g1_wp" />
+      <input type="radio" name="sq_g1" id="sq_g1_wn" checked />
+      <input type="radio" name="sq_g1" id="sq_g1_wb" />
+      <input type="radio" name="sq_g1" id="sq_g1_wr" />
+      <input type="radio" name="sq_g1" id="sq_g1_wq" />
+      <input type="radio" name="sq_g1" id="sq_g1_wk" />
+      <input type="radio" name="sq_g1" id="sq_g1_bp" />
+      <input type="radio" name="sq_g1" id="sq_g1_bn" />
+      <input type="radio" name="sq_g1" id="sq_g1_bb" />
+      <input type="radio" name="sq_g1" id="sq_g1_br" />
+      <input type="radio" name="sq_g1" id="sq_g1_bq" />
+      <input type="radio" name="sq_g1" id="sq_g1_bk" />
+      <input type="radio" name="sq_h1" id="sq_h1_e" />
+      <input type="radio" name="sq_h1" id="sq_h1_wp" />
+      <input type="radio" name="sq_h1" id="sq_h1_wn" />
+      <input type="radio" name="sq_h1" id="sq_h1_wb" />
+      <input type="radio" name="sq_h1" id="sq_h1_wr" checked />
+      <input type="radio" name="sq_h1" id="sq_h1_wq" />
+      <input type="radio" name="sq_h1" id="sq_h1_wk" />
+      <input type="radio" name="sq_h1" id="sq_h1_bp" />
+      <input type="radio" name="sq_h1" id="sq_h1_bn" />
+      <input type="radio" name="sq_h1" id="sq_h1_bb" />
+      <input type="radio" name="sq_h1" id="sq_h1_br" />
+      <input type="radio" name="sq_h1" id="sq_h1_bq" />
+      <input type="radio" name="sq_h1" id="sq_h1_bk" />
+      <input type="radio" name="sq_a2" id="sq_a2_e" />
+      <input type="radio" name="sq_a2" id="sq_a2_wp" checked />
+      <input type="radio" name="sq_a2" id="sq_a2_wn" />
+      <input type="radio" name="sq_a2" id="sq_a2_wb" />
+      <input type="radio" name="sq_a2" id="sq_a2_wr" />
+      <input type="radio" name="sq_a2" id="sq_a2_wq" />
+      <input type="radio" name="sq_a2" id="sq_a2_wk" />
+      <input type="radio" name="sq_a2" id="sq_a2_bp" />
+      <input type="radio" name="sq_a2" id="sq_a2_bn" />
+      <input type="radio" name="sq_a2" id="sq_a2_bb" />
+      <input type="radio" name="sq_a2" id="sq_a2_br" />
+      <input type="radio" name="sq_a2" id="sq_a2_bq" />
+      <input type="radio" name="sq_a2" id="sq_a2_bk" />
+      <input type="radio" name="sq_b2" id="sq_b2_e" />
+      <input type="radio" name="sq_b2" id="sq_b2_wp" checked />
+      <input type="radio" name="sq_b2" id="sq_b2_wn" />
+      <input type="radio" name="sq_b2" id="sq_b2_wb" />
+      <input type="radio" name="sq_b2" id="sq_b2_wr" />
+      <input type="radio" name="sq_b2" id="sq_b2_wq" />
+      <input type="radio" name="sq_b2" id="sq_b2_wk" />
+      <input type="radio" name="sq_b2" id="sq_b2_bp" />
+      <input type="radio" name="sq_b2" id="sq_b2_bn" />
+      <input type="radio" name="sq_b2" id="sq_b2_bb" />
+      <input type="radio" name="sq_b2" id="sq_b2_br" />
+      <input type="radio" name="sq_b2" id="sq_b2_bq" />
+      <input type="radio" name="sq_b2" id="sq_b2_bk" />
+      <input type="radio" name="sq_c2" id="sq_c2_e" />
+      <input type="radio" name="sq_c2" id="sq_c2_wp" checked />
+      <input type="radio" name="sq_c2" id="sq_c2_wn" />
+      <input type="radio" name="sq_c2" id="sq_c2_wb" />
+      <input type="radio" name="sq_c2" id="sq_c2_wr" />
+      <input type="radio" name="sq_c2" id="sq_c2_wq" />
+      <input type="radio" name="sq_c2" id="sq_c2_wk" />
+      <input type="radio" name="sq_c2" id="sq_c2_bp" />
+      <input type="radio" name="sq_c2" id="sq_c2_bn" />
+      <input type="radio" name="sq_c2" id="sq_c2_bb" />
+      <input type="radio" name="sq_c2" id="sq_c2_br" />
+      <input type="radio" name="sq_c2" id="sq_c2_bq" />
+      <input type="radio" name="sq_c2" id="sq_c2_bk" />
+      <input type="radio" name="sq_d2" id="sq_d2_e" />
+      <input type="radio" name="sq_d2" id="sq_d2_wp" checked />
+      <input type="radio" name="sq_d2" id="sq_d2_wn" />
+      <input type="radio" name="sq_d2" id="sq_d2_wb" />
+      <input type="radio" name="sq_d2" id="sq_d2_wr" />
+      <input type="radio" name="sq_d2" id="sq_d2_wq" />
+      <input type="radio" name="sq_d2" id="sq_d2_wk" />
+      <input type="radio" name="sq_d2" id="sq_d2_bp" />
+      <input type="radio" name="sq_d2" id="sq_d2_bn" />
+      <input type="radio" name="sq_d2" id="sq_d2_bb" />
+      <input type="radio" name="sq_d2" id="sq_d2_br" />
+      <input type="radio" name="sq_d2" id="sq_d2_bq" />
+      <input type="radio" name="sq_d2" id="sq_d2_bk" />
+      <input type="radio" name="sq_e2" id="sq_e2_e" />
+      <input type="radio" name="sq_e2" id="sq_e2_wp" checked />
+      <input type="radio" name="sq_e2" id="sq_e2_wn" />
+      <input type="radio" name="sq_e2" id="sq_e2_wb" />
+      <input type="radio" name="sq_e2" id="sq_e2_wr" />
+      <input type="radio" name="sq_e2" id="sq_e2_wq" />
+      <input type="radio" name="sq_e2" id="sq_e2_wk" />
+      <input type="radio" name="sq_e2" id="sq_e2_bp" />
+      <input type="radio" name="sq_e2" id="sq_e2_bn" />
+      <input type="radio" name="sq_e2" id="sq_e2_bb" />
+      <input type="radio" name="sq_e2" id="sq_e2_br" />
+      <input type="radio" name="sq_e2" id="sq_e2_bq" />
+      <input type="radio" name="sq_e2" id="sq_e2_bk" />
+      <input type="radio" name="sq_f2" id="sq_f2_e" />
+      <input type="radio" name="sq_f2" id="sq_f2_wp" checked />
+      <input type="radio" name="sq_f2" id="sq_f2_wn" />
+      <input type="radio" name="sq_f2" id="sq_f2_wb" />
+      <input type="radio" name="sq_f2" id="sq_f2_wr" />
+      <input type="radio" name="sq_f2" id="sq_f2_wq" />
+      <input type="radio" name="sq_f2" id="sq_f2_wk" />
+      <input type="radio" name="sq_f2" id="sq_f2_bp" />
+      <input type="radio" name="sq_f2" id="sq_f2_bn" />
+      <input type="radio" name="sq_f2" id="sq_f2_bb" />
+      <input type="radio" name="sq_f2" id="sq_f2_br" />
+      <input type="radio" name="sq_f2" id="sq_f2_bq" />
+      <input type="radio" name="sq_f2" id="sq_f2_bk" />
+      <input type="radio" name="sq_g2" id="sq_g2_e" />
+      <input type="radio" name="sq_g2" id="sq_g2_wp" checked />
+      <input type="radio" name="sq_g2" id="sq_g2_wn" />
+      <input type="radio" name="sq_g2" id="sq_g2_wb" />
+      <input type="radio" name="sq_g2" id="sq_g2_wr" />
+      <input type="radio" name="sq_g2" id="sq_g2_wq" />
+      <input type="radio" name="sq_g2" id="sq_g2_wk" />
+      <input type="radio" name="sq_g2" id="sq_g2_bp" />
+      <input type="radio" name="sq_g2" id="sq_g2_bn" />
+      <input type="radio" name="sq_g2" id="sq_g2_bb" />
+      <input type="radio" name="sq_g2" id="sq_g2_br" />
+      <input type="radio" name="sq_g2" id="sq_g2_bq" />
+      <input type="radio" name="sq_g2" id="sq_g2_bk" />
+      <input type="radio" name="sq_h2" id="sq_h2_e" />
+      <input type="radio" name="sq_h2" id="sq_h2_wp" checked />
+      <input type="radio" name="sq_h2" id="sq_h2_wn" />
+      <input type="radio" name="sq_h2" id="sq_h2_wb" />
+      <input type="radio" name="sq_h2" id="sq_h2_wr" />
+      <input type="radio" name="sq_h2" id="sq_h2_wq" />
+      <input type="radio" name="sq_h2" id="sq_h2_wk" />
+      <input type="radio" name="sq_h2" id="sq_h2_bp" />
+      <input type="radio" name="sq_h2" id="sq_h2_bn" />
+      <input type="radio" name="sq_h2" id="sq_h2_bb" />
+      <input type="radio" name="sq_h2" id="sq_h2_br" />
+      <input type="radio" name="sq_h2" id="sq_h2_bq" />
+      <input type="radio" name="sq_h2" id="sq_h2_bk" />
+      <input type="radio" name="sq_a3" id="sq_a3_e" checked />
+      <input type="radio" name="sq_a3" id="sq_a3_wp" />
+      <input type="radio" name="sq_a3" id="sq_a3_wn" />
+      <input type="radio" name="sq_a3" id="sq_a3_wb" />
+      <input type="radio" name="sq_a3" id="sq_a3_wr" />
+      <input type="radio" name="sq_a3" id="sq_a3_wq" />
+      <input type="radio" name="sq_a3" id="sq_a3_wk" />
+      <input type="radio" name="sq_a3" id="sq_a3_bp" />
+      <input type="radio" name="sq_a3" id="sq_a3_bn" />
+      <input type="radio" name="sq_a3" id="sq_a3_bb" />
+      <input type="radio" name="sq_a3" id="sq_a3_br" />
+      <input type="radio" name="sq_a3" id="sq_a3_bq" />
+      <input type="radio" name="sq_a3" id="sq_a3_bk" />
+      <input type="radio" name="sq_b3" id="sq_b3_e" checked />
+      <input type="radio" name="sq_b3" id="sq_b3_wp" />
+      <input type="radio" name="sq_b3" id="sq_b3_wn" />
+      <input type="radio" name="sq_b3" id="sq_b3_wb" />
+      <input type="radio" name="sq_b3" id="sq_b3_wr" />
+      <input type="radio" name="sq_b3" id="sq_b3_wq" />
+      <input type="radio" name="sq_b3" id="sq_b3_wk" />
+      <input type="radio" name="sq_b3" id="sq_b3_bp" />
+      <input type="radio" name="sq_b3" id="sq_b3_bn" />
+      <input type="radio" name="sq_b3" id="sq_b3_bb" />
+      <input type="radio" name="sq_b3" id="sq_b3_br" />
+      <input type="radio" name="sq_b3" id="sq_b3_bq" />
+      <input type="radio" name="sq_b3" id="sq_b3_bk" />
+      <input type="radio" name="sq_c3" id="sq_c3_e" checked />
+      <input type="radio" name="sq_c3" id="sq_c3_wp" />
+      <input type="radio" name="sq_c3" id="sq_c3_wn" />
+      <input type="radio" name="sq_c3" id="sq_c3_wb" />
+      <input type="radio" name="sq_c3" id="sq_c3_wr" />
+      <input type="radio" name="sq_c3" id="sq_c3_wq" />
+      <input type="radio" name="sq_c3" id="sq_c3_wk" />
+      <input type="radio" name="sq_c3" id="sq_c3_bp" />
+      <input type="radio" name="sq_c3" id="sq_c3_bn" />
+      <input type="radio" name="sq_c3" id="sq_c3_bb" />
+      <input type="radio" name="sq_c3" id="sq_c3_br" />
+      <input type="radio" name="sq_c3" id="sq_c3_bq" />
+      <input type="radio" name="sq_c3" id="sq_c3_bk" />
+      <input type="radio" name="sq_d3" id="sq_d3_e" checked />
+      <input type="radio" name="sq_d3" id="sq_d3_wp" />
+      <input type="radio" name="sq_d3" id="sq_d3_wn" />
+      <input type="radio" name="sq_d3" id="sq_d3_wb" />
+      <input type="radio" name="sq_d3" id="sq_d3_wr" />
+      <input type="radio" name="sq_d3" id="sq_d3_wq" />
+      <input type="radio" name="sq_d3" id="sq_d3_wk" />
+      <input type="radio" name="sq_d3" id="sq_d3_bp" />
+      <input type="radio" name="sq_d3" id="sq_d3_bn" />
+      <input type="radio" name="sq_d3" id="sq_d3_bb" />
+      <input type="radio" name="sq_d3" id="sq_d3_br" />
+      <input type="radio" name="sq_d3" id="sq_d3_bq" />
+      <input type="radio" name="sq_d3" id="sq_d3_bk" />
+      <input type="radio" name="sq_e3" id="sq_e3_e" checked />
+      <input type="radio" name="sq_e3" id="sq_e3_wp" />
+      <input type="radio" name="sq_e3" id="sq_e3_wn" />
+      <input type="radio" name="sq_e3" id="sq_e3_wb" />
+      <input type="radio" name="sq_e3" id="sq_e3_wr" />
+      <input type="radio" name="sq_e3" id="sq_e3_wq" />
+      <input type="radio" name="sq_e3" id="sq_e3_wk" />
+      <input type="radio" name="sq_e3" id="sq_e3_bp" />
+      <input type="radio" name="sq_e3" id="sq_e3_bn" />
+      <input type="radio" name="sq_e3" id="sq_e3_bb" />
+      <input type="radio" name="sq_e3" id="sq_e3_br" />
+      <input type="radio" name="sq_e3" id="sq_e3_bq" />
+      <input type="radio" name="sq_e3" id="sq_e3_bk" />
+      <input type="radio" name="sq_f3" id="sq_f3_e" checked />
+      <input type="radio" name="sq_f3" id="sq_f3_wp" />
+      <input type="radio" name="sq_f3" id="sq_f3_wn" />
+      <input type="radio" name="sq_f3" id="sq_f3_wb" />
+      <input type="radio" name="sq_f3" id="sq_f3_wr" />
+      <input type="radio" name="sq_f3" id="sq_f3_wq" />
+      <input type="radio" name="sq_f3" id="sq_f3_wk" />
+      <input type="radio" name="sq_f3" id="sq_f3_bp" />
+      <input type="radio" name="sq_f3" id="sq_f3_bn" />
+      <input type="radio" name="sq_f3" id="sq_f3_bb" />
+      <input type="radio" name="sq_f3" id="sq_f3_br" />
+      <input type="radio" name="sq_f3" id="sq_f3_bq" />
+      <input type="radio" name="sq_f3" id="sq_f3_bk" />
+      <input type="radio" name="sq_g3" id="sq_g3_e" checked />
+      <input type="radio" name="sq_g3" id="sq_g3_wp" />
+      <input type="radio" name="sq_g3" id="sq_g3_wn" />
+      <input type="radio" name="sq_g3" id="sq_g3_wb" />
+      <input type="radio" name="sq_g3" id="sq_g3_wr" />
+      <input type="radio" name="sq_g3" id="sq_g3_wq" />
+      <input type="radio" name="sq_g3" id="sq_g3_wk" />
+      <input type="radio" name="sq_g3" id="sq_g3_bp" />
+      <input type="radio" name="sq_g3" id="sq_g3_bn" />
+      <input type="radio" name="sq_g3" id="sq_g3_bb" />
+      <input type="radio" name="sq_g3" id="sq_g3_br" />
+      <input type="radio" name="sq_g3" id="sq_g3_bq" />
+      <input type="radio" name="sq_g3" id="sq_g3_bk" />
+      <input type="radio" name="sq_h3" id="sq_h3_e" checked />
+      <input type="radio" name="sq_h3" id="sq_h3_wp" />
+      <input type="radio" name="sq_h3" id="sq_h3_wn" />
+      <input type="radio" name="sq_h3" id="sq_h3_wb" />
+      <input type="radio" name="sq_h3" id="sq_h3_wr" />
+      <input type="radio" name="sq_h3" id="sq_h3_wq" />
+      <input type="radio" name="sq_h3" id="sq_h3_wk" />
+      <input type="radio" name="sq_h3" id="sq_h3_bp" />
+      <input type="radio" name="sq_h3" id="sq_h3_bn" />
+      <input type="radio" name="sq_h3" id="sq_h3_bb" />
+      <input type="radio" name="sq_h3" id="sq_h3_br" />
+      <input type="radio" name="sq_h3" id="sq_h3_bq" />
+      <input type="radio" name="sq_h3" id="sq_h3_bk" />
+      <input type="radio" name="sq_a4" id="sq_a4_e" checked />
+      <input type="radio" name="sq_a4" id="sq_a4_wp" />
+      <input type="radio" name="sq_a4" id="sq_a4_wn" />
+      <input type="radio" name="sq_a4" id="sq_a4_wb" />
+      <input type="radio" name="sq_a4" id="sq_a4_wr" />
+      <input type="radio" name="sq_a4" id="sq_a4_wq" />
+      <input type="radio" name="sq_a4" id="sq_a4_wk" />
+      <input type="radio" name="sq_a4" id="sq_a4_bp" />
+      <input type="radio" name="sq_a4" id="sq_a4_bn" />
+      <input type="radio" name="sq_a4" id="sq_a4_bb" />
+      <input type="radio" name="sq_a4" id="sq_a4_br" />
+      <input type="radio" name="sq_a4" id="sq_a4_bq" />
+      <input type="radio" name="sq_a4" id="sq_a4_bk" />
+      <input type="radio" name="sq_b4" id="sq_b4_e" checked />
+      <input type="radio" name="sq_b4" id="sq_b4_wp" />
+      <input type="radio" name="sq_b4" id="sq_b4_wn" />
+      <input type="radio" name="sq_b4" id="sq_b4_wb" />
+      <input type="radio" name="sq_b4" id="sq_b4_wr" />
+      <input type="radio" name="sq_b4" id="sq_b4_wq" />
+      <input type="radio" name="sq_b4" id="sq_b4_wk" />
+      <input type="radio" name="sq_b4" id="sq_b4_bp" />
+      <input type="radio" name="sq_b4" id="sq_b4_bn" />
+      <input type="radio" name="sq_b4" id="sq_b4_bb" />
+      <input type="radio" name="sq_b4" id="sq_b4_br" />
+      <input type="radio" name="sq_b4" id="sq_b4_bq" />
+      <input type="radio" name="sq_b4" id="sq_b4_bk" />
+      <input type="radio" name="sq_c4" id="sq_c4_e" checked />
+      <input type="radio" name="sq_c4" id="sq_c4_wp" />
+      <input type="radio" name="sq_c4" id="sq_c4_wn" />
+      <input type="radio" name="sq_c4" id="sq_c4_wb" />
+      <input type="radio" name="sq_c4" id="sq_c4_wr" />
+      <input type="radio" name="sq_c4" id="sq_c4_wq" />
+      <input type="radio" name="sq_c4" id="sq_c4_wk" />
+      <input type="radio" name="sq_c4" id="sq_c4_bp" />
+      <input type="radio" name="sq_c4" id="sq_c4_bn" />
+      <input type="radio" name="sq_c4" id="sq_c4_bb" />
+      <input type="radio" name="sq_c4" id="sq_c4_br" />
+      <input type="radio" name="sq_c4" id="sq_c4_bq" />
+      <input type="radio" name="sq_c4" id="sq_c4_bk" />
+      <input type="radio" name="sq_d4" id="sq_d4_e" checked />
+      <input type="radio" name="sq_d4" id="sq_d4_wp" />
+      <input type="radio" name="sq_d4" id="sq_d4_wn" />
+      <input type="radio" name="sq_d4" id="sq_d4_wb" />
+      <input type="radio" name="sq_d4" id="sq_d4_wr" />
+      <input type="radio" name="sq_d4" id="sq_d4_wq" />
+      <input type="radio" name="sq_d4" id="sq_d4_wk" />
+      <input type="radio" name="sq_d4" id="sq_d4_bp" />
+      <input type="radio" name="sq_d4" id="sq_d4_bn" />
+      <input type="radio" name="sq_d4" id="sq_d4_bb" />
+      <input type="radio" name="sq_d4" id="sq_d4_br" />
+      <input type="radio" name="sq_d4" id="sq_d4_bq" />
+      <input type="radio" name="sq_d4" id="sq_d4_bk" />
+      <input type="radio" name="sq_e4" id="sq_e4_e" checked />
+      <input type="radio" name="sq_e4" id="sq_e4_wp" />
+      <input type="radio" name="sq_e4" id="sq_e4_wn" />
+      <input type="radio" name="sq_e4" id="sq_e4_wb" />
+      <input type="radio" name="sq_e4" id="sq_e4_wr" />
+      <input type="radio" name="sq_e4" id="sq_e4_wq" />
+      <input type="radio" name="sq_e4" id="sq_e4_wk" />
+      <input type="radio" name="sq_e4" id="sq_e4_bp" />
+      <input type="radio" name="sq_e4" id="sq_e4_bn" />
+      <input type="radio" name="sq_e4" id="sq_e4_bb" />
+      <input type="radio" name="sq_e4" id="sq_e4_br" />
+      <input type="radio" name="sq_e4" id="sq_e4_bq" />
+      <input type="radio" name="sq_e4" id="sq_e4_bk" />
+      <input type="radio" name="sq_f4" id="sq_f4_e" checked />
+      <input type="radio" name="sq_f4" id="sq_f4_wp" />
+      <input type="radio" name="sq_f4" id="sq_f4_wn" />
+      <input type="radio" name="sq_f4" id="sq_f4_wb" />
+      <input type="radio" name="sq_f4" id="sq_f4_wr" />
+      <input type="radio" name="sq_f4" id="sq_f4_wq" />
+      <input type="radio" name="sq_f4" id="sq_f4_wk" />
+      <input type="radio" name="sq_f4" id="sq_f4_bp" />
+      <input type="radio" name="sq_f4" id="sq_f4_bn" />
+      <input type="radio" name="sq_f4" id="sq_f4_bb" />
+      <input type="radio" name="sq_f4" id="sq_f4_br" />
+      <input type="radio" name="sq_f4" id="sq_f4_bq" />
+      <input type="radio" name="sq_f4" id="sq_f4_bk" />
+      <input type="radio" name="sq_g4" id="sq_g4_e" checked />
+      <input type="radio" name="sq_g4" id="sq_g4_wp" />
+      <input type="radio" name="sq_g4" id="sq_g4_wn" />
+      <input type="radio" name="sq_g4" id="sq_g4_wb" />
+      <input type="radio" name="sq_g4" id="sq_g4_wr" />
+      <input type="radio" name="sq_g4" id="sq_g4_wq" />
+      <input type="radio" name="sq_g4" id="sq_g4_wk" />
+      <input type="radio" name="sq_g4" id="sq_g4_bp" />
+      <input type="radio" name="sq_g4" id="sq_g4_bn" />
+      <input type="radio" name="sq_g4" id="sq_g4_bb" />
+      <input type="radio" name="sq_g4" id="sq_g4_br" />
+      <input type="radio" name="sq_g4" id="sq_g4_bq" />
+      <input type="radio" name="sq_g4" id="sq_g4_bk" />
+      <input type="radio" name="sq_h4" id="sq_h4_e" checked />
+      <input type="radio" name="sq_h4" id="sq_h4_wp" />
+      <input type="radio" name="sq_h4" id="sq_h4_wn" />
+      <input type="radio" name="sq_h4" id="sq_h4_wb" />
+      <input type="radio" name="sq_h4" id="sq_h4_wr" />
+      <input type="radio" name="sq_h4" id="sq_h4_wq" />
+      <input type="radio" name="sq_h4" id="sq_h4_wk" />
+      <input type="radio" name="sq_h4" id="sq_h4_bp" />
+      <input type="radio" name="sq_h4" id="sq_h4_bn" />
+      <input type="radio" name="sq_h4" id="sq_h4_bb" />
+      <input type="radio" name="sq_h4" id="sq_h4_br" />
+      <input type="radio" name="sq_h4" id="sq_h4_bq" />
+      <input type="radio" name="sq_h4" id="sq_h4_bk" />
+      <input type="radio" name="sq_a5" id="sq_a5_e" checked />
+      <input type="radio" name="sq_a5" id="sq_a5_wp" />
+      <input type="radio" name="sq_a5" id="sq_a5_wn" />
+      <input type="radio" name="sq_a5" id="sq_a5_wb" />
+      <input type="radio" name="sq_a5" id="sq_a5_wr" />
+      <input type="radio" name="sq_a5" id="sq_a5_wq" />
+      <input type="radio" name="sq_a5" id="sq_a5_wk" />
+      <input type="radio" name="sq_a5" id="sq_a5_bp" />
+      <input type="radio" name="sq_a5" id="sq_a5_bn" />
+      <input type="radio" name="sq_a5" id="sq_a5_bb" />
+      <input type="radio" name="sq_a5" id="sq_a5_br" />
+      <input type="radio" name="sq_a5" id="sq_a5_bq" />
+      <input type="radio" name="sq_a5" id="sq_a5_bk" />
+      <input type="radio" name="sq_b5" id="sq_b5_e" checked />
+      <input type="radio" name="sq_b5" id="sq_b5_wp" />
+      <input type="radio" name="sq_b5" id="sq_b5_wn" />
+      <input type="radio" name="sq_b5" id="sq_b5_wb" />
+      <input type="radio" name="sq_b5" id="sq_b5_wr" />
+      <input type="radio" name="sq_b5" id="sq_b5_wq" />
+      <input type="radio" name="sq_b5" id="sq_b5_wk" />
+      <input type="radio" name="sq_b5" id="sq_b5_bp" />
+      <input type="radio" name="sq_b5" id="sq_b5_bn" />
+      <input type="radio" name="sq_b5" id="sq_b5_bb" />
+      <input type="radio" name="sq_b5" id="sq_b5_br" />
+      <input type="radio" name="sq_b5" id="sq_b5_bq" />
+      <input type="radio" name="sq_b5" id="sq_b5_bk" />
+      <input type="radio" name="sq_c5" id="sq_c5_e" checked />
+      <input type="radio" name="sq_c5" id="sq_c5_wp" />
+      <input type="radio" name="sq_c5" id="sq_c5_wn" />
+      <input type="radio" name="sq_c5" id="sq_c5_wb" />
+      <input type="radio" name="sq_c5" id="sq_c5_wr" />
+      <input type="radio" name="sq_c5" id="sq_c5_wq" />
+      <input type="radio" name="sq_c5" id="sq_c5_wk" />
+      <input type="radio" name="sq_c5" id="sq_c5_bp" />
+      <input type="radio" name="sq_c5" id="sq_c5_bn" />
+      <input type="radio" name="sq_c5" id="sq_c5_bb" />
+      <input type="radio" name="sq_c5" id="sq_c5_br" />
+      <input type="radio" name="sq_c5" id="sq_c5_bq" />
+      <input type="radio" name="sq_c5" id="sq_c5_bk" />
+      <input type="radio" name="sq_d5" id="sq_d5_e" checked />
+      <input type="radio" name="sq_d5" id="sq_d5_wp" />
+      <input type="radio" name="sq_d5" id="sq_d5_wn" />
+      <input type="radio" name="sq_d5" id="sq_d5_wb" />
+      <input type="radio" name="sq_d5" id="sq_d5_wr" />
+      <input type="radio" name="sq_d5" id="sq_d5_wq" />
+      <input type="radio" name="sq_d5" id="sq_d5_wk" />
+      <input type="radio" name="sq_d5" id="sq_d5_bp" />
+      <input type="radio" name="sq_d5" id="sq_d5_bn" />
+      <input type="radio" name="sq_d5" id="sq_d5_bb" />
+      <input type="radio" name="sq_d5" id="sq_d5_br" />
+      <input type="radio" name="sq_d5" id="sq_d5_bq" />
+      <input type="radio" name="sq_d5" id="sq_d5_bk" />
+      <input type="radio" name="sq_e5" id="sq_e5_e" checked />
+      <input type="radio" name="sq_e5" id="sq_e5_wp" />
+      <input type="radio" name="sq_e5" id="sq_e5_wn" />
+      <input type="radio" name="sq_e5" id="sq_e5_wb" />
+      <input type="radio" name="sq_e5" id="sq_e5_wr" />
+      <input type="radio" name="sq_e5" id="sq_e5_wq" />
+      <input type="radio" name="sq_e5" id="sq_e5_wk" />
+      <input type="radio" name="sq_e5" id="sq_e5_bp" />
+      <input type="radio" name="sq_e5" id="sq_e5_bn" />
+      <input type="radio" name="sq_e5" id="sq_e5_bb" />
+      <input type="radio" name="sq_e5" id="sq_e5_br" />
+      <input type="radio" name="sq_e5" id="sq_e5_bq" />
+      <input type="radio" name="sq_e5" id="sq_e5_bk" />
+      <input type="radio" name="sq_f5" id="sq_f5_e" checked />
+      <input type="radio" name="sq_f5" id="sq_f5_wp" />
+      <input type="radio" name="sq_f5" id="sq_f5_wn" />
+      <input type="radio" name="sq_f5" id="sq_f5_wb" />
+      <input type="radio" name="sq_f5" id="sq_f5_wr" />
+      <input type="radio" name="sq_f5" id="sq_f5_wq" />
+      <input type="radio" name="sq_f5" id="sq_f5_wk" />
+      <input type="radio" name="sq_f5" id="sq_f5_bp" />
+      <input type="radio" name="sq_f5" id="sq_f5_bn" />
+      <input type="radio" name="sq_f5" id="sq_f5_bb" />
+      <input type="radio" name="sq_f5" id="sq_f5_br" />
+      <input type="radio" name="sq_f5" id="sq_f5_bq" />
+      <input type="radio" name="sq_f5" id="sq_f5_bk" />
+      <input type="radio" name="sq_g5" id="sq_g5_e" checked />
+      <input type="radio" name="sq_g5" id="sq_g5_wp" />
+      <input type="radio" name="sq_g5" id="sq_g5_wn" />
+      <input type="radio" name="sq_g5" id="sq_g5_wb" />
+      <input type="radio" name="sq_g5" id="sq_g5_wr" />
+      <input type="radio" name="sq_g5" id="sq_g5_wq" />
+      <input type="radio" name="sq_g5" id="sq_g5_wk" />
+      <input type="radio" name="sq_g5" id="sq_g5_bp" />
+      <input type="radio" name="sq_g5" id="sq_g5_bn" />
+      <input type="radio" name="sq_g5" id="sq_g5_bb" />
+      <input type="radio" name="sq_g5" id="sq_g5_br" />
+      <input type="radio" name="sq_g5" id="sq_g5_bq" />
+      <input type="radio" name="sq_g5" id="sq_g5_bk" />
+      <input type="radio" name="sq_h5" id="sq_h5_e" checked />
+      <input type="radio" name="sq_h5" id="sq_h5_wp" />
+      <input type="radio" name="sq_h5" id="sq_h5_wn" />
+      <input type="radio" name="sq_h5" id="sq_h5_wb" />
+      <input type="radio" name="sq_h5" id="sq_h5_wr" />
+      <input type="radio" name="sq_h5" id="sq_h5_wq" />
+      <input type="radio" name="sq_h5" id="sq_h5_wk" />
+      <input type="radio" name="sq_h5" id="sq_h5_bp" />
+      <input type="radio" name="sq_h5" id="sq_h5_bn" />
+      <input type="radio" name="sq_h5" id="sq_h5_bb" />
+      <input type="radio" name="sq_h5" id="sq_h5_br" />
+      <input type="radio" name="sq_h5" id="sq_h5_bq" />
+      <input type="radio" name="sq_h5" id="sq_h5_bk" />
+      <input type="radio" name="sq_a6" id="sq_a6_e" checked />
+      <input type="radio" name="sq_a6" id="sq_a6_wp" />
+      <input type="radio" name="sq_a6" id="sq_a6_wn" />
+      <input type="radio" name="sq_a6" id="sq_a6_wb" />
+      <input type="radio" name="sq_a6" id="sq_a6_wr" />
+      <input type="radio" name="sq_a6" id="sq_a6_wq" />
+      <input type="radio" name="sq_a6" id="sq_a6_wk" />
+      <input type="radio" name="sq_a6" id="sq_a6_bp" />
+      <input type="radio" name="sq_a6" id="sq_a6_bn" />
+      <input type="radio" name="sq_a6" id="sq_a6_bb" />
+      <input type="radio" name="sq_a6" id="sq_a6_br" />
+      <input type="radio" name="sq_a6" id="sq_a6_bq" />
+      <input type="radio" name="sq_a6" id="sq_a6_bk" />
+      <input type="radio" name="sq_b6" id="sq_b6_e" checked />
+      <input type="radio" name="sq_b6" id="sq_b6_wp" />
+      <input type="radio" name="sq_b6" id="sq_b6_wn" />
+      <input type="radio" name="sq_b6" id="sq_b6_wb" />
+      <input type="radio" name="sq_b6" id="sq_b6_wr" />
+      <input type="radio" name="sq_b6" id="sq_b6_wq" />
+      <input type="radio" name="sq_b6" id="sq_b6_wk" />
+      <input type="radio" name="sq_b6" id="sq_b6_bp" />
+      <input type="radio" name="sq_b6" id="sq_b6_bn" />
+      <input type="radio" name="sq_b6" id="sq_b6_bb" />
+      <input type="radio" name="sq_b6" id="sq_b6_br" />
+      <input type="radio" name="sq_b6" id="sq_b6_bq" />
+      <input type="radio" name="sq_b6" id="sq_b6_bk" />
+      <input type="radio" name="sq_c6" id="sq_c6_e" checked />
+      <input type="radio" name="sq_c6" id="sq_c6_wp" />
+      <input type="radio" name="sq_c6" id="sq_c6_wn" />
+      <input type="radio" name="sq_c6" id="sq_c6_wb" />
+      <input type="radio" name="sq_c6" id="sq_c6_wr" />
+      <input type="radio" name="sq_c6" id="sq_c6_wq" />
+      <input type="radio" name="sq_c6" id="sq_c6_wk" />
+      <input type="radio" name="sq_c6" id="sq_c6_bp" />
+      <input type="radio" name="sq_c6" id="sq_c6_bn" />
+      <input type="radio" name="sq_c6" id="sq_c6_bb" />
+      <input type="radio" name="sq_c6" id="sq_c6_br" />
+      <input type="radio" name="sq_c6" id="sq_c6_bq" />
+      <input type="radio" name="sq_c6" id="sq_c6_bk" />
+      <input type="radio" name="sq_d6" id="sq_d6_e" checked />
+      <input type="radio" name="sq_d6" id="sq_d6_wp" />
+      <input type="radio" name="sq_d6" id="sq_d6_wn" />
+      <input type="radio" name="sq_d6" id="sq_d6_wb" />
+      <input type="radio" name="sq_d6" id="sq_d6_wr" />
+      <input type="radio" name="sq_d6" id="sq_d6_wq" />
+      <input type="radio" name="sq_d6" id="sq_d6_wk" />
+      <input type="radio" name="sq_d6" id="sq_d6_bp" />
+      <input type="radio" name="sq_d6" id="sq_d6_bn" />
+      <input type="radio" name="sq_d6" id="sq_d6_bb" />
+      <input type="radio" name="sq_d6" id="sq_d6_br" />
+      <input type="radio" name="sq_d6" id="sq_d6_bq" />
+      <input type="radio" name="sq_d6" id="sq_d6_bk" />
+      <input type="radio" name="sq_e6" id="sq_e6_e" checked />
+      <input type="radio" name="sq_e6" id="sq_e6_wp" />
+      <input type="radio" name="sq_e6" id="sq_e6_wn" />
+      <input type="radio" name="sq_e6" id="sq_e6_wb" />
+      <input type="radio" name="sq_e6" id="sq_e6_wr" />
+      <input type="radio" name="sq_e6" id="sq_e6_wq" />
+      <input type="radio" name="sq_e6" id="sq_e6_wk" />
+      <input type="radio" name="sq_e6" id="sq_e6_bp" />
+      <input type="radio" name="sq_e6" id="sq_e6_bn" />
+      <input type="radio" name="sq_e6" id="sq_e6_bb" />
+      <input type="radio" name="sq_e6" id="sq_e6_br" />
+      <input type="radio" name="sq_e6" id="sq_e6_bq" />
+      <input type="radio" name="sq_e6" id="sq_e6_bk" />
+      <input type="radio" name="sq_f6" id="sq_f6_e" checked />
+      <input type="radio" name="sq_f6" id="sq_f6_wp" />
+      <input type="radio" name="sq_f6" id="sq_f6_wn" />
+      <input type="radio" name="sq_f6" id="sq_f6_wb" />
+      <input type="radio" name="sq_f6" id="sq_f6_wr" />
+      <input type="radio" name="sq_f6" id="sq_f6_wq" />
+      <input type="radio" name="sq_f6" id="sq_f6_wk" />
+      <input type="radio" name="sq_f6" id="sq_f6_bp" />
+      <input type="radio" name="sq_f6" id="sq_f6_bn" />
+      <input type="radio" name="sq_f6" id="sq_f6_bb" />
+      <input type="radio" name="sq_f6" id="sq_f6_br" />
+      <input type="radio" name="sq_f6" id="sq_f6_bq" />
+      <input type="radio" name="sq_f6" id="sq_f6_bk" />
+      <input type="radio" name="sq_g6" id="sq_g6_e" checked />
+      <input type="radio" name="sq_g6" id="sq_g6_wp" />
+      <input type="radio" name="sq_g6" id="sq_g6_wn" />
+      <input type="radio" name="sq_g6" id="sq_g6_wb" />
+      <input type="radio" name="sq_g6" id="sq_g6_wr" />
+      <input type="radio" name="sq_g6" id="sq_g6_wq" />
+      <input type="radio" name="sq_g6" id="sq_g6_wk" />
+      <input type="radio" name="sq_g6" id="sq_g6_bp" />
+      <input type="radio" name="sq_g6" id="sq_g6_bn" />
+      <input type="radio" name="sq_g6" id="sq_g6_bb" />
+      <input type="radio" name="sq_g6" id="sq_g6_br" />
+      <input type="radio" name="sq_g6" id="sq_g6_bq" />
+      <input type="radio" name="sq_g6" id="sq_g6_bk" />
+      <input type="radio" name="sq_h6" id="sq_h6_e" checked />
+      <input type="radio" name="sq_h6" id="sq_h6_wp" />
+      <input type="radio" name="sq_h6" id="sq_h6_wn" />
+      <input type="radio" name="sq_h6" id="sq_h6_wb" />
+      <input type="radio" name="sq_h6" id="sq_h6_wr" />
+      <input type="radio" name="sq_h6" id="sq_h6_wq" />
+      <input type="radio" name="sq_h6" id="sq_h6_wk" />
+      <input type="radio" name="sq_h6" id="sq_h6_bp" />
+      <input type="radio" name="sq_h6" id="sq_h6_bn" />
+      <input type="radio" name="sq_h6" id="sq_h6_bb" />
+      <input type="radio" name="sq_h6" id="sq_h6_br" />
+      <input type="radio" name="sq_h6" id="sq_h6_bq" />
+      <input type="radio" name="sq_h6" id="sq_h6_bk" />
+      <input type="radio" name="sq_a7" id="sq_a7_e" />
+      <input type="radio" name="sq_a7" id="sq_a7_wp" />
+      <input type="radio" name="sq_a7" id="sq_a7_wn" />
+      <input type="radio" name="sq_a7" id="sq_a7_wb" />
+      <input type="radio" name="sq_a7" id="sq_a7_wr" />
+      <input type="radio" name="sq_a7" id="sq_a7_wq" />
+      <input type="radio" name="sq_a7" id="sq_a7_wk" />
+      <input type="radio" name="sq_a7" id="sq_a7_bp" checked />
+      <input type="radio" name="sq_a7" id="sq_a7_bn" />
+      <input type="radio" name="sq_a7" id="sq_a7_bb" />
+      <input type="radio" name="sq_a7" id="sq_a7_br" />
+      <input type="radio" name="sq_a7" id="sq_a7_bq" />
+      <input type="radio" name="sq_a7" id="sq_a7_bk" />
+      <input type="radio" name="sq_b7" id="sq_b7_e" />
+      <input type="radio" name="sq_b7" id="sq_b7_wp" />
+      <input type="radio" name="sq_b7" id="sq_b7_wn" />
+      <input type="radio" name="sq_b7" id="sq_b7_wb" />
+      <input type="radio" name="sq_b7" id="sq_b7_wr" />
+      <input type="radio" name="sq_b7" id="sq_b7_wq" />
+      <input type="radio" name="sq_b7" id="sq_b7_wk" />
+      <input type="radio" name="sq_b7" id="sq_b7_bp" checked />
+      <input type="radio" name="sq_b7" id="sq_b7_bn" />
+      <input type="radio" name="sq_b7" id="sq_b7_bb" />
+      <input type="radio" name="sq_b7" id="sq_b7_br" />
+      <input type="radio" name="sq_b7" id="sq_b7_bq" />
+      <input type="radio" name="sq_b7" id="sq_b7_bk" />
+      <input type="radio" name="sq_c7" id="sq_c7_e" />
+      <input type="radio" name="sq_c7" id="sq_c7_wp" />
+      <input type="radio" name="sq_c7" id="sq_c7_wn" />
+      <input type="radio" name="sq_c7" id="sq_c7_wb" />
+      <input type="radio" name="sq_c7" id="sq_c7_wr" />
+      <input type="radio" name="sq_c7" id="sq_c7_wq" />
+      <input type="radio" name="sq_c7" id="sq_c7_wk" />
+      <input type="radio" name="sq_c7" id="sq_c7_bp" checked />
+      <input type="radio" name="sq_c7" id="sq_c7_bn" />
+      <input type="radio" name="sq_c7" id="sq_c7_bb" />
+      <input type="radio" name="sq_c7" id="sq_c7_br" />
+      <input type="radio" name="sq_c7" id="sq_c7_bq" />
+      <input type="radio" name="sq_c7" id="sq_c7_bk" />
+      <input type="radio" name="sq_d7" id="sq_d7_e" />
+      <input type="radio" name="sq_d7" id="sq_d7_wp" />
+      <input type="radio" name="sq_d7" id="sq_d7_wn" />
+      <input type="radio" name="sq_d7" id="sq_d7_wb" />
+      <input type="radio" name="sq_d7" id="sq_d7_wr" />
+      <input type="radio" name="sq_d7" id="sq_d7_wq" />
+      <input type="radio" name="sq_d7" id="sq_d7_wk" />
+      <input type="radio" name="sq_d7" id="sq_d7_bp" checked />
+      <input type="radio" name="sq_d7" id="sq_d7_bn" />
+      <input type="radio" name="sq_d7" id="sq_d7_bb" />
+      <input type="radio" name="sq_d7" id="sq_d7_br" />
+      <input type="radio" name="sq_d7" id="sq_d7_bq" />
+      <input type="radio" name="sq_d7" id="sq_d7_bk" />
+      <input type="radio" name="sq_e7" id="sq_e7_e" />
+      <input type="radio" name="sq_e7" id="sq_e7_wp" />
+      <input type="radio" name="sq_e7" id="sq_e7_wn" />
+      <input type="radio" name="sq_e7" id="sq_e7_wb" />
+      <input type="radio" name="sq_e7" id="sq_e7_wr" />
+      <input type="radio" name="sq_e7" id="sq_e7_wq" />
+      <input type="radio" name="sq_e7" id="sq_e7_wk" />
+      <input type="radio" name="sq_e7" id="sq_e7_bp" checked />
+      <input type="radio" name="sq_e7" id="sq_e7_bn" />
+      <input type="radio" name="sq_e7" id="sq_e7_bb" />
+      <input type="radio" name="sq_e7" id="sq_e7_br" />
+      <input type="radio" name="sq_e7" id="sq_e7_bq" />
+      <input type="radio" name="sq_e7" id="sq_e7_bk" />
+      <input type="radio" name="sq_f7" id="sq_f7_e" />
+      <input type="radio" name="sq_f7" id="sq_f7_wp" />
+      <input type="radio" name="sq_f7" id="sq_f7_wn" />
+      <input type="radio" name="sq_f7" id="sq_f7_wb" />
+      <input type="radio" name="sq_f7" id="sq_f7_wr" />
+      <input type="radio" name="sq_f7" id="sq_f7_wq" />
+      <input type="radio" name="sq_f7" id="sq_f7_wk" />
+      <input type="radio" name="sq_f7" id="sq_f7_bp" checked />
+      <input type="radio" name="sq_f7" id="sq_f7_bn" />
+      <input type="radio" name="sq_f7" id="sq_f7_bb" />
+      <input type="radio" name="sq_f7" id="sq_f7_br" />
+      <input type="radio" name="sq_f7" id="sq_f7_bq" />
+      <input type="radio" name="sq_f7" id="sq_f7_bk" />
+      <input type="radio" name="sq_g7" id="sq_g7_e" />
+      <input type="radio" name="sq_g7" id="sq_g7_wp" />
+      <input type="radio" name="sq_g7" id="sq_g7_wn" />
+      <input type="radio" name="sq_g7" id="sq_g7_wb" />
+      <input type="radio" name="sq_g7" id="sq_g7_wr" />
+      <input type="radio" name="sq_g7" id="sq_g7_wq" />
+      <input type="radio" name="sq_g7" id="sq_g7_wk" />
+      <input type="radio" name="sq_g7" id="sq_g7_bp" checked />
+      <input type="radio" name="sq_g7" id="sq_g7_bn" />
+      <input type="radio" name="sq_g7" id="sq_g7_bb" />
+      <input type="radio" name="sq_g7" id="sq_g7_br" />
+      <input type="radio" name="sq_g7" id="sq_g7_bq" />
+      <input type="radio" name="sq_g7" id="sq_g7_bk" />
+      <input type="radio" name="sq_h7" id="sq_h7_e" />
+      <input type="radio" name="sq_h7" id="sq_h7_wp" />
+      <input type="radio" name="sq_h7" id="sq_h7_wn" />
+      <input type="radio" name="sq_h7" id="sq_h7_wb" />
+      <input type="radio" name="sq_h7" id="sq_h7_wr" />
+      <input type="radio" name="sq_h7" id="sq_h7_wq" />
+      <input type="radio" name="sq_h7" id="sq_h7_wk" />
+      <input type="radio" name="sq_h7" id="sq_h7_bp" checked />
+      <input type="radio" name="sq_h7" id="sq_h7_bn" />
+      <input type="radio" name="sq_h7" id="sq_h7_bb" />
+      <input type="radio" name="sq_h7" id="sq_h7_br" />
+      <input type="radio" name="sq_h7" id="sq_h7_bq" />
+      <input type="radio" name="sq_h7" id="sq_h7_bk" />
+      <input type="radio" name="sq_a8" id="sq_a8_e" />
+      <input type="radio" name="sq_a8" id="sq_a8_wp" />
+      <input type="radio" name="sq_a8" id="sq_a8_wn" />
+      <input type="radio" name="sq_a8" id="sq_a8_wb" />
+      <input type="radio" name="sq_a8" id="sq_a8_wr" />
+      <input type="radio" name="sq_a8" id="sq_a8_wq" />
+      <input type="radio" name="sq_a8" id="sq_a8_wk" />
+      <input type="radio" name="sq_a8" id="sq_a8_bp" />
+      <input type="radio" name="sq_a8" id="sq_a8_bn" />
+      <input type="radio" name="sq_a8" id="sq_a8_bb" />
+      <input type="radio" name="sq_a8" id="sq_a8_br" checked />
+      <input type="radio" name="sq_a8" id="sq_a8_bq" />
+      <input type="radio" name="sq_a8" id="sq_a8_bk" />
+      <input type="radio" name="sq_b8" id="sq_b8_e" />
+      <input type="radio" name="sq_b8" id="sq_b8_wp" />
+      <input type="radio" name="sq_b8" id="sq_b8_wn" />
+      <input type="radio" name="sq_b8" id="sq_b8_wb" />
+      <input type="radio" name="sq_b8" id="sq_b8_wr" />
+      <input type="radio" name="sq_b8" id="sq_b8_wq" />
+      <input type="radio" name="sq_b8" id="sq_b8_wk" />
+      <input type="radio" name="sq_b8" id="sq_b8_bp" />
+      <input type="radio" name="sq_b8" id="sq_b8_bn" checked />
+      <input type="radio" name="sq_b8" id="sq_b8_bb" />
+      <input type="radio" name="sq_b8" id="sq_b8_br" />
+      <input type="radio" name="sq_b8" id="sq_b8_bq" />
+      <input type="radio" name="sq_b8" id="sq_b8_bk" />
+      <input type="radio" name="sq_c8" id="sq_c8_e" />
+      <input type="radio" name="sq_c8" id="sq_c8_wp" />
+      <input type="radio" name="sq_c8" id="sq_c8_wn" />
+      <input type="radio" name="sq_c8" id="sq_c8_wb" />
+      <input type="radio" name="sq_c8" id="sq_c8_wr" />
+      <input type="radio" name="sq_c8" id="sq_c8_wq" />
+      <input type="radio" name="sq_c8" id="sq_c8_wk" />
+      <input type="radio" name="sq_c8" id="sq_c8_bp" />
+      <input type="radio" name="sq_c8" id="sq_c8_bn" />
+      <input type="radio" name="sq_c8" id="sq_c8_bb" checked />
+      <input type="radio" name="sq_c8" id="sq_c8_br" />
+      <input type="radio" name="sq_c8" id="sq_c8_bq" />
+      <input type="radio" name="sq_c8" id="sq_c8_bk" />
+      <input type="radio" name="sq_d8" id="sq_d8_e" />
+      <input type="radio" name="sq_d8" id="sq_d8_wp" />
+      <input type="radio" name="sq_d8" id="sq_d8_wn" />
+      <input type="radio" name="sq_d8" id="sq_d8_wb" />
+      <input type="radio" name="sq_d8" id="sq_d8_wr" />
+      <input type="radio" name="sq_d8" id="sq_d8_wq" />
+      <input type="radio" name="sq_d8" id="sq_d8_wk" />
+      <input type="radio" name="sq_d8" id="sq_d8_bp" />
+      <input type="radio" name="sq_d8" id="sq_d8_bn" />
+      <input type="radio" name="sq_d8" id="sq_d8_bb" />
+      <input type="radio" name="sq_d8" id="sq_d8_br" />
+      <input type="radio" name="sq_d8" id="sq_d8_bq" checked />
+      <input type="radio" name="sq_d8" id="sq_d8_bk" />
+      <input type="radio" name="sq_e8" id="sq_e8_e" />
+      <input type="radio" name="sq_e8" id="sq_e8_wp" />
+      <input type="radio" name="sq_e8" id="sq_e8_wn" />
+      <input type="radio" name="sq_e8" id="sq_e8_wb" />
+      <input type="radio" name="sq_e8" id="sq_e8_wr" />
+      <input type="radio" name="sq_e8" id="sq_e8_wq" />
+      <input type="radio" name="sq_e8" id="sq_e8_wk" />
+      <input type="radio" name="sq_e8" id="sq_e8_bp" />
+      <input type="radio" name="sq_e8" id="sq_e8_bn" />
+      <input type="radio" name="sq_e8" id="sq_e8_bb" />
+      <input type="radio" name="sq_e8" id="sq_e8_br" />
+      <input type="radio" name="sq_e8" id="sq_e8_bq" />
+      <input type="radio" name="sq_e8" id="sq_e8_bk" checked />
+      <input type="radio" name="sq_f8" id="sq_f8_e" />
+      <input type="radio" name="sq_f8" id="sq_f8_wp" />
+      <input type="radio" name="sq_f8" id="sq_f8_wn" />
+      <input type="radio" name="sq_f8" id="sq_f8_wb" />
+      <input type="radio" name="sq_f8" id="sq_f8_wr" />
+      <input type="radio" name="sq_f8" id="sq_f8_wq" />
+      <input type="radio" name="sq_f8" id="sq_f8_wk" />
+      <input type="radio" name="sq_f8" id="sq_f8_bp" />
+      <input type="radio" name="sq_f8" id="sq_f8_bn" />
+      <input type="radio" name="sq_f8" id="sq_f8_bb" checked />
+      <input type="radio" name="sq_f8" id="sq_f8_br" />
+      <input type="radio" name="sq_f8" id="sq_f8_bq" />
+      <input type="radio" name="sq_f8" id="sq_f8_bk" />
+      <input type="radio" name="sq_g8" id="sq_g8_e" />
+      <input type="radio" name="sq_g8" id="sq_g8_wp" />
+      <input type="radio" name="sq_g8" id="sq_g8_wn" />
+      <input type="radio" name="sq_g8" id="sq_g8_wb" />
+      <input type="radio" name="sq_g8" id="sq_g8_wr" />
+      <input type="radio" name="sq_g8" id="sq_g8_wq" />
+      <input type="radio" name="sq_g8" id="sq_g8_wk" />
+      <input type="radio" name="sq_g8" id="sq_g8_bp" />
+      <input type="radio" name="sq_g8" id="sq_g8_bn" checked />
+      <input type="radio" name="sq_g8" id="sq_g8_bb" />
+      <input type="radio" name="sq_g8" id="sq_g8_br" />
+      <input type="radio" name="sq_g8" id="sq_g8_bq" />
+      <input type="radio" name="sq_g8" id="sq_g8_bk" />
+      <input type="radio" name="sq_h8" id="sq_h8_e" />
+      <input type="radio" name="sq_h8" id="sq_h8_wp" />
+      <input type="radio" name="sq_h8" id="sq_h8_wn" />
+      <input type="radio" name="sq_h8" id="sq_h8_wb" />
+      <input type="radio" name="sq_h8" id="sq_h8_wr" />
+      <input type="radio" name="sq_h8" id="sq_h8_wq" />
+      <input type="radio" name="sq_h8" id="sq_h8_wk" />
+      <input type="radio" name="sq_h8" id="sq_h8_bp" />
+      <input type="radio" name="sq_h8" id="sq_h8_bn" />
+      <input type="radio" name="sq_h8" id="sq_h8_bb" />
+      <input type="radio" name="sq_h8" id="sq_h8_br" checked />
+      <input type="radio" name="sq_h8" id="sq_h8_bq" />
+      <input type="radio" name="sq_h8" id="sq_h8_bk" />
+      <main class="app">
+        <header>
+          <h1>Strict CSS Random Chess Board</h1>
+          <p>
+            Quick play loop: pick side to move, click a highlighted origin square, then click a highlighted legal target.
+            Default state is White to move in Play mode.
+          </p>
+        </header>
+        <section class="controls quick-controls">
+          <div class="group quick-group">
+            <h2>Quick Play</h2>
+            <p class="hint">1) Play mode, 2) choose side, 3) click origin, 4) click legal target.</p>
+            <div class="buttons">
+              <label for="interaction_play">Play</label>
+              <label for="interaction_edit">Edit Board</label>
+              <label for="side_w">White To Move</label>
+              <label for="side_b">Black To Move</label>
+              <label for="rng_off">Manual Pick</label>
+              <label for="rng_on">Roulette Pick</label>
+              <button type="reset">Reset Start Position</button>
+            </div>
+          </div>
+          <div class="group">
+            <h2>Use</h2>
+            <p class="hint">Playable squares are auto-detected from real board occupancy for the selected side.</p>
+            <p class="hint">If a destination click leaves no legal targets, click another highlighted origin square.</p>
+          </div>
+        </section>
+        <section class="status compact-status">
+          <p><strong>Side:</strong> <span class="side-value"></span></p>
+          <p><strong>Origin:</strong> <span class="origin-value"></span></p>
+          <p><strong>Mode:</strong> <span class="interaction-value"></span></p>
+          <p><strong>Picker:</strong> <span class="rng-value"></span></p>
+          <p><strong>State:</strong> Occupancy-aware pseudo-legal</p>
+        </section>
+        <section class="legend">
+          <span class="chip select">Selectable origin</span>
+          <span class="chip origin">Selected origin</span>
+          <span class="chip legal">Legal target</span>
+          <span class="chip capture">Capture target</span>
+        </section>
+        <details class="advanced">
+          <summary>Advanced Board Editing</summary>
+          <section class="controls advanced-controls">
+            <div class="group">
+              <h2>Piece Probe</h2>
+              <p class="hint">Optional: force piece-type probe metadata (does not gate move availability).</p>
+              <div class="buttons piece-buttons compact-piece-buttons">
+                <label for="move_wp">♙ WP</label>
+                <label for="move_wn">♘ WN</label>
+                <label for="move_wb">♗ WB</label>
+                <label for="move_wr">♖ WR</label>
+                <label for="move_wq">♕ WQ</label>
+                <label for="move_wk">♔ WK</label>
+                <label for="move_bp">♟ BP</label>
+                <label for="move_bn">♞ BN</label>
+                <label for="move_bb">♝ BB</label>
+                <label for="move_br">♜ BR</label>
+                <label for="move_bq">♛ BQ</label>
+                <label for="move_bk">♚ BK</label>
+              </div>
+            </div>
+            <div class="group">
+              <h2>Brush</h2>
+              <div class="buttons piece-buttons">
+                <label for="brush_e">· Erase</label>
+                <label for="brush_wp">♙ White Pawn</label>
+                <label for="brush_wn">♘ White Knight</label>
+                <label for="brush_wb">♗ White Bishop</label>
+                <label for="brush_wr">♖ White Rook</label>
+                <label for="brush_wq">♕ White Queen</label>
+                <label for="brush_wk">♔ White King</label>
+                <label for="brush_bp">♟ Black Pawn</label>
+                <label for="brush_bn">♞ Black Knight</label>
+                <label for="brush_bb">♝ Black Bishop</label>
+                <label for="brush_br">♜ Black Rook</label>
+                <label for="brush_bq">♛ Black Queen</label>
+                <label for="brush_bk">♚ Black King</label>
+              </div>
+            </div>
+            <div class="group">
+              <h2>Debug</h2>
+              <p class="hint"><strong>Reference legal count (empty board):</strong> <span class="count-value"></span></p>
+              <p class="hint">Edit mode paints board states. Play mode uses side-gated occupancy-aware pseudo-legal move generation.</p>
+            </div>
+          </section>
+        </details>
+        <section class="board" aria-label="Chessboard">
+          <div class="sq sq-a8">
+            <label class="paint-layer paint-e" for="sq_a8_e" aria-label="paint a8 e"></label>
+            <label class="paint-layer paint-wp" for="sq_a8_wp" aria-label="paint a8 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_a8_wn" aria-label="paint a8 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_a8_wb" aria-label="paint a8 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_a8_wr" aria-label="paint a8 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_a8_wq" aria-label="paint a8 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_a8_wk" aria-label="paint a8 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_a8_bp" aria-label="paint a8 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_a8_bn" aria-label="paint a8 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_a8_bb" aria-label="paint a8 bb"></label>
+            <label class="paint-layer paint-br" for="sq_a8_br" aria-label="paint a8 br"></label>
+            <label class="paint-layer paint-bq" for="sq_a8_bq" aria-label="paint a8 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_a8_bk" aria-label="paint a8 bk"></label>
+            <label class="origin-layer" for="origin_a8" aria-label="select origin a8"></label>
+            <label class="move-layer" for="origin_a8" aria-label="move to a8"></label>
+            <span class="coord">a8</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-b8">
+            <label class="paint-layer paint-e" for="sq_b8_e" aria-label="paint b8 e"></label>
+            <label class="paint-layer paint-wp" for="sq_b8_wp" aria-label="paint b8 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_b8_wn" aria-label="paint b8 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_b8_wb" aria-label="paint b8 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_b8_wr" aria-label="paint b8 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_b8_wq" aria-label="paint b8 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_b8_wk" aria-label="paint b8 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_b8_bp" aria-label="paint b8 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_b8_bn" aria-label="paint b8 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_b8_bb" aria-label="paint b8 bb"></label>
+            <label class="paint-layer paint-br" for="sq_b8_br" aria-label="paint b8 br"></label>
+            <label class="paint-layer paint-bq" for="sq_b8_bq" aria-label="paint b8 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_b8_bk" aria-label="paint b8 bk"></label>
+            <label class="origin-layer" for="origin_b8" aria-label="select origin b8"></label>
+            <label class="move-layer" for="origin_b8" aria-label="move to b8"></label>
+            <span class="coord">b8</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-c8">
+            <label class="paint-layer paint-e" for="sq_c8_e" aria-label="paint c8 e"></label>
+            <label class="paint-layer paint-wp" for="sq_c8_wp" aria-label="paint c8 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_c8_wn" aria-label="paint c8 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_c8_wb" aria-label="paint c8 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_c8_wr" aria-label="paint c8 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_c8_wq" aria-label="paint c8 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_c8_wk" aria-label="paint c8 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_c8_bp" aria-label="paint c8 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_c8_bn" aria-label="paint c8 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_c8_bb" aria-label="paint c8 bb"></label>
+            <label class="paint-layer paint-br" for="sq_c8_br" aria-label="paint c8 br"></label>
+            <label class="paint-layer paint-bq" for="sq_c8_bq" aria-label="paint c8 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_c8_bk" aria-label="paint c8 bk"></label>
+            <label class="origin-layer" for="origin_c8" aria-label="select origin c8"></label>
+            <label class="move-layer" for="origin_c8" aria-label="move to c8"></label>
+            <span class="coord">c8</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-d8">
+            <label class="paint-layer paint-e" for="sq_d8_e" aria-label="paint d8 e"></label>
+            <label class="paint-layer paint-wp" for="sq_d8_wp" aria-label="paint d8 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_d8_wn" aria-label="paint d8 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_d8_wb" aria-label="paint d8 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_d8_wr" aria-label="paint d8 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_d8_wq" aria-label="paint d8 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_d8_wk" aria-label="paint d8 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_d8_bp" aria-label="paint d8 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_d8_bn" aria-label="paint d8 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_d8_bb" aria-label="paint d8 bb"></label>
+            <label class="paint-layer paint-br" for="sq_d8_br" aria-label="paint d8 br"></label>
+            <label class="paint-layer paint-bq" for="sq_d8_bq" aria-label="paint d8 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_d8_bk" aria-label="paint d8 bk"></label>
+            <label class="origin-layer" for="origin_d8" aria-label="select origin d8"></label>
+            <label class="move-layer" for="origin_d8" aria-label="move to d8"></label>
+            <span class="coord">d8</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-e8">
+            <label class="paint-layer paint-e" for="sq_e8_e" aria-label="paint e8 e"></label>
+            <label class="paint-layer paint-wp" for="sq_e8_wp" aria-label="paint e8 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_e8_wn" aria-label="paint e8 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_e8_wb" aria-label="paint e8 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_e8_wr" aria-label="paint e8 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_e8_wq" aria-label="paint e8 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_e8_wk" aria-label="paint e8 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_e8_bp" aria-label="paint e8 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_e8_bn" aria-label="paint e8 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_e8_bb" aria-label="paint e8 bb"></label>
+            <label class="paint-layer paint-br" for="sq_e8_br" aria-label="paint e8 br"></label>
+            <label class="paint-layer paint-bq" for="sq_e8_bq" aria-label="paint e8 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_e8_bk" aria-label="paint e8 bk"></label>
+            <label class="origin-layer" for="origin_e8" aria-label="select origin e8"></label>
+            <label class="move-layer" for="origin_e8" aria-label="move to e8"></label>
+            <span class="coord">e8</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-f8">
+            <label class="paint-layer paint-e" for="sq_f8_e" aria-label="paint f8 e"></label>
+            <label class="paint-layer paint-wp" for="sq_f8_wp" aria-label="paint f8 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_f8_wn" aria-label="paint f8 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_f8_wb" aria-label="paint f8 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_f8_wr" aria-label="paint f8 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_f8_wq" aria-label="paint f8 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_f8_wk" aria-label="paint f8 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_f8_bp" aria-label="paint f8 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_f8_bn" aria-label="paint f8 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_f8_bb" aria-label="paint f8 bb"></label>
+            <label class="paint-layer paint-br" for="sq_f8_br" aria-label="paint f8 br"></label>
+            <label class="paint-layer paint-bq" for="sq_f8_bq" aria-label="paint f8 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_f8_bk" aria-label="paint f8 bk"></label>
+            <label class="origin-layer" for="origin_f8" aria-label="select origin f8"></label>
+            <label class="move-layer" for="origin_f8" aria-label="move to f8"></label>
+            <span class="coord">f8</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-g8">
+            <label class="paint-layer paint-e" for="sq_g8_e" aria-label="paint g8 e"></label>
+            <label class="paint-layer paint-wp" for="sq_g8_wp" aria-label="paint g8 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_g8_wn" aria-label="paint g8 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_g8_wb" aria-label="paint g8 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_g8_wr" aria-label="paint g8 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_g8_wq" aria-label="paint g8 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_g8_wk" aria-label="paint g8 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_g8_bp" aria-label="paint g8 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_g8_bn" aria-label="paint g8 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_g8_bb" aria-label="paint g8 bb"></label>
+            <label class="paint-layer paint-br" for="sq_g8_br" aria-label="paint g8 br"></label>
+            <label class="paint-layer paint-bq" for="sq_g8_bq" aria-label="paint g8 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_g8_bk" aria-label="paint g8 bk"></label>
+            <label class="origin-layer" for="origin_g8" aria-label="select origin g8"></label>
+            <label class="move-layer" for="origin_g8" aria-label="move to g8"></label>
+            <span class="coord">g8</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-h8">
+            <label class="paint-layer paint-e" for="sq_h8_e" aria-label="paint h8 e"></label>
+            <label class="paint-layer paint-wp" for="sq_h8_wp" aria-label="paint h8 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_h8_wn" aria-label="paint h8 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_h8_wb" aria-label="paint h8 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_h8_wr" aria-label="paint h8 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_h8_wq" aria-label="paint h8 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_h8_wk" aria-label="paint h8 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_h8_bp" aria-label="paint h8 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_h8_bn" aria-label="paint h8 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_h8_bb" aria-label="paint h8 bb"></label>
+            <label class="paint-layer paint-br" for="sq_h8_br" aria-label="paint h8 br"></label>
+            <label class="paint-layer paint-bq" for="sq_h8_bq" aria-label="paint h8 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_h8_bk" aria-label="paint h8 bk"></label>
+            <label class="origin-layer" for="origin_h8" aria-label="select origin h8"></label>
+            <label class="move-layer" for="origin_h8" aria-label="move to h8"></label>
+            <span class="coord">h8</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-a7">
+            <label class="paint-layer paint-e" for="sq_a7_e" aria-label="paint a7 e"></label>
+            <label class="paint-layer paint-wp" for="sq_a7_wp" aria-label="paint a7 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_a7_wn" aria-label="paint a7 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_a7_wb" aria-label="paint a7 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_a7_wr" aria-label="paint a7 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_a7_wq" aria-label="paint a7 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_a7_wk" aria-label="paint a7 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_a7_bp" aria-label="paint a7 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_a7_bn" aria-label="paint a7 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_a7_bb" aria-label="paint a7 bb"></label>
+            <label class="paint-layer paint-br" for="sq_a7_br" aria-label="paint a7 br"></label>
+            <label class="paint-layer paint-bq" for="sq_a7_bq" aria-label="paint a7 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_a7_bk" aria-label="paint a7 bk"></label>
+            <label class="origin-layer" for="origin_a7" aria-label="select origin a7"></label>
+            <label class="move-layer" for="origin_a7" aria-label="move to a7"></label>
+            <span class="coord">a7</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-b7">
+            <label class="paint-layer paint-e" for="sq_b7_e" aria-label="paint b7 e"></label>
+            <label class="paint-layer paint-wp" for="sq_b7_wp" aria-label="paint b7 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_b7_wn" aria-label="paint b7 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_b7_wb" aria-label="paint b7 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_b7_wr" aria-label="paint b7 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_b7_wq" aria-label="paint b7 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_b7_wk" aria-label="paint b7 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_b7_bp" aria-label="paint b7 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_b7_bn" aria-label="paint b7 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_b7_bb" aria-label="paint b7 bb"></label>
+            <label class="paint-layer paint-br" for="sq_b7_br" aria-label="paint b7 br"></label>
+            <label class="paint-layer paint-bq" for="sq_b7_bq" aria-label="paint b7 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_b7_bk" aria-label="paint b7 bk"></label>
+            <label class="origin-layer" for="origin_b7" aria-label="select origin b7"></label>
+            <label class="move-layer" for="origin_b7" aria-label="move to b7"></label>
+            <span class="coord">b7</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-c7">
+            <label class="paint-layer paint-e" for="sq_c7_e" aria-label="paint c7 e"></label>
+            <label class="paint-layer paint-wp" for="sq_c7_wp" aria-label="paint c7 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_c7_wn" aria-label="paint c7 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_c7_wb" aria-label="paint c7 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_c7_wr" aria-label="paint c7 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_c7_wq" aria-label="paint c7 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_c7_wk" aria-label="paint c7 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_c7_bp" aria-label="paint c7 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_c7_bn" aria-label="paint c7 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_c7_bb" aria-label="paint c7 bb"></label>
+            <label class="paint-layer paint-br" for="sq_c7_br" aria-label="paint c7 br"></label>
+            <label class="paint-layer paint-bq" for="sq_c7_bq" aria-label="paint c7 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_c7_bk" aria-label="paint c7 bk"></label>
+            <label class="origin-layer" for="origin_c7" aria-label="select origin c7"></label>
+            <label class="move-layer" for="origin_c7" aria-label="move to c7"></label>
+            <span class="coord">c7</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-d7">
+            <label class="paint-layer paint-e" for="sq_d7_e" aria-label="paint d7 e"></label>
+            <label class="paint-layer paint-wp" for="sq_d7_wp" aria-label="paint d7 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_d7_wn" aria-label="paint d7 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_d7_wb" aria-label="paint d7 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_d7_wr" aria-label="paint d7 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_d7_wq" aria-label="paint d7 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_d7_wk" aria-label="paint d7 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_d7_bp" aria-label="paint d7 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_d7_bn" aria-label="paint d7 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_d7_bb" aria-label="paint d7 bb"></label>
+            <label class="paint-layer paint-br" for="sq_d7_br" aria-label="paint d7 br"></label>
+            <label class="paint-layer paint-bq" for="sq_d7_bq" aria-label="paint d7 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_d7_bk" aria-label="paint d7 bk"></label>
+            <label class="origin-layer" for="origin_d7" aria-label="select origin d7"></label>
+            <label class="move-layer" for="origin_d7" aria-label="move to d7"></label>
+            <span class="coord">d7</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-e7">
+            <label class="paint-layer paint-e" for="sq_e7_e" aria-label="paint e7 e"></label>
+            <label class="paint-layer paint-wp" for="sq_e7_wp" aria-label="paint e7 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_e7_wn" aria-label="paint e7 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_e7_wb" aria-label="paint e7 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_e7_wr" aria-label="paint e7 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_e7_wq" aria-label="paint e7 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_e7_wk" aria-label="paint e7 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_e7_bp" aria-label="paint e7 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_e7_bn" aria-label="paint e7 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_e7_bb" aria-label="paint e7 bb"></label>
+            <label class="paint-layer paint-br" for="sq_e7_br" aria-label="paint e7 br"></label>
+            <label class="paint-layer paint-bq" for="sq_e7_bq" aria-label="paint e7 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_e7_bk" aria-label="paint e7 bk"></label>
+            <label class="origin-layer" for="origin_e7" aria-label="select origin e7"></label>
+            <label class="move-layer" for="origin_e7" aria-label="move to e7"></label>
+            <span class="coord">e7</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-f7">
+            <label class="paint-layer paint-e" for="sq_f7_e" aria-label="paint f7 e"></label>
+            <label class="paint-layer paint-wp" for="sq_f7_wp" aria-label="paint f7 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_f7_wn" aria-label="paint f7 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_f7_wb" aria-label="paint f7 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_f7_wr" aria-label="paint f7 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_f7_wq" aria-label="paint f7 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_f7_wk" aria-label="paint f7 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_f7_bp" aria-label="paint f7 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_f7_bn" aria-label="paint f7 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_f7_bb" aria-label="paint f7 bb"></label>
+            <label class="paint-layer paint-br" for="sq_f7_br" aria-label="paint f7 br"></label>
+            <label class="paint-layer paint-bq" for="sq_f7_bq" aria-label="paint f7 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_f7_bk" aria-label="paint f7 bk"></label>
+            <label class="origin-layer" for="origin_f7" aria-label="select origin f7"></label>
+            <label class="move-layer" for="origin_f7" aria-label="move to f7"></label>
+            <span class="coord">f7</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-g7">
+            <label class="paint-layer paint-e" for="sq_g7_e" aria-label="paint g7 e"></label>
+            <label class="paint-layer paint-wp" for="sq_g7_wp" aria-label="paint g7 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_g7_wn" aria-label="paint g7 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_g7_wb" aria-label="paint g7 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_g7_wr" aria-label="paint g7 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_g7_wq" aria-label="paint g7 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_g7_wk" aria-label="paint g7 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_g7_bp" aria-label="paint g7 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_g7_bn" aria-label="paint g7 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_g7_bb" aria-label="paint g7 bb"></label>
+            <label class="paint-layer paint-br" for="sq_g7_br" aria-label="paint g7 br"></label>
+            <label class="paint-layer paint-bq" for="sq_g7_bq" aria-label="paint g7 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_g7_bk" aria-label="paint g7 bk"></label>
+            <label class="origin-layer" for="origin_g7" aria-label="select origin g7"></label>
+            <label class="move-layer" for="origin_g7" aria-label="move to g7"></label>
+            <span class="coord">g7</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-h7">
+            <label class="paint-layer paint-e" for="sq_h7_e" aria-label="paint h7 e"></label>
+            <label class="paint-layer paint-wp" for="sq_h7_wp" aria-label="paint h7 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_h7_wn" aria-label="paint h7 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_h7_wb" aria-label="paint h7 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_h7_wr" aria-label="paint h7 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_h7_wq" aria-label="paint h7 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_h7_wk" aria-label="paint h7 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_h7_bp" aria-label="paint h7 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_h7_bn" aria-label="paint h7 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_h7_bb" aria-label="paint h7 bb"></label>
+            <label class="paint-layer paint-br" for="sq_h7_br" aria-label="paint h7 br"></label>
+            <label class="paint-layer paint-bq" for="sq_h7_bq" aria-label="paint h7 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_h7_bk" aria-label="paint h7 bk"></label>
+            <label class="origin-layer" for="origin_h7" aria-label="select origin h7"></label>
+            <label class="move-layer" for="origin_h7" aria-label="move to h7"></label>
+            <span class="coord">h7</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-a6">
+            <label class="paint-layer paint-e" for="sq_a6_e" aria-label="paint a6 e"></label>
+            <label class="paint-layer paint-wp" for="sq_a6_wp" aria-label="paint a6 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_a6_wn" aria-label="paint a6 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_a6_wb" aria-label="paint a6 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_a6_wr" aria-label="paint a6 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_a6_wq" aria-label="paint a6 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_a6_wk" aria-label="paint a6 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_a6_bp" aria-label="paint a6 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_a6_bn" aria-label="paint a6 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_a6_bb" aria-label="paint a6 bb"></label>
+            <label class="paint-layer paint-br" for="sq_a6_br" aria-label="paint a6 br"></label>
+            <label class="paint-layer paint-bq" for="sq_a6_bq" aria-label="paint a6 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_a6_bk" aria-label="paint a6 bk"></label>
+            <label class="origin-layer" for="origin_a6" aria-label="select origin a6"></label>
+            <label class="move-layer" for="origin_a6" aria-label="move to a6"></label>
+            <span class="coord">a6</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-b6">
+            <label class="paint-layer paint-e" for="sq_b6_e" aria-label="paint b6 e"></label>
+            <label class="paint-layer paint-wp" for="sq_b6_wp" aria-label="paint b6 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_b6_wn" aria-label="paint b6 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_b6_wb" aria-label="paint b6 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_b6_wr" aria-label="paint b6 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_b6_wq" aria-label="paint b6 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_b6_wk" aria-label="paint b6 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_b6_bp" aria-label="paint b6 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_b6_bn" aria-label="paint b6 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_b6_bb" aria-label="paint b6 bb"></label>
+            <label class="paint-layer paint-br" for="sq_b6_br" aria-label="paint b6 br"></label>
+            <label class="paint-layer paint-bq" for="sq_b6_bq" aria-label="paint b6 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_b6_bk" aria-label="paint b6 bk"></label>
+            <label class="origin-layer" for="origin_b6" aria-label="select origin b6"></label>
+            <label class="move-layer" for="origin_b6" aria-label="move to b6"></label>
+            <span class="coord">b6</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-c6">
+            <label class="paint-layer paint-e" for="sq_c6_e" aria-label="paint c6 e"></label>
+            <label class="paint-layer paint-wp" for="sq_c6_wp" aria-label="paint c6 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_c6_wn" aria-label="paint c6 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_c6_wb" aria-label="paint c6 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_c6_wr" aria-label="paint c6 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_c6_wq" aria-label="paint c6 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_c6_wk" aria-label="paint c6 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_c6_bp" aria-label="paint c6 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_c6_bn" aria-label="paint c6 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_c6_bb" aria-label="paint c6 bb"></label>
+            <label class="paint-layer paint-br" for="sq_c6_br" aria-label="paint c6 br"></label>
+            <label class="paint-layer paint-bq" for="sq_c6_bq" aria-label="paint c6 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_c6_bk" aria-label="paint c6 bk"></label>
+            <label class="origin-layer" for="origin_c6" aria-label="select origin c6"></label>
+            <label class="move-layer" for="origin_c6" aria-label="move to c6"></label>
+            <span class="coord">c6</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-d6">
+            <label class="paint-layer paint-e" for="sq_d6_e" aria-label="paint d6 e"></label>
+            <label class="paint-layer paint-wp" for="sq_d6_wp" aria-label="paint d6 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_d6_wn" aria-label="paint d6 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_d6_wb" aria-label="paint d6 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_d6_wr" aria-label="paint d6 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_d6_wq" aria-label="paint d6 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_d6_wk" aria-label="paint d6 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_d6_bp" aria-label="paint d6 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_d6_bn" aria-label="paint d6 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_d6_bb" aria-label="paint d6 bb"></label>
+            <label class="paint-layer paint-br" for="sq_d6_br" aria-label="paint d6 br"></label>
+            <label class="paint-layer paint-bq" for="sq_d6_bq" aria-label="paint d6 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_d6_bk" aria-label="paint d6 bk"></label>
+            <label class="origin-layer" for="origin_d6" aria-label="select origin d6"></label>
+            <label class="move-layer" for="origin_d6" aria-label="move to d6"></label>
+            <span class="coord">d6</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-e6">
+            <label class="paint-layer paint-e" for="sq_e6_e" aria-label="paint e6 e"></label>
+            <label class="paint-layer paint-wp" for="sq_e6_wp" aria-label="paint e6 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_e6_wn" aria-label="paint e6 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_e6_wb" aria-label="paint e6 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_e6_wr" aria-label="paint e6 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_e6_wq" aria-label="paint e6 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_e6_wk" aria-label="paint e6 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_e6_bp" aria-label="paint e6 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_e6_bn" aria-label="paint e6 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_e6_bb" aria-label="paint e6 bb"></label>
+            <label class="paint-layer paint-br" for="sq_e6_br" aria-label="paint e6 br"></label>
+            <label class="paint-layer paint-bq" for="sq_e6_bq" aria-label="paint e6 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_e6_bk" aria-label="paint e6 bk"></label>
+            <label class="origin-layer" for="origin_e6" aria-label="select origin e6"></label>
+            <label class="move-layer" for="origin_e6" aria-label="move to e6"></label>
+            <span class="coord">e6</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-f6">
+            <label class="paint-layer paint-e" for="sq_f6_e" aria-label="paint f6 e"></label>
+            <label class="paint-layer paint-wp" for="sq_f6_wp" aria-label="paint f6 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_f6_wn" aria-label="paint f6 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_f6_wb" aria-label="paint f6 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_f6_wr" aria-label="paint f6 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_f6_wq" aria-label="paint f6 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_f6_wk" aria-label="paint f6 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_f6_bp" aria-label="paint f6 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_f6_bn" aria-label="paint f6 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_f6_bb" aria-label="paint f6 bb"></label>
+            <label class="paint-layer paint-br" for="sq_f6_br" aria-label="paint f6 br"></label>
+            <label class="paint-layer paint-bq" for="sq_f6_bq" aria-label="paint f6 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_f6_bk" aria-label="paint f6 bk"></label>
+            <label class="origin-layer" for="origin_f6" aria-label="select origin f6"></label>
+            <label class="move-layer" for="origin_f6" aria-label="move to f6"></label>
+            <span class="coord">f6</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-g6">
+            <label class="paint-layer paint-e" for="sq_g6_e" aria-label="paint g6 e"></label>
+            <label class="paint-layer paint-wp" for="sq_g6_wp" aria-label="paint g6 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_g6_wn" aria-label="paint g6 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_g6_wb" aria-label="paint g6 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_g6_wr" aria-label="paint g6 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_g6_wq" aria-label="paint g6 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_g6_wk" aria-label="paint g6 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_g6_bp" aria-label="paint g6 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_g6_bn" aria-label="paint g6 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_g6_bb" aria-label="paint g6 bb"></label>
+            <label class="paint-layer paint-br" for="sq_g6_br" aria-label="paint g6 br"></label>
+            <label class="paint-layer paint-bq" for="sq_g6_bq" aria-label="paint g6 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_g6_bk" aria-label="paint g6 bk"></label>
+            <label class="origin-layer" for="origin_g6" aria-label="select origin g6"></label>
+            <label class="move-layer" for="origin_g6" aria-label="move to g6"></label>
+            <span class="coord">g6</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-h6">
+            <label class="paint-layer paint-e" for="sq_h6_e" aria-label="paint h6 e"></label>
+            <label class="paint-layer paint-wp" for="sq_h6_wp" aria-label="paint h6 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_h6_wn" aria-label="paint h6 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_h6_wb" aria-label="paint h6 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_h6_wr" aria-label="paint h6 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_h6_wq" aria-label="paint h6 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_h6_wk" aria-label="paint h6 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_h6_bp" aria-label="paint h6 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_h6_bn" aria-label="paint h6 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_h6_bb" aria-label="paint h6 bb"></label>
+            <label class="paint-layer paint-br" for="sq_h6_br" aria-label="paint h6 br"></label>
+            <label class="paint-layer paint-bq" for="sq_h6_bq" aria-label="paint h6 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_h6_bk" aria-label="paint h6 bk"></label>
+            <label class="origin-layer" for="origin_h6" aria-label="select origin h6"></label>
+            <label class="move-layer" for="origin_h6" aria-label="move to h6"></label>
+            <span class="coord">h6</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-a5">
+            <label class="paint-layer paint-e" for="sq_a5_e" aria-label="paint a5 e"></label>
+            <label class="paint-layer paint-wp" for="sq_a5_wp" aria-label="paint a5 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_a5_wn" aria-label="paint a5 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_a5_wb" aria-label="paint a5 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_a5_wr" aria-label="paint a5 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_a5_wq" aria-label="paint a5 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_a5_wk" aria-label="paint a5 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_a5_bp" aria-label="paint a5 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_a5_bn" aria-label="paint a5 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_a5_bb" aria-label="paint a5 bb"></label>
+            <label class="paint-layer paint-br" for="sq_a5_br" aria-label="paint a5 br"></label>
+            <label class="paint-layer paint-bq" for="sq_a5_bq" aria-label="paint a5 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_a5_bk" aria-label="paint a5 bk"></label>
+            <label class="origin-layer" for="origin_a5" aria-label="select origin a5"></label>
+            <label class="move-layer" for="origin_a5" aria-label="move to a5"></label>
+            <span class="coord">a5</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-b5">
+            <label class="paint-layer paint-e" for="sq_b5_e" aria-label="paint b5 e"></label>
+            <label class="paint-layer paint-wp" for="sq_b5_wp" aria-label="paint b5 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_b5_wn" aria-label="paint b5 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_b5_wb" aria-label="paint b5 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_b5_wr" aria-label="paint b5 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_b5_wq" aria-label="paint b5 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_b5_wk" aria-label="paint b5 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_b5_bp" aria-label="paint b5 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_b5_bn" aria-label="paint b5 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_b5_bb" aria-label="paint b5 bb"></label>
+            <label class="paint-layer paint-br" for="sq_b5_br" aria-label="paint b5 br"></label>
+            <label class="paint-layer paint-bq" for="sq_b5_bq" aria-label="paint b5 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_b5_bk" aria-label="paint b5 bk"></label>
+            <label class="origin-layer" for="origin_b5" aria-label="select origin b5"></label>
+            <label class="move-layer" for="origin_b5" aria-label="move to b5"></label>
+            <span class="coord">b5</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-c5">
+            <label class="paint-layer paint-e" for="sq_c5_e" aria-label="paint c5 e"></label>
+            <label class="paint-layer paint-wp" for="sq_c5_wp" aria-label="paint c5 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_c5_wn" aria-label="paint c5 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_c5_wb" aria-label="paint c5 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_c5_wr" aria-label="paint c5 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_c5_wq" aria-label="paint c5 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_c5_wk" aria-label="paint c5 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_c5_bp" aria-label="paint c5 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_c5_bn" aria-label="paint c5 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_c5_bb" aria-label="paint c5 bb"></label>
+            <label class="paint-layer paint-br" for="sq_c5_br" aria-label="paint c5 br"></label>
+            <label class="paint-layer paint-bq" for="sq_c5_bq" aria-label="paint c5 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_c5_bk" aria-label="paint c5 bk"></label>
+            <label class="origin-layer" for="origin_c5" aria-label="select origin c5"></label>
+            <label class="move-layer" for="origin_c5" aria-label="move to c5"></label>
+            <span class="coord">c5</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-d5">
+            <label class="paint-layer paint-e" for="sq_d5_e" aria-label="paint d5 e"></label>
+            <label class="paint-layer paint-wp" for="sq_d5_wp" aria-label="paint d5 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_d5_wn" aria-label="paint d5 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_d5_wb" aria-label="paint d5 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_d5_wr" aria-label="paint d5 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_d5_wq" aria-label="paint d5 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_d5_wk" aria-label="paint d5 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_d5_bp" aria-label="paint d5 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_d5_bn" aria-label="paint d5 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_d5_bb" aria-label="paint d5 bb"></label>
+            <label class="paint-layer paint-br" for="sq_d5_br" aria-label="paint d5 br"></label>
+            <label class="paint-layer paint-bq" for="sq_d5_bq" aria-label="paint d5 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_d5_bk" aria-label="paint d5 bk"></label>
+            <label class="origin-layer" for="origin_d5" aria-label="select origin d5"></label>
+            <label class="move-layer" for="origin_d5" aria-label="move to d5"></label>
+            <span class="coord">d5</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-e5">
+            <label class="paint-layer paint-e" for="sq_e5_e" aria-label="paint e5 e"></label>
+            <label class="paint-layer paint-wp" for="sq_e5_wp" aria-label="paint e5 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_e5_wn" aria-label="paint e5 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_e5_wb" aria-label="paint e5 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_e5_wr" aria-label="paint e5 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_e5_wq" aria-label="paint e5 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_e5_wk" aria-label="paint e5 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_e5_bp" aria-label="paint e5 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_e5_bn" aria-label="paint e5 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_e5_bb" aria-label="paint e5 bb"></label>
+            <label class="paint-layer paint-br" for="sq_e5_br" aria-label="paint e5 br"></label>
+            <label class="paint-layer paint-bq" for="sq_e5_bq" aria-label="paint e5 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_e5_bk" aria-label="paint e5 bk"></label>
+            <label class="origin-layer" for="origin_e5" aria-label="select origin e5"></label>
+            <label class="move-layer" for="origin_e5" aria-label="move to e5"></label>
+            <span class="coord">e5</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-f5">
+            <label class="paint-layer paint-e" for="sq_f5_e" aria-label="paint f5 e"></label>
+            <label class="paint-layer paint-wp" for="sq_f5_wp" aria-label="paint f5 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_f5_wn" aria-label="paint f5 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_f5_wb" aria-label="paint f5 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_f5_wr" aria-label="paint f5 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_f5_wq" aria-label="paint f5 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_f5_wk" aria-label="paint f5 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_f5_bp" aria-label="paint f5 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_f5_bn" aria-label="paint f5 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_f5_bb" aria-label="paint f5 bb"></label>
+            <label class="paint-layer paint-br" for="sq_f5_br" aria-label="paint f5 br"></label>
+            <label class="paint-layer paint-bq" for="sq_f5_bq" aria-label="paint f5 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_f5_bk" aria-label="paint f5 bk"></label>
+            <label class="origin-layer" for="origin_f5" aria-label="select origin f5"></label>
+            <label class="move-layer" for="origin_f5" aria-label="move to f5"></label>
+            <span class="coord">f5</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-g5">
+            <label class="paint-layer paint-e" for="sq_g5_e" aria-label="paint g5 e"></label>
+            <label class="paint-layer paint-wp" for="sq_g5_wp" aria-label="paint g5 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_g5_wn" aria-label="paint g5 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_g5_wb" aria-label="paint g5 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_g5_wr" aria-label="paint g5 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_g5_wq" aria-label="paint g5 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_g5_wk" aria-label="paint g5 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_g5_bp" aria-label="paint g5 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_g5_bn" aria-label="paint g5 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_g5_bb" aria-label="paint g5 bb"></label>
+            <label class="paint-layer paint-br" for="sq_g5_br" aria-label="paint g5 br"></label>
+            <label class="paint-layer paint-bq" for="sq_g5_bq" aria-label="paint g5 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_g5_bk" aria-label="paint g5 bk"></label>
+            <label class="origin-layer" for="origin_g5" aria-label="select origin g5"></label>
+            <label class="move-layer" for="origin_g5" aria-label="move to g5"></label>
+            <span class="coord">g5</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-h5">
+            <label class="paint-layer paint-e" for="sq_h5_e" aria-label="paint h5 e"></label>
+            <label class="paint-layer paint-wp" for="sq_h5_wp" aria-label="paint h5 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_h5_wn" aria-label="paint h5 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_h5_wb" aria-label="paint h5 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_h5_wr" aria-label="paint h5 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_h5_wq" aria-label="paint h5 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_h5_wk" aria-label="paint h5 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_h5_bp" aria-label="paint h5 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_h5_bn" aria-label="paint h5 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_h5_bb" aria-label="paint h5 bb"></label>
+            <label class="paint-layer paint-br" for="sq_h5_br" aria-label="paint h5 br"></label>
+            <label class="paint-layer paint-bq" for="sq_h5_bq" aria-label="paint h5 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_h5_bk" aria-label="paint h5 bk"></label>
+            <label class="origin-layer" for="origin_h5" aria-label="select origin h5"></label>
+            <label class="move-layer" for="origin_h5" aria-label="move to h5"></label>
+            <span class="coord">h5</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-a4">
+            <label class="paint-layer paint-e" for="sq_a4_e" aria-label="paint a4 e"></label>
+            <label class="paint-layer paint-wp" for="sq_a4_wp" aria-label="paint a4 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_a4_wn" aria-label="paint a4 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_a4_wb" aria-label="paint a4 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_a4_wr" aria-label="paint a4 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_a4_wq" aria-label="paint a4 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_a4_wk" aria-label="paint a4 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_a4_bp" aria-label="paint a4 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_a4_bn" aria-label="paint a4 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_a4_bb" aria-label="paint a4 bb"></label>
+            <label class="paint-layer paint-br" for="sq_a4_br" aria-label="paint a4 br"></label>
+            <label class="paint-layer paint-bq" for="sq_a4_bq" aria-label="paint a4 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_a4_bk" aria-label="paint a4 bk"></label>
+            <label class="origin-layer" for="origin_a4" aria-label="select origin a4"></label>
+            <label class="move-layer" for="origin_a4" aria-label="move to a4"></label>
+            <span class="coord">a4</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-b4">
+            <label class="paint-layer paint-e" for="sq_b4_e" aria-label="paint b4 e"></label>
+            <label class="paint-layer paint-wp" for="sq_b4_wp" aria-label="paint b4 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_b4_wn" aria-label="paint b4 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_b4_wb" aria-label="paint b4 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_b4_wr" aria-label="paint b4 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_b4_wq" aria-label="paint b4 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_b4_wk" aria-label="paint b4 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_b4_bp" aria-label="paint b4 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_b4_bn" aria-label="paint b4 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_b4_bb" aria-label="paint b4 bb"></label>
+            <label class="paint-layer paint-br" for="sq_b4_br" aria-label="paint b4 br"></label>
+            <label class="paint-layer paint-bq" for="sq_b4_bq" aria-label="paint b4 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_b4_bk" aria-label="paint b4 bk"></label>
+            <label class="origin-layer" for="origin_b4" aria-label="select origin b4"></label>
+            <label class="move-layer" for="origin_b4" aria-label="move to b4"></label>
+            <span class="coord">b4</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-c4">
+            <label class="paint-layer paint-e" for="sq_c4_e" aria-label="paint c4 e"></label>
+            <label class="paint-layer paint-wp" for="sq_c4_wp" aria-label="paint c4 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_c4_wn" aria-label="paint c4 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_c4_wb" aria-label="paint c4 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_c4_wr" aria-label="paint c4 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_c4_wq" aria-label="paint c4 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_c4_wk" aria-label="paint c4 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_c4_bp" aria-label="paint c4 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_c4_bn" aria-label="paint c4 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_c4_bb" aria-label="paint c4 bb"></label>
+            <label class="paint-layer paint-br" for="sq_c4_br" aria-label="paint c4 br"></label>
+            <label class="paint-layer paint-bq" for="sq_c4_bq" aria-label="paint c4 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_c4_bk" aria-label="paint c4 bk"></label>
+            <label class="origin-layer" for="origin_c4" aria-label="select origin c4"></label>
+            <label class="move-layer" for="origin_c4" aria-label="move to c4"></label>
+            <span class="coord">c4</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-d4">
+            <label class="paint-layer paint-e" for="sq_d4_e" aria-label="paint d4 e"></label>
+            <label class="paint-layer paint-wp" for="sq_d4_wp" aria-label="paint d4 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_d4_wn" aria-label="paint d4 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_d4_wb" aria-label="paint d4 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_d4_wr" aria-label="paint d4 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_d4_wq" aria-label="paint d4 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_d4_wk" aria-label="paint d4 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_d4_bp" aria-label="paint d4 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_d4_bn" aria-label="paint d4 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_d4_bb" aria-label="paint d4 bb"></label>
+            <label class="paint-layer paint-br" for="sq_d4_br" aria-label="paint d4 br"></label>
+            <label class="paint-layer paint-bq" for="sq_d4_bq" aria-label="paint d4 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_d4_bk" aria-label="paint d4 bk"></label>
+            <label class="origin-layer" for="origin_d4" aria-label="select origin d4"></label>
+            <label class="move-layer" for="origin_d4" aria-label="move to d4"></label>
+            <span class="coord">d4</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-e4">
+            <label class="paint-layer paint-e" for="sq_e4_e" aria-label="paint e4 e"></label>
+            <label class="paint-layer paint-wp" for="sq_e4_wp" aria-label="paint e4 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_e4_wn" aria-label="paint e4 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_e4_wb" aria-label="paint e4 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_e4_wr" aria-label="paint e4 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_e4_wq" aria-label="paint e4 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_e4_wk" aria-label="paint e4 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_e4_bp" aria-label="paint e4 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_e4_bn" aria-label="paint e4 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_e4_bb" aria-label="paint e4 bb"></label>
+            <label class="paint-layer paint-br" for="sq_e4_br" aria-label="paint e4 br"></label>
+            <label class="paint-layer paint-bq" for="sq_e4_bq" aria-label="paint e4 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_e4_bk" aria-label="paint e4 bk"></label>
+            <label class="origin-layer" for="origin_e4" aria-label="select origin e4"></label>
+            <label class="move-layer" for="origin_e4" aria-label="move to e4"></label>
+            <span class="coord">e4</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-f4">
+            <label class="paint-layer paint-e" for="sq_f4_e" aria-label="paint f4 e"></label>
+            <label class="paint-layer paint-wp" for="sq_f4_wp" aria-label="paint f4 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_f4_wn" aria-label="paint f4 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_f4_wb" aria-label="paint f4 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_f4_wr" aria-label="paint f4 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_f4_wq" aria-label="paint f4 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_f4_wk" aria-label="paint f4 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_f4_bp" aria-label="paint f4 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_f4_bn" aria-label="paint f4 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_f4_bb" aria-label="paint f4 bb"></label>
+            <label class="paint-layer paint-br" for="sq_f4_br" aria-label="paint f4 br"></label>
+            <label class="paint-layer paint-bq" for="sq_f4_bq" aria-label="paint f4 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_f4_bk" aria-label="paint f4 bk"></label>
+            <label class="origin-layer" for="origin_f4" aria-label="select origin f4"></label>
+            <label class="move-layer" for="origin_f4" aria-label="move to f4"></label>
+            <span class="coord">f4</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-g4">
+            <label class="paint-layer paint-e" for="sq_g4_e" aria-label="paint g4 e"></label>
+            <label class="paint-layer paint-wp" for="sq_g4_wp" aria-label="paint g4 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_g4_wn" aria-label="paint g4 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_g4_wb" aria-label="paint g4 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_g4_wr" aria-label="paint g4 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_g4_wq" aria-label="paint g4 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_g4_wk" aria-label="paint g4 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_g4_bp" aria-label="paint g4 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_g4_bn" aria-label="paint g4 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_g4_bb" aria-label="paint g4 bb"></label>
+            <label class="paint-layer paint-br" for="sq_g4_br" aria-label="paint g4 br"></label>
+            <label class="paint-layer paint-bq" for="sq_g4_bq" aria-label="paint g4 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_g4_bk" aria-label="paint g4 bk"></label>
+            <label class="origin-layer" for="origin_g4" aria-label="select origin g4"></label>
+            <label class="move-layer" for="origin_g4" aria-label="move to g4"></label>
+            <span class="coord">g4</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-h4">
+            <label class="paint-layer paint-e" for="sq_h4_e" aria-label="paint h4 e"></label>
+            <label class="paint-layer paint-wp" for="sq_h4_wp" aria-label="paint h4 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_h4_wn" aria-label="paint h4 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_h4_wb" aria-label="paint h4 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_h4_wr" aria-label="paint h4 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_h4_wq" aria-label="paint h4 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_h4_wk" aria-label="paint h4 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_h4_bp" aria-label="paint h4 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_h4_bn" aria-label="paint h4 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_h4_bb" aria-label="paint h4 bb"></label>
+            <label class="paint-layer paint-br" for="sq_h4_br" aria-label="paint h4 br"></label>
+            <label class="paint-layer paint-bq" for="sq_h4_bq" aria-label="paint h4 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_h4_bk" aria-label="paint h4 bk"></label>
+            <label class="origin-layer" for="origin_h4" aria-label="select origin h4"></label>
+            <label class="move-layer" for="origin_h4" aria-label="move to h4"></label>
+            <span class="coord">h4</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-a3">
+            <label class="paint-layer paint-e" for="sq_a3_e" aria-label="paint a3 e"></label>
+            <label class="paint-layer paint-wp" for="sq_a3_wp" aria-label="paint a3 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_a3_wn" aria-label="paint a3 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_a3_wb" aria-label="paint a3 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_a3_wr" aria-label="paint a3 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_a3_wq" aria-label="paint a3 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_a3_wk" aria-label="paint a3 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_a3_bp" aria-label="paint a3 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_a3_bn" aria-label="paint a3 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_a3_bb" aria-label="paint a3 bb"></label>
+            <label class="paint-layer paint-br" for="sq_a3_br" aria-label="paint a3 br"></label>
+            <label class="paint-layer paint-bq" for="sq_a3_bq" aria-label="paint a3 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_a3_bk" aria-label="paint a3 bk"></label>
+            <label class="origin-layer" for="origin_a3" aria-label="select origin a3"></label>
+            <label class="move-layer" for="origin_a3" aria-label="move to a3"></label>
+            <span class="coord">a3</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-b3">
+            <label class="paint-layer paint-e" for="sq_b3_e" aria-label="paint b3 e"></label>
+            <label class="paint-layer paint-wp" for="sq_b3_wp" aria-label="paint b3 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_b3_wn" aria-label="paint b3 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_b3_wb" aria-label="paint b3 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_b3_wr" aria-label="paint b3 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_b3_wq" aria-label="paint b3 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_b3_wk" aria-label="paint b3 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_b3_bp" aria-label="paint b3 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_b3_bn" aria-label="paint b3 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_b3_bb" aria-label="paint b3 bb"></label>
+            <label class="paint-layer paint-br" for="sq_b3_br" aria-label="paint b3 br"></label>
+            <label class="paint-layer paint-bq" for="sq_b3_bq" aria-label="paint b3 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_b3_bk" aria-label="paint b3 bk"></label>
+            <label class="origin-layer" for="origin_b3" aria-label="select origin b3"></label>
+            <label class="move-layer" for="origin_b3" aria-label="move to b3"></label>
+            <span class="coord">b3</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-c3">
+            <label class="paint-layer paint-e" for="sq_c3_e" aria-label="paint c3 e"></label>
+            <label class="paint-layer paint-wp" for="sq_c3_wp" aria-label="paint c3 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_c3_wn" aria-label="paint c3 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_c3_wb" aria-label="paint c3 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_c3_wr" aria-label="paint c3 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_c3_wq" aria-label="paint c3 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_c3_wk" aria-label="paint c3 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_c3_bp" aria-label="paint c3 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_c3_bn" aria-label="paint c3 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_c3_bb" aria-label="paint c3 bb"></label>
+            <label class="paint-layer paint-br" for="sq_c3_br" aria-label="paint c3 br"></label>
+            <label class="paint-layer paint-bq" for="sq_c3_bq" aria-label="paint c3 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_c3_bk" aria-label="paint c3 bk"></label>
+            <label class="origin-layer" for="origin_c3" aria-label="select origin c3"></label>
+            <label class="move-layer" for="origin_c3" aria-label="move to c3"></label>
+            <span class="coord">c3</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-d3">
+            <label class="paint-layer paint-e" for="sq_d3_e" aria-label="paint d3 e"></label>
+            <label class="paint-layer paint-wp" for="sq_d3_wp" aria-label="paint d3 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_d3_wn" aria-label="paint d3 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_d3_wb" aria-label="paint d3 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_d3_wr" aria-label="paint d3 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_d3_wq" aria-label="paint d3 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_d3_wk" aria-label="paint d3 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_d3_bp" aria-label="paint d3 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_d3_bn" aria-label="paint d3 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_d3_bb" aria-label="paint d3 bb"></label>
+            <label class="paint-layer paint-br" for="sq_d3_br" aria-label="paint d3 br"></label>
+            <label class="paint-layer paint-bq" for="sq_d3_bq" aria-label="paint d3 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_d3_bk" aria-label="paint d3 bk"></label>
+            <label class="origin-layer" for="origin_d3" aria-label="select origin d3"></label>
+            <label class="move-layer" for="origin_d3" aria-label="move to d3"></label>
+            <span class="coord">d3</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-e3">
+            <label class="paint-layer paint-e" for="sq_e3_e" aria-label="paint e3 e"></label>
+            <label class="paint-layer paint-wp" for="sq_e3_wp" aria-label="paint e3 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_e3_wn" aria-label="paint e3 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_e3_wb" aria-label="paint e3 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_e3_wr" aria-label="paint e3 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_e3_wq" aria-label="paint e3 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_e3_wk" aria-label="paint e3 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_e3_bp" aria-label="paint e3 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_e3_bn" aria-label="paint e3 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_e3_bb" aria-label="paint e3 bb"></label>
+            <label class="paint-layer paint-br" for="sq_e3_br" aria-label="paint e3 br"></label>
+            <label class="paint-layer paint-bq" for="sq_e3_bq" aria-label="paint e3 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_e3_bk" aria-label="paint e3 bk"></label>
+            <label class="origin-layer" for="origin_e3" aria-label="select origin e3"></label>
+            <label class="move-layer" for="origin_e3" aria-label="move to e3"></label>
+            <span class="coord">e3</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-f3">
+            <label class="paint-layer paint-e" for="sq_f3_e" aria-label="paint f3 e"></label>
+            <label class="paint-layer paint-wp" for="sq_f3_wp" aria-label="paint f3 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_f3_wn" aria-label="paint f3 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_f3_wb" aria-label="paint f3 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_f3_wr" aria-label="paint f3 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_f3_wq" aria-label="paint f3 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_f3_wk" aria-label="paint f3 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_f3_bp" aria-label="paint f3 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_f3_bn" aria-label="paint f3 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_f3_bb" aria-label="paint f3 bb"></label>
+            <label class="paint-layer paint-br" for="sq_f3_br" aria-label="paint f3 br"></label>
+            <label class="paint-layer paint-bq" for="sq_f3_bq" aria-label="paint f3 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_f3_bk" aria-label="paint f3 bk"></label>
+            <label class="origin-layer" for="origin_f3" aria-label="select origin f3"></label>
+            <label class="move-layer" for="origin_f3" aria-label="move to f3"></label>
+            <span class="coord">f3</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-g3">
+            <label class="paint-layer paint-e" for="sq_g3_e" aria-label="paint g3 e"></label>
+            <label class="paint-layer paint-wp" for="sq_g3_wp" aria-label="paint g3 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_g3_wn" aria-label="paint g3 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_g3_wb" aria-label="paint g3 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_g3_wr" aria-label="paint g3 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_g3_wq" aria-label="paint g3 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_g3_wk" aria-label="paint g3 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_g3_bp" aria-label="paint g3 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_g3_bn" aria-label="paint g3 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_g3_bb" aria-label="paint g3 bb"></label>
+            <label class="paint-layer paint-br" for="sq_g3_br" aria-label="paint g3 br"></label>
+            <label class="paint-layer paint-bq" for="sq_g3_bq" aria-label="paint g3 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_g3_bk" aria-label="paint g3 bk"></label>
+            <label class="origin-layer" for="origin_g3" aria-label="select origin g3"></label>
+            <label class="move-layer" for="origin_g3" aria-label="move to g3"></label>
+            <span class="coord">g3</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-h3">
+            <label class="paint-layer paint-e" for="sq_h3_e" aria-label="paint h3 e"></label>
+            <label class="paint-layer paint-wp" for="sq_h3_wp" aria-label="paint h3 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_h3_wn" aria-label="paint h3 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_h3_wb" aria-label="paint h3 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_h3_wr" aria-label="paint h3 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_h3_wq" aria-label="paint h3 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_h3_wk" aria-label="paint h3 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_h3_bp" aria-label="paint h3 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_h3_bn" aria-label="paint h3 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_h3_bb" aria-label="paint h3 bb"></label>
+            <label class="paint-layer paint-br" for="sq_h3_br" aria-label="paint h3 br"></label>
+            <label class="paint-layer paint-bq" for="sq_h3_bq" aria-label="paint h3 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_h3_bk" aria-label="paint h3 bk"></label>
+            <label class="origin-layer" for="origin_h3" aria-label="select origin h3"></label>
+            <label class="move-layer" for="origin_h3" aria-label="move to h3"></label>
+            <span class="coord">h3</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-a2">
+            <label class="paint-layer paint-e" for="sq_a2_e" aria-label="paint a2 e"></label>
+            <label class="paint-layer paint-wp" for="sq_a2_wp" aria-label="paint a2 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_a2_wn" aria-label="paint a2 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_a2_wb" aria-label="paint a2 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_a2_wr" aria-label="paint a2 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_a2_wq" aria-label="paint a2 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_a2_wk" aria-label="paint a2 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_a2_bp" aria-label="paint a2 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_a2_bn" aria-label="paint a2 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_a2_bb" aria-label="paint a2 bb"></label>
+            <label class="paint-layer paint-br" for="sq_a2_br" aria-label="paint a2 br"></label>
+            <label class="paint-layer paint-bq" for="sq_a2_bq" aria-label="paint a2 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_a2_bk" aria-label="paint a2 bk"></label>
+            <label class="origin-layer" for="origin_a2" aria-label="select origin a2"></label>
+            <label class="move-layer" for="origin_a2" aria-label="move to a2"></label>
+            <span class="coord">a2</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-b2">
+            <label class="paint-layer paint-e" for="sq_b2_e" aria-label="paint b2 e"></label>
+            <label class="paint-layer paint-wp" for="sq_b2_wp" aria-label="paint b2 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_b2_wn" aria-label="paint b2 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_b2_wb" aria-label="paint b2 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_b2_wr" aria-label="paint b2 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_b2_wq" aria-label="paint b2 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_b2_wk" aria-label="paint b2 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_b2_bp" aria-label="paint b2 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_b2_bn" aria-label="paint b2 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_b2_bb" aria-label="paint b2 bb"></label>
+            <label class="paint-layer paint-br" for="sq_b2_br" aria-label="paint b2 br"></label>
+            <label class="paint-layer paint-bq" for="sq_b2_bq" aria-label="paint b2 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_b2_bk" aria-label="paint b2 bk"></label>
+            <label class="origin-layer" for="origin_b2" aria-label="select origin b2"></label>
+            <label class="move-layer" for="origin_b2" aria-label="move to b2"></label>
+            <span class="coord">b2</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-c2">
+            <label class="paint-layer paint-e" for="sq_c2_e" aria-label="paint c2 e"></label>
+            <label class="paint-layer paint-wp" for="sq_c2_wp" aria-label="paint c2 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_c2_wn" aria-label="paint c2 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_c2_wb" aria-label="paint c2 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_c2_wr" aria-label="paint c2 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_c2_wq" aria-label="paint c2 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_c2_wk" aria-label="paint c2 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_c2_bp" aria-label="paint c2 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_c2_bn" aria-label="paint c2 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_c2_bb" aria-label="paint c2 bb"></label>
+            <label class="paint-layer paint-br" for="sq_c2_br" aria-label="paint c2 br"></label>
+            <label class="paint-layer paint-bq" for="sq_c2_bq" aria-label="paint c2 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_c2_bk" aria-label="paint c2 bk"></label>
+            <label class="origin-layer" for="origin_c2" aria-label="select origin c2"></label>
+            <label class="move-layer" for="origin_c2" aria-label="move to c2"></label>
+            <span class="coord">c2</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-d2">
+            <label class="paint-layer paint-e" for="sq_d2_e" aria-label="paint d2 e"></label>
+            <label class="paint-layer paint-wp" for="sq_d2_wp" aria-label="paint d2 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_d2_wn" aria-label="paint d2 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_d2_wb" aria-label="paint d2 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_d2_wr" aria-label="paint d2 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_d2_wq" aria-label="paint d2 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_d2_wk" aria-label="paint d2 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_d2_bp" aria-label="paint d2 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_d2_bn" aria-label="paint d2 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_d2_bb" aria-label="paint d2 bb"></label>
+            <label class="paint-layer paint-br" for="sq_d2_br" aria-label="paint d2 br"></label>
+            <label class="paint-layer paint-bq" for="sq_d2_bq" aria-label="paint d2 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_d2_bk" aria-label="paint d2 bk"></label>
+            <label class="origin-layer" for="origin_d2" aria-label="select origin d2"></label>
+            <label class="move-layer" for="origin_d2" aria-label="move to d2"></label>
+            <span class="coord">d2</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-e2">
+            <label class="paint-layer paint-e" for="sq_e2_e" aria-label="paint e2 e"></label>
+            <label class="paint-layer paint-wp" for="sq_e2_wp" aria-label="paint e2 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_e2_wn" aria-label="paint e2 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_e2_wb" aria-label="paint e2 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_e2_wr" aria-label="paint e2 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_e2_wq" aria-label="paint e2 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_e2_wk" aria-label="paint e2 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_e2_bp" aria-label="paint e2 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_e2_bn" aria-label="paint e2 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_e2_bb" aria-label="paint e2 bb"></label>
+            <label class="paint-layer paint-br" for="sq_e2_br" aria-label="paint e2 br"></label>
+            <label class="paint-layer paint-bq" for="sq_e2_bq" aria-label="paint e2 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_e2_bk" aria-label="paint e2 bk"></label>
+            <label class="origin-layer" for="origin_e2" aria-label="select origin e2"></label>
+            <label class="move-layer" for="origin_e2" aria-label="move to e2"></label>
+            <span class="coord">e2</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-f2">
+            <label class="paint-layer paint-e" for="sq_f2_e" aria-label="paint f2 e"></label>
+            <label class="paint-layer paint-wp" for="sq_f2_wp" aria-label="paint f2 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_f2_wn" aria-label="paint f2 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_f2_wb" aria-label="paint f2 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_f2_wr" aria-label="paint f2 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_f2_wq" aria-label="paint f2 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_f2_wk" aria-label="paint f2 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_f2_bp" aria-label="paint f2 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_f2_bn" aria-label="paint f2 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_f2_bb" aria-label="paint f2 bb"></label>
+            <label class="paint-layer paint-br" for="sq_f2_br" aria-label="paint f2 br"></label>
+            <label class="paint-layer paint-bq" for="sq_f2_bq" aria-label="paint f2 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_f2_bk" aria-label="paint f2 bk"></label>
+            <label class="origin-layer" for="origin_f2" aria-label="select origin f2"></label>
+            <label class="move-layer" for="origin_f2" aria-label="move to f2"></label>
+            <span class="coord">f2</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-g2">
+            <label class="paint-layer paint-e" for="sq_g2_e" aria-label="paint g2 e"></label>
+            <label class="paint-layer paint-wp" for="sq_g2_wp" aria-label="paint g2 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_g2_wn" aria-label="paint g2 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_g2_wb" aria-label="paint g2 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_g2_wr" aria-label="paint g2 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_g2_wq" aria-label="paint g2 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_g2_wk" aria-label="paint g2 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_g2_bp" aria-label="paint g2 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_g2_bn" aria-label="paint g2 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_g2_bb" aria-label="paint g2 bb"></label>
+            <label class="paint-layer paint-br" for="sq_g2_br" aria-label="paint g2 br"></label>
+            <label class="paint-layer paint-bq" for="sq_g2_bq" aria-label="paint g2 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_g2_bk" aria-label="paint g2 bk"></label>
+            <label class="origin-layer" for="origin_g2" aria-label="select origin g2"></label>
+            <label class="move-layer" for="origin_g2" aria-label="move to g2"></label>
+            <span class="coord">g2</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-h2">
+            <label class="paint-layer paint-e" for="sq_h2_e" aria-label="paint h2 e"></label>
+            <label class="paint-layer paint-wp" for="sq_h2_wp" aria-label="paint h2 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_h2_wn" aria-label="paint h2 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_h2_wb" aria-label="paint h2 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_h2_wr" aria-label="paint h2 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_h2_wq" aria-label="paint h2 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_h2_wk" aria-label="paint h2 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_h2_bp" aria-label="paint h2 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_h2_bn" aria-label="paint h2 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_h2_bb" aria-label="paint h2 bb"></label>
+            <label class="paint-layer paint-br" for="sq_h2_br" aria-label="paint h2 br"></label>
+            <label class="paint-layer paint-bq" for="sq_h2_bq" aria-label="paint h2 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_h2_bk" aria-label="paint h2 bk"></label>
+            <label class="origin-layer" for="origin_h2" aria-label="select origin h2"></label>
+            <label class="move-layer" for="origin_h2" aria-label="move to h2"></label>
+            <span class="coord">h2</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-a1">
+            <label class="paint-layer paint-e" for="sq_a1_e" aria-label="paint a1 e"></label>
+            <label class="paint-layer paint-wp" for="sq_a1_wp" aria-label="paint a1 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_a1_wn" aria-label="paint a1 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_a1_wb" aria-label="paint a1 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_a1_wr" aria-label="paint a1 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_a1_wq" aria-label="paint a1 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_a1_wk" aria-label="paint a1 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_a1_bp" aria-label="paint a1 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_a1_bn" aria-label="paint a1 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_a1_bb" aria-label="paint a1 bb"></label>
+            <label class="paint-layer paint-br" for="sq_a1_br" aria-label="paint a1 br"></label>
+            <label class="paint-layer paint-bq" for="sq_a1_bq" aria-label="paint a1 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_a1_bk" aria-label="paint a1 bk"></label>
+            <label class="origin-layer" for="origin_a1" aria-label="select origin a1"></label>
+            <label class="move-layer" for="origin_a1" aria-label="move to a1"></label>
+            <span class="coord">a1</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-b1">
+            <label class="paint-layer paint-e" for="sq_b1_e" aria-label="paint b1 e"></label>
+            <label class="paint-layer paint-wp" for="sq_b1_wp" aria-label="paint b1 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_b1_wn" aria-label="paint b1 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_b1_wb" aria-label="paint b1 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_b1_wr" aria-label="paint b1 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_b1_wq" aria-label="paint b1 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_b1_wk" aria-label="paint b1 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_b1_bp" aria-label="paint b1 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_b1_bn" aria-label="paint b1 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_b1_bb" aria-label="paint b1 bb"></label>
+            <label class="paint-layer paint-br" for="sq_b1_br" aria-label="paint b1 br"></label>
+            <label class="paint-layer paint-bq" for="sq_b1_bq" aria-label="paint b1 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_b1_bk" aria-label="paint b1 bk"></label>
+            <label class="origin-layer" for="origin_b1" aria-label="select origin b1"></label>
+            <label class="move-layer" for="origin_b1" aria-label="move to b1"></label>
+            <span class="coord">b1</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-c1">
+            <label class="paint-layer paint-e" for="sq_c1_e" aria-label="paint c1 e"></label>
+            <label class="paint-layer paint-wp" for="sq_c1_wp" aria-label="paint c1 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_c1_wn" aria-label="paint c1 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_c1_wb" aria-label="paint c1 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_c1_wr" aria-label="paint c1 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_c1_wq" aria-label="paint c1 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_c1_wk" aria-label="paint c1 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_c1_bp" aria-label="paint c1 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_c1_bn" aria-label="paint c1 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_c1_bb" aria-label="paint c1 bb"></label>
+            <label class="paint-layer paint-br" for="sq_c1_br" aria-label="paint c1 br"></label>
+            <label class="paint-layer paint-bq" for="sq_c1_bq" aria-label="paint c1 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_c1_bk" aria-label="paint c1 bk"></label>
+            <label class="origin-layer" for="origin_c1" aria-label="select origin c1"></label>
+            <label class="move-layer" for="origin_c1" aria-label="move to c1"></label>
+            <span class="coord">c1</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-d1">
+            <label class="paint-layer paint-e" for="sq_d1_e" aria-label="paint d1 e"></label>
+            <label class="paint-layer paint-wp" for="sq_d1_wp" aria-label="paint d1 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_d1_wn" aria-label="paint d1 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_d1_wb" aria-label="paint d1 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_d1_wr" aria-label="paint d1 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_d1_wq" aria-label="paint d1 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_d1_wk" aria-label="paint d1 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_d1_bp" aria-label="paint d1 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_d1_bn" aria-label="paint d1 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_d1_bb" aria-label="paint d1 bb"></label>
+            <label class="paint-layer paint-br" for="sq_d1_br" aria-label="paint d1 br"></label>
+            <label class="paint-layer paint-bq" for="sq_d1_bq" aria-label="paint d1 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_d1_bk" aria-label="paint d1 bk"></label>
+            <label class="origin-layer" for="origin_d1" aria-label="select origin d1"></label>
+            <label class="move-layer" for="origin_d1" aria-label="move to d1"></label>
+            <span class="coord">d1</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-e1">
+            <label class="paint-layer paint-e" for="sq_e1_e" aria-label="paint e1 e"></label>
+            <label class="paint-layer paint-wp" for="sq_e1_wp" aria-label="paint e1 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_e1_wn" aria-label="paint e1 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_e1_wb" aria-label="paint e1 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_e1_wr" aria-label="paint e1 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_e1_wq" aria-label="paint e1 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_e1_wk" aria-label="paint e1 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_e1_bp" aria-label="paint e1 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_e1_bn" aria-label="paint e1 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_e1_bb" aria-label="paint e1 bb"></label>
+            <label class="paint-layer paint-br" for="sq_e1_br" aria-label="paint e1 br"></label>
+            <label class="paint-layer paint-bq" for="sq_e1_bq" aria-label="paint e1 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_e1_bk" aria-label="paint e1 bk"></label>
+            <label class="origin-layer" for="origin_e1" aria-label="select origin e1"></label>
+            <label class="move-layer" for="origin_e1" aria-label="move to e1"></label>
+            <span class="coord">e1</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-f1">
+            <label class="paint-layer paint-e" for="sq_f1_e" aria-label="paint f1 e"></label>
+            <label class="paint-layer paint-wp" for="sq_f1_wp" aria-label="paint f1 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_f1_wn" aria-label="paint f1 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_f1_wb" aria-label="paint f1 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_f1_wr" aria-label="paint f1 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_f1_wq" aria-label="paint f1 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_f1_wk" aria-label="paint f1 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_f1_bp" aria-label="paint f1 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_f1_bn" aria-label="paint f1 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_f1_bb" aria-label="paint f1 bb"></label>
+            <label class="paint-layer paint-br" for="sq_f1_br" aria-label="paint f1 br"></label>
+            <label class="paint-layer paint-bq" for="sq_f1_bq" aria-label="paint f1 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_f1_bk" aria-label="paint f1 bk"></label>
+            <label class="origin-layer" for="origin_f1" aria-label="select origin f1"></label>
+            <label class="move-layer" for="origin_f1" aria-label="move to f1"></label>
+            <span class="coord">f1</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-g1">
+            <label class="paint-layer paint-e" for="sq_g1_e" aria-label="paint g1 e"></label>
+            <label class="paint-layer paint-wp" for="sq_g1_wp" aria-label="paint g1 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_g1_wn" aria-label="paint g1 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_g1_wb" aria-label="paint g1 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_g1_wr" aria-label="paint g1 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_g1_wq" aria-label="paint g1 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_g1_wk" aria-label="paint g1 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_g1_bp" aria-label="paint g1 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_g1_bn" aria-label="paint g1 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_g1_bb" aria-label="paint g1 bb"></label>
+            <label class="paint-layer paint-br" for="sq_g1_br" aria-label="paint g1 br"></label>
+            <label class="paint-layer paint-bq" for="sq_g1_bq" aria-label="paint g1 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_g1_bk" aria-label="paint g1 bk"></label>
+            <label class="origin-layer" for="origin_g1" aria-label="select origin g1"></label>
+            <label class="move-layer" for="origin_g1" aria-label="move to g1"></label>
+            <span class="coord">g1</span>
+            <span class="piece"></span>
+          </div>
+          <div class="sq sq-h1">
+            <label class="paint-layer paint-e" for="sq_h1_e" aria-label="paint h1 e"></label>
+            <label class="paint-layer paint-wp" for="sq_h1_wp" aria-label="paint h1 wp"></label>
+            <label class="paint-layer paint-wn" for="sq_h1_wn" aria-label="paint h1 wn"></label>
+            <label class="paint-layer paint-wb" for="sq_h1_wb" aria-label="paint h1 wb"></label>
+            <label class="paint-layer paint-wr" for="sq_h1_wr" aria-label="paint h1 wr"></label>
+            <label class="paint-layer paint-wq" for="sq_h1_wq" aria-label="paint h1 wq"></label>
+            <label class="paint-layer paint-wk" for="sq_h1_wk" aria-label="paint h1 wk"></label>
+            <label class="paint-layer paint-bp" for="sq_h1_bp" aria-label="paint h1 bp"></label>
+            <label class="paint-layer paint-bn" for="sq_h1_bn" aria-label="paint h1 bn"></label>
+            <label class="paint-layer paint-bb" for="sq_h1_bb" aria-label="paint h1 bb"></label>
+            <label class="paint-layer paint-br" for="sq_h1_br" aria-label="paint h1 br"></label>
+            <label class="paint-layer paint-bq" for="sq_h1_bq" aria-label="paint h1 bq"></label>
+            <label class="paint-layer paint-bk" for="sq_h1_bk" aria-label="paint h1 bk"></label>
+            <label class="origin-layer" for="origin_h1" aria-label="select origin h1"></label>
+            <label class="move-layer" for="origin_h1" aria-label="move to h1"></label>
+            <span class="coord">h1</span>
+            <span class="piece"></span>
+          </div>
+        </section>
+        <footer>
+          <p>Strict CSS runtime limit: destination clicks update origin selection only. Full board-state commits remain manual via Edit mode.</p>
+        </footer>
+      </main>
+    </form>
+  </body>
+</html>

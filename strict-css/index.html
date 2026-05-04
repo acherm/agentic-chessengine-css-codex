@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Strict CSS Chess Engine</title>
+    <title>Strict CSS Chess Engine v2</title>
     <link rel="stylesheet" href="engine.css" />
   </head>
   <body>
     <form class="machine">
-      <!-- State machine (no JS): one checked radio = one board state -->
+      <!-- Strict CSS state machine: one checked radio = one position node -->
       <input type="radio" name="state" id="s0" checked />
 
       <input type="radio" name="state" id="s1_e4" />
@@ -41,12 +41,50 @@
       <input type="radio" name="state" id="s4_english_four_knights" />
       <input type="radio" name="state" id="s4_english_fianchetto" />
 
+      <input type="radio" name="state" id="s5_sicilian_kan_d4" />
+      <input type="radio" name="state" id="s5_sicilian_kan_bb5" />
+      <input type="radio" name="state" id="s5_open_sicilian_nxd4" />
+      <input type="radio" name="state" id="s5_open_sicilian_c3" />
+      <input type="radio" name="state" id="s5_closed_sicilian_f4" />
+      <input type="radio" name="state" id="s5_closed_sicilian_bb5" />
+      <input type="radio" name="state" id="s5_qid_nc3" />
+      <input type="radio" name="state" id="s5_qid_g3" />
+      <input type="radio" name="state" id="s5_ki_c4" />
+      <input type="radio" name="state" id="s5_ki_g3" />
+      <input type="radio" name="state" id="s5_reti_main_c4" />
+      <input type="radio" name="state" id="s5_reti_main_g3" />
+      <input type="radio" name="state" id="s5_reti_c6_bg2" />
+      <input type="radio" name="state" id="s5_reti_c6_d4" />
+      <input type="radio" name="state" id="s5_eng4_nf3" />
+      <input type="radio" name="state" id="s5_eng4_g3" />
+      <input type="radio" name="state" id="s5_engfi_bg2" />
+      <input type="radio" name="state" id="s5_engfi_nc3" />
+
+      <input type="radio" name="state" id="s6_sicilian_open" />
+      <input type="radio" name="state" id="s6_sicilian_moscow" />
+      <input type="radio" name="state" id="s6_open_sicilian_main" />
+      <input type="radio" name="state" id="s6_open_sicilian_alapin" />
+      <input type="radio" name="state" id="s6_closed_sicilian_gp" />
+      <input type="radio" name="state" id="s6_closed_sicilian_rossolimo" />
+      <input type="radio" name="state" id="s6_qid_nimzo" />
+      <input type="radio" name="state" id="s6_qid_catalan_shell" />
+      <input type="radio" name="state" id="s6_ki_main" />
+      <input type="radio" name="state" id="s6_ki_fianchetto" />
+      <input type="radio" name="state" id="s6_reti_mainline" />
+      <input type="radio" name="state" id="s6_reti_kia" />
+      <input type="radio" name="state" id="s6_reti_bg2" />
+      <input type="radio" name="state" id="s6_reti_transpose" />
+      <input type="radio" name="state" id="s6_eng4_symm" />
+      <input type="radio" name="state" id="s6_eng4_reversed" />
+      <input type="radio" name="state" id="s6_engfi_main" />
+      <input type="radio" name="state" id="s6_engfi_anti" />
+
       <main class="app">
         <header>
-          <h1>Strict CSS Chess Engine</h1>
+          <h1>Strict CSS Chess Engine v2</h1>
           <p>
-            No JavaScript. No Python. Engine behavior is encoded in CSS selectors
-            and custom properties.
+            100% CSS+HTML. No JavaScript. No Python. This is a larger
+            finite-state emulation with a 6-ply book horizon.
           </p>
         </header>
 
@@ -55,6 +93,9 @@
           <p><strong>Turn:</strong> <span class="turn-value"></span></p>
           <p><strong>Engine Move:</strong> <span class="engine-value"></span></p>
           <p><strong>Static Eval:</strong> <span class="eval-value"></span></p>
+          <p><strong>Search Horizon:</strong> <span class="depth-value"></span></p>
+          <p><strong>Node Bucket:</strong> <span class="node-value"></span></p>
+          <p><strong>Top Lines:</strong> <span class="cand-a-value"></span>, <span class="cand-b-value"></span>, <span class="cand-c-value"></span></p>
           <p><strong>FEN:</strong> <span class="fen-value"></span></p>
         </section>
 
@@ -78,35 +119,89 @@
 
             <label class="move when-s2_c4_e5" for="s3_c4_e5_nc3">2. Nc3</label>
             <label class="move when-s2_c4_e5" for="s3_c4_e5_g3">2. g3</label>
+
+            <label class="move when-s4_sicilian_kan" for="s5_sicilian_kan_d4">3. d4</label>
+            <label class="move when-s4_sicilian_kan" for="s5_sicilian_kan_bb5">3. Bb5+</label>
+
+            <label class="move when-s4_open_sicilian" for="s5_open_sicilian_nxd4">3. Nxd4</label>
+            <label class="move when-s4_open_sicilian" for="s5_open_sicilian_c3">3. c3</label>
+
+            <label class="move when-s4_closed_sicilian" for="s5_closed_sicilian_f4">3. f4</label>
+            <label class="move when-s4_closed_sicilian" for="s5_closed_sicilian_bb5">3. Bb5</label>
+
+            <label class="move when-s4_qid_setup" for="s5_qid_nc3">3. Nc3</label>
+            <label class="move when-s4_qid_setup" for="s5_qid_g3">3. g3</label>
+
+            <label class="move when-s4_kings_indian_setup" for="s5_ki_c4">3. c4</label>
+            <label class="move when-s4_kings_indian_setup" for="s5_ki_g3">3. g3</label>
+
+            <label class="move when-s4_reti_main" for="s5_reti_main_c4">3. c4</label>
+            <label class="move when-s4_reti_main" for="s5_reti_main_g3">3. g3</label>
+
+            <label class="move when-s4_reti_c6" for="s5_reti_c6_bg2">3. Bg2</label>
+            <label class="move when-s4_reti_c6" for="s5_reti_c6_d4">3. d4</label>
+
+            <label class="move when-s4_english_four_knights" for="s5_eng4_nf3">3. Nf3</label>
+            <label class="move when-s4_english_four_knights" for="s5_eng4_g3">3. g3</label>
+
+            <label class="move when-s4_english_fianchetto" for="s5_engfi_bg2">3. Bg2</label>
+            <label class="move when-s4_english_fianchetto" for="s5_engfi_nc3">3. Nc3</label>
           </div>
         </section>
 
         <section class="panel black-panel">
           <h2>CSS Engine Reply</h2>
-          <p class="hint">Press to apply the engine reply for this state:</p>
+          <p class="hint">Apply the engine-selected move for this state:</p>
           <div class="moves">
-            <label class="move when-s1_e4" for="s2_e4_c5">... c5</label>
-            <label class="move when-s1_d4" for="s2_d4_nf6">... Nf6</label>
-            <label class="move when-s1_nf3" for="s2_nf3_d5">... d5</label>
-            <label class="move when-s1_c4" for="s2_c4_e5">... e5</label>
+            <label class="move engine when-s1_e4" for="s2_e4_c5">... c5</label>
+            <label class="move engine when-s1_d4" for="s2_d4_nf6">... Nf6</label>
+            <label class="move engine when-s1_nf3" for="s2_nf3_d5">... d5</label>
+            <label class="move engine when-s1_c4" for="s2_c4_e5">... e5</label>
 
-            <label class="move when-s3_e4_c5_nf3" for="s4_sicilian_kan">... d6</label>
-            <label class="move when-s3_e4_c5_d4" for="s4_open_sicilian">... cxd4</label>
-            <label class="move when-s3_e4_c5_nc3" for="s4_closed_sicilian">... Nc6</label>
+            <label class="move engine when-s3_e4_c5_nf3" for="s4_sicilian_kan">... d6</label>
+            <label class="move engine when-s3_e4_c5_d4" for="s4_open_sicilian">... cxd4</label>
+            <label class="move engine when-s3_e4_c5_nc3" for="s4_closed_sicilian">... Nc6</label>
 
-            <label class="move when-s3_d4_nf6_c4" for="s4_qid_setup">... e6</label>
-            <label class="move when-s3_d4_nf6_nf3" for="s4_kings_indian_setup">... g6</label>
+            <label class="move engine when-s3_d4_nf6_c4" for="s4_qid_setup">... e6</label>
+            <label class="move engine when-s3_d4_nf6_nf3" for="s4_kings_indian_setup">... g6</label>
 
-            <label class="move when-s3_nf3_d5_d4" for="s4_reti_main">... Nf6</label>
-            <label class="move when-s3_nf3_d5_g3" for="s4_reti_c6">... c6</label>
+            <label class="move engine when-s3_nf3_d5_d4" for="s4_reti_main">... Nf6</label>
+            <label class="move engine when-s3_nf3_d5_g3" for="s4_reti_c6">... c6</label>
 
-            <label class="move when-s3_c4_e5_nc3" for="s4_english_four_knights">... Nf6</label>
-            <label class="move when-s3_c4_e5_g3" for="s4_english_fianchetto">... Nf6</label>
+            <label class="move engine when-s3_c4_e5_nc3" for="s4_english_four_knights">... Nf6</label>
+            <label class="move engine when-s3_c4_e5_g3" for="s4_english_fianchetto">... Nf6</label>
+
+            <label class="move engine when-s5_sicilian_kan_d4" for="s6_sicilian_open">... cxd4</label>
+            <label class="move engine when-s5_sicilian_kan_bb5" for="s6_sicilian_moscow">... Bd7</label>
+
+            <label class="move engine when-s5_open_sicilian_nxd4" for="s6_open_sicilian_main">... Nf6</label>
+            <label class="move engine when-s5_open_sicilian_c3" for="s6_open_sicilian_alapin">... Nf6</label>
+
+            <label class="move engine when-s5_closed_sicilian_f4" for="s6_closed_sicilian_gp">... g6</label>
+            <label class="move engine when-s5_closed_sicilian_bb5" for="s6_closed_sicilian_rossolimo">... Nd4</label>
+
+            <label class="move engine when-s5_qid_nc3" for="s6_qid_nimzo">... Bb4</label>
+            <label class="move engine when-s5_qid_g3" for="s6_qid_catalan_shell">... Bb4+</label>
+
+            <label class="move engine when-s5_ki_c4" for="s6_ki_main">... Bg7</label>
+            <label class="move engine when-s5_ki_g3" for="s6_ki_fianchetto">... Bg7</label>
+
+            <label class="move engine when-s5_reti_main_c4" for="s6_reti_mainline">... e6</label>
+            <label class="move engine when-s5_reti_main_g3" for="s6_reti_kia">... e6</label>
+
+            <label class="move engine when-s5_reti_c6_bg2" for="s6_reti_bg2">... Nf6</label>
+            <label class="move engine when-s5_reti_c6_d4" for="s6_reti_transpose">... Nf6</label>
+
+            <label class="move engine when-s5_eng4_nf3" for="s6_eng4_symm">... Bb4</label>
+            <label class="move engine when-s5_eng4_g3" for="s6_eng4_reversed">... d5</label>
+
+            <label class="move engine when-s5_engfi_bg2" for="s6_engfi_main">... d5</label>
+            <label class="move engine when-s5_engfi_nc3" for="s6_engfi_anti">... Bb4</label>
           </div>
         </section>
 
         <section class="panel terminal-panel">
-          <h2>Book Line Reached</h2>
+          <h2>Terminal Node Reached</h2>
           <p class="result-value"></p>
           <div class="moves">
             <label class="move reset" for="s0">Restart From Initial Position</label>
@@ -115,8 +210,16 @@
 
         <footer>
           <p>
-            This is a finite-state opening-book engine. It is strict CSS but not
-            a full chess search engine.
+            This is the maximal strict-CSS mode in this repo: larger finite-tree
+            search emulation, still without algorithmic runtime.
+          </p>
+          <p>
+            Pseudo-legal generation lab:
+            <a href=\"pseudo-legal.html\">open strict CSS move generator</a>.
+          </p>
+          <p>
+            Stateful playable mode:
+            <a href=\"stateful-game.html\">open strict CSS stateful game</a>.
           </p>
         </footer>
       </main>

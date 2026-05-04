@@ -9,9 +9,11 @@
 body {
   margin: 0;
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #e7edd9, #d6dfc4 45%, #c5d1b0);
+  color: #1a1f15;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.5), transparent 40%),
+    linear-gradient(140deg, #e6f0d8, #d4e4be 40%, #bed5a2);
   min-height: 100vh;
-  color: #1f2a17;
 }
 
 .machine > input {
@@ -20,18 +22,23 @@ body {
 }
 
 .app {
-  max-width: 960px;
-  margin: 1.5rem auto;
-  background: #f8fbef;
-  border: 2px solid #4d5f36;
+  max-width: 980px;
+  margin: 1.2rem auto;
+  padding: 1.1rem;
+  border: 2px solid #4e6634;
   border-radius: 14px;
-  padding: 1.2rem;
-  box-shadow: 0 8px 24px rgba(38, 52, 23, 0.15);
+  background: rgba(248, 252, 239, 0.94);
+  box-shadow: 0 10px 26px rgba(39, 57, 23, 0.16);
 
   --state-name: "S0 Start";
   --turn: "White to move";
-  --engine-move: "-";
+  --engine-move: "Waiting for White";
   --eval: "0.00";
+  --depth: "0 plies";
+  --node-bucket: "1";
+  --cand-a: "-";
+  --cand-b: "-";
+  --cand-c: "-";
   --fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
   --result: "In progress";
 }
@@ -42,19 +49,19 @@ header h1 {
 }
 
 header p {
-  margin-top: 0.5rem;
+  margin-top: 0.45rem;
 }
 
 .status {
   margin: 1rem 0;
-  padding: 0.9rem;
-  border: 1px solid #8fa472;
+  padding: 0.85rem;
+  border: 1px solid #879f69;
   border-radius: 10px;
-  background: #eef5e0;
+  background: #edf6de;
 }
 
 .status p {
-  margin: 0.35rem 0;
+  margin: 0.32rem 0;
 }
 
 .state-value::after {
@@ -73,47 +80,69 @@ header p {
   content: var(--eval);
 }
 
+.depth-value::after {
+  content: var(--depth);
+}
+
+.node-value::after {
+  content: var(--node-bucket);
+}
+
+.cand-a-value::after {
+  content: var(--cand-a);
+}
+
+.cand-b-value::after {
+  content: var(--cand-b);
+}
+
+.cand-c-value::after {
+  content: var(--cand-c);
+}
+
 .fen-value::after {
   content: var(--fen);
   font-family: "Courier New", monospace;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .panel {
   display: none;
   margin: 1rem 0;
-  padding: 0.8rem;
-  border: 1px solid #8fa472;
+  padding: 0.85rem;
+  border: 1px solid #879f69;
   border-radius: 10px;
-  background: #f3f8e8;
+  background: #f3f9e7;
 }
 
 .moves {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.7rem;
+  gap: 0.58rem;
+  margin-top: 0.75rem;
 }
 
 .move {
   display: none;
-  padding: 0.55rem 0.8rem;
-  border: 1px solid #556a3a;
+  padding: 0.55rem 0.78rem;
   border-radius: 8px;
-  background: #dce9c8;
+  border: 1px solid #546f3a;
+  background: #dceac7;
   cursor: pointer;
   user-select: none;
   font-weight: 600;
 }
 
-.move:hover {
-  background: #cde0ad;
+.move.engine {
+  background: #cee2ae;
 }
 
-footer {
-  margin-top: 1rem;
-  font-size: 0.94rem;
-  color: #304022;
+.move:hover {
+  background: #c9dfa8;
+}
+
+.hint {
+  margin: 0.2rem 0 0;
 }
 
 .result-value::after {
@@ -125,53 +154,47 @@ footer {
   display: inline-block;
 }
 
-/* Which panel is active */
+footer {
+  margin-top: 1rem;
+  color: #2f4520;
+}
+
+/* Active panels by stage */
 #s0:checked ~ .app .white-panel,
-#s2_e4_c5:checked ~ .app .white-panel,
-#s2_d4_nf6:checked ~ .app .white-panel,
-#s2_nf3_d5:checked ~ .app .white-panel,
-#s2_c4_e5:checked ~ .app .white-panel {
+.machine > input[id^="s2_"]:checked ~ .app .white-panel,
+.machine > input[id^="s4_"]:checked ~ .app .white-panel {
   display: block;
 }
 
-#s1_e4:checked ~ .app .black-panel,
-#s1_d4:checked ~ .app .black-panel,
-#s1_nf3:checked ~ .app .black-panel,
-#s1_c4:checked ~ .app .black-panel,
-#s3_e4_c5_nf3:checked ~ .app .black-panel,
-#s3_e4_c5_d4:checked ~ .app .black-panel,
-#s3_e4_c5_nc3:checked ~ .app .black-panel,
-#s3_d4_nf6_c4:checked ~ .app .black-panel,
-#s3_d4_nf6_nf3:checked ~ .app .black-panel,
-#s3_nf3_d5_d4:checked ~ .app .black-panel,
-#s3_nf3_d5_g3:checked ~ .app .black-panel,
-#s3_c4_e5_nc3:checked ~ .app .black-panel,
-#s3_c4_e5_g3:checked ~ .app .black-panel {
+.machine > input[id^="s1_"]:checked ~ .app .black-panel,
+.machine > input[id^="s3_"]:checked ~ .app .black-panel,
+.machine > input[id^="s5_"]:checked ~ .app .black-panel {
   display: block;
 }
 
-#s4_sicilian_kan:checked ~ .app .terminal-panel,
-#s4_open_sicilian:checked ~ .app .terminal-panel,
-#s4_closed_sicilian:checked ~ .app .terminal-panel,
-#s4_qid_setup:checked ~ .app .terminal-panel,
-#s4_kings_indian_setup:checked ~ .app .terminal-panel,
-#s4_reti_main:checked ~ .app .terminal-panel,
-#s4_reti_c6:checked ~ .app .terminal-panel,
-#s4_english_four_knights:checked ~ .app .terminal-panel,
-#s4_english_fianchetto:checked ~ .app .terminal-panel {
+.machine > input[id^="s6_"]:checked ~ .app .terminal-panel {
   display: block;
 }
 
-/* White move availability */
+/* Move availability: White states */
 #s0:checked ~ .app .when-s0,
 #s2_e4_c5:checked ~ .app .when-s2_e4_c5,
 #s2_d4_nf6:checked ~ .app .when-s2_d4_nf6,
 #s2_nf3_d5:checked ~ .app .when-s2_nf3_d5,
-#s2_c4_e5:checked ~ .app .when-s2_c4_e5 {
+#s2_c4_e5:checked ~ .app .when-s2_c4_e5,
+#s4_sicilian_kan:checked ~ .app .when-s4_sicilian_kan,
+#s4_open_sicilian:checked ~ .app .when-s4_open_sicilian,
+#s4_closed_sicilian:checked ~ .app .when-s4_closed_sicilian,
+#s4_qid_setup:checked ~ .app .when-s4_qid_setup,
+#s4_kings_indian_setup:checked ~ .app .when-s4_kings_indian_setup,
+#s4_reti_main:checked ~ .app .when-s4_reti_main,
+#s4_reti_c6:checked ~ .app .when-s4_reti_c6,
+#s4_english_four_knights:checked ~ .app .when-s4_english_four_knights,
+#s4_english_fianchetto:checked ~ .app .when-s4_english_fianchetto {
   display: inline-block;
 }
 
-/* Engine move availability */
+/* Move availability: Black engine states */
 #s1_e4:checked ~ .app .when-s1_e4,
 #s1_d4:checked ~ .app .when-s1_d4,
 #s1_nf3:checked ~ .app .when-s1_nf3,
@@ -184,218 +207,290 @@ footer {
 #s3_nf3_d5_d4:checked ~ .app .when-s3_nf3_d5_d4,
 #s3_nf3_d5_g3:checked ~ .app .when-s3_nf3_d5_g3,
 #s3_c4_e5_nc3:checked ~ .app .when-s3_c4_e5_nc3,
-#s3_c4_e5_g3:checked ~ .app .when-s3_c4_e5_g3 {
+#s3_c4_e5_g3:checked ~ .app .when-s3_c4_e5_g3,
+#s5_sicilian_kan_d4:checked ~ .app .when-s5_sicilian_kan_d4,
+#s5_sicilian_kan_bb5:checked ~ .app .when-s5_sicilian_kan_bb5,
+#s5_open_sicilian_nxd4:checked ~ .app .when-s5_open_sicilian_nxd4,
+#s5_open_sicilian_c3:checked ~ .app .when-s5_open_sicilian_c3,
+#s5_closed_sicilian_f4:checked ~ .app .when-s5_closed_sicilian_f4,
+#s5_closed_sicilian_bb5:checked ~ .app .when-s5_closed_sicilian_bb5,
+#s5_qid_nc3:checked ~ .app .when-s5_qid_nc3,
+#s5_qid_g3:checked ~ .app .when-s5_qid_g3,
+#s5_ki_c4:checked ~ .app .when-s5_ki_c4,
+#s5_ki_g3:checked ~ .app .when-s5_ki_g3,
+#s5_reti_main_c4:checked ~ .app .when-s5_reti_main_c4,
+#s5_reti_main_g3:checked ~ .app .when-s5_reti_main_g3,
+#s5_reti_c6_bg2:checked ~ .app .when-s5_reti_c6_bg2,
+#s5_reti_c6_d4:checked ~ .app .when-s5_reti_c6_d4,
+#s5_eng4_nf3:checked ~ .app .when-s5_eng4_nf3,
+#s5_eng4_g3:checked ~ .app .when-s5_eng4_g3,
+#s5_engfi_bg2:checked ~ .app .when-s5_engfi_bg2,
+#s5_engfi_nc3:checked ~ .app .when-s5_engfi_nc3 {
   display: inline-block;
 }
 
-/* State descriptors (this is the "engine logic" mapping) */
-#s0:checked ~ .app {
-  --state-name: "S0 Start";
-  --turn: "White to move";
-  --engine-move: "Waiting for White";
-  --eval: "0.00";
-  --fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-  --result: "In progress";
+/* Stage metadata */
+.machine > input[id^="s1_"]:checked ~ .app,
+.machine > input[id^="s2_"]:checked ~ .app {
+  --depth: "2 plies (book scan)";
+  --node-bucket: "~16";
 }
 
+.machine > input[id^="s3_"]:checked ~ .app,
+.machine > input[id^="s4_"]:checked ~ .app {
+  --depth: "4 plies (book scan)";
+  --node-bucket: "~128";
+}
+
+.machine > input[id^="s5_"]:checked ~ .app,
+.machine > input[id^="s6_"]:checked ~ .app {
+  --depth: "6 plies (book scan)";
+  --node-bucket: "~1024";
+}
+
+.machine > input[id^="s1_"]:checked ~ .app,
+.machine > input[id^="s3_"]:checked ~ .app,
+.machine > input[id^="s5_"]:checked ~ .app {
+  --turn: "Black engine to move";
+}
+
+.machine > input[id^="s2_"]:checked ~ .app,
+.machine > input[id^="s4_"]:checked ~ .app {
+  --turn: "White to move";
+  --engine-move: "Book branch pending";
+  --cand-a: "-";
+  --cand-b: "-";
+  --cand-c: "-";
+}
+
+.machine > input[id^="s6_"]:checked ~ .app {
+  --turn: "Line finished";
+  --engine-move: "Terminal node";
+  --cand-a: "-";
+  --cand-b: "-";
+  --cand-c: "-";
+}
+
+/* Opening entry states */
 #s1_e4:checked ~ .app {
   --state-name: "S1 after 1.e4";
-  --turn: "Black engine to move";
   --engine-move: "...c5";
   --eval: "+0.20";
+  --cand-a: "...c5 (+0.20)";
+  --cand-b: "...e5 (+0.12)";
+  --cand-c: "...c6 (+0.05)";
   --fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1";
 }
 
 #s1_d4:checked ~ .app {
   --state-name: "S1 after 1.d4";
-  --turn: "Black engine to move";
   --engine-move: "...Nf6";
   --eval: "+0.10";
+  --cand-a: "...Nf6 (+0.10)";
+  --cand-b: "...d5 (+0.08)";
+  --cand-c: "...e6 (+0.04)";
   --fen: "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1";
 }
 
 #s1_nf3:checked ~ .app {
   --state-name: "S1 after 1.Nf3";
-  --turn: "Black engine to move";
   --engine-move: "...d5";
   --eval: "+0.05";
+  --cand-a: "...d5 (+0.05)";
+  --cand-b: "...Nf6 (+0.03)";
+  --cand-c: "...c5 (+0.01)";
   --fen: "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1";
 }
 
 #s1_c4:checked ~ .app {
   --state-name: "S1 after 1.c4";
-  --turn: "Black engine to move";
   --engine-move: "...e5";
   --eval: "+0.12";
+  --cand-a: "...e5 (+0.12)";
+  --cand-b: "...Nf6 (+0.09)";
+  --cand-c: "...c5 (+0.05)";
   --fen: "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1";
 }
 
+/* White second move nodes */
 #s2_e4_c5:checked ~ .app {
   --state-name: "S2 after 1.e4 c5";
-  --turn: "White to move";
-  --engine-move: "Book ready";
   --eval: "0.00";
   --fen: "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2";
 }
 
 #s2_d4_nf6:checked ~ .app {
   --state-name: "S2 after 1.d4 Nf6";
-  --turn: "White to move";
-  --engine-move: "Book ready";
   --eval: "0.00";
   --fen: "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2";
 }
 
 #s2_nf3_d5:checked ~ .app {
   --state-name: "S2 after 1.Nf3 d5";
-  --turn: "White to move";
-  --engine-move: "Book ready";
   --eval: "0.00";
   --fen: "rnbqkbnr/ppp1pppp/8/3p4/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2";
 }
 
 #s2_c4_e5:checked ~ .app {
   --state-name: "S2 after 1.c4 e5";
-  --turn: "White to move";
-  --engine-move: "Book ready";
   --eval: "0.00";
   --fen: "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2";
 }
 
+/* Black second move nodes */
 #s3_e4_c5_nf3:checked ~ .app {
   --state-name: "S3 after 1.e4 c5 2.Nf3";
-  --turn: "Black engine to move";
   --engine-move: "...d6";
   --eval: "+0.10";
+  --cand-a: "...d6 (+0.10)";
+  --cand-b: "...Nc6 (+0.07)";
+  --cand-c: "...e6 (+0.02)";
+  --fen: "book node: Sicilian Anti-Open";
 }
 
 #s3_e4_c5_d4:checked ~ .app {
   --state-name: "S3 after 1.e4 c5 2.d4";
-  --turn: "Black engine to move";
   --engine-move: "...cxd4";
   --eval: "0.00";
+  --cand-a: "...cxd4 (0.00)";
+  --cand-b: "...Nc6 (-0.04)";
+  --cand-c: "...e6 (-0.05)";
+  --fen: "book node: Open Sicilian trigger";
 }
 
 #s3_e4_c5_nc3:checked ~ .app {
   --state-name: "S3 after 1.e4 c5 2.Nc3";
-  --turn: "Black engine to move";
   --engine-move: "...Nc6";
   --eval: "+0.05";
+  --cand-a: "...Nc6 (+0.05)";
+  --cand-b: "...d6 (+0.03)";
+  --cand-c: "...e6 (0.00)";
+  --fen: "book node: Closed Sicilian";
 }
 
 #s3_d4_nf6_c4:checked ~ .app {
   --state-name: "S3 after 1.d4 Nf6 2.c4";
-  --turn: "Black engine to move";
   --engine-move: "...e6";
   --eval: "0.00";
+  --cand-a: "...e6 (0.00)";
+  --cand-b: "...g6 (-0.03)";
+  --cand-c: "...c5 (-0.04)";
+  --fen: "book node: Indian complex";
 }
 
 #s3_d4_nf6_nf3:checked ~ .app {
   --state-name: "S3 after 1.d4 Nf6 2.Nf3";
-  --turn: "Black engine to move";
   --engine-move: "...g6";
   --eval: "-0.05";
+  --cand-a: "...g6 (-0.05)";
+  --cand-b: "...e6 (-0.02)";
+  --cand-c: "...d5 (+0.01)";
+  --fen: "book node: KID shell";
 }
 
 #s3_nf3_d5_d4:checked ~ .app {
   --state-name: "S3 after 1.Nf3 d5 2.d4";
-  --turn: "Black engine to move";
   --engine-move: "...Nf6";
   --eval: "0.00";
+  --cand-a: "...Nf6 (0.00)";
+  --cand-b: "...e6 (-0.02)";
+  --cand-c: "...c5 (-0.04)";
+  --fen: "book node: Reti transpose";
 }
 
 #s3_nf3_d5_g3:checked ~ .app {
   --state-name: "S3 after 1.Nf3 d5 2.g3";
-  --turn: "Black engine to move";
   --engine-move: "...c6";
   --eval: "+0.04";
+  --cand-a: "...c6 (+0.04)";
+  --cand-b: "...Nf6 (+0.02)";
+  --cand-c: "...g6 (0.00)";
+  --fen: "book node: Reti flank";
 }
 
 #s3_c4_e5_nc3:checked ~ .app {
   --state-name: "S3 after 1.c4 e5 2.Nc3";
-  --turn: "Black engine to move";
   --engine-move: "...Nf6";
   --eval: "0.00";
+  --cand-a: "...Nf6 (0.00)";
+  --cand-b: "...Bb4 (-0.02)";
+  --cand-c: "...d5 (-0.03)";
+  --fen: "book node: English 4 Knights";
 }
 
 #s3_c4_e5_g3:checked ~ .app {
   --state-name: "S3 after 1.c4 e5 2.g3";
-  --turn: "Black engine to move";
   --engine-move: "...Nf6";
   --eval: "+0.03";
+  --cand-a: "...Nf6 (+0.03)";
+  --cand-b: "...c6 (+0.01)";
+  --cand-c: "...d6 (0.00)";
+  --fen: "book node: English fianchetto";
 }
 
-#s4_sicilian_kan:checked ~ .app {
-  --state-name: "S4 line end";
-  --turn: "Line finished";
-  --engine-move: "Book terminal";
-  --result: "Reached: Sicilian setup (Kan/Scheveningen shell)";
-}
+/* White third move nodes */
+#s4_sicilian_kan:checked ~ .app { --state-name: "S4 Sicilian Kan shell"; --eval: "+0.08"; --fen: "book node"; }
+#s4_open_sicilian:checked ~ .app { --state-name: "S4 Open Sicilian shell"; --eval: "0.00"; --fen: "book node"; }
+#s4_closed_sicilian:checked ~ .app { --state-name: "S4 Closed Sicilian shell"; --eval: "+0.04"; --fen: "book node"; }
+#s4_qid_setup:checked ~ .app { --state-name: "S4 QID setup shell"; --eval: "0.00"; --fen: "book node"; }
+#s4_kings_indian_setup:checked ~ .app { --state-name: "S4 KID setup shell"; --eval: "-0.03"; --fen: "book node"; }
+#s4_reti_main:checked ~ .app { --state-name: "S4 Reti main shell"; --eval: "0.00"; --fen: "book node"; }
+#s4_reti_c6:checked ~ .app { --state-name: "S4 Reti ...c6 shell"; --eval: "+0.03"; --fen: "book node"; }
+#s4_english_four_knights:checked ~ .app { --state-name: "S4 English 4 Knights shell"; --eval: "0.00"; --fen: "book node"; }
+#s4_english_fianchetto:checked ~ .app { --state-name: "S4 English fianchetto shell"; --eval: "+0.02"; --fen: "book node"; }
 
-#s4_open_sicilian:checked ~ .app {
-  --state-name: "S4 line end";
-  --turn: "Line finished";
-  --engine-move: "Book terminal";
-  --result: "Reached: Open Sicilian structure";
-}
+/* Black third move nodes */
+#s5_sicilian_kan_d4:checked ~ .app { --state-name: "S5 1.e4 c5 2.Nf3 d6 3.d4"; --engine-move: "...cxd4"; --eval: "+0.02"; --cand-a: "...cxd4 (+0.02)"; --cand-b: "...Nf6 (-0.01)"; --cand-c: "...a6 (-0.05)"; --fen: "book node"; }
+#s5_sicilian_kan_bb5:checked ~ .app { --state-name: "S5 1.e4 c5 2.Nf3 d6 3.Bb5+"; --engine-move: "...Bd7"; --eval: "0.00"; --cand-a: "...Bd7 (0.00)"; --cand-b: "...Nd7 (-0.03)"; --cand-c: "...Nc6 (-0.05)"; --fen: "book node"; }
+#s5_open_sicilian_nxd4:checked ~ .app { --state-name: "S5 1.e4 c5 2.d4 cxd4 3.Nxd4"; --engine-move: "...Nf6"; --eval: "0.00"; --cand-a: "...Nf6 (0.00)"; --cand-b: "...Nc6 (-0.01)"; --cand-c: "...e6 (-0.04)"; --fen: "book node"; }
+#s5_open_sicilian_c3:checked ~ .app { --state-name: "S5 1.e4 c5 2.d4 cxd4 3.c3"; --engine-move: "...Nf6"; --eval: "+0.05"; --cand-a: "...Nf6 (+0.05)"; --cand-b: "...d5 (+0.02)"; --cand-c: "...Nc6 (-0.01)"; --fen: "book node"; }
+#s5_closed_sicilian_f4:checked ~ .app { --state-name: "S5 1.e4 c5 2.Nc3 Nc6 3.f4"; --engine-move: "...g6"; --eval: "+0.08"; --cand-a: "...g6 (+0.08)"; --cand-b: "...e6 (+0.06)"; --cand-c: "...d6 (+0.02)"; --fen: "book node"; }
+#s5_closed_sicilian_bb5:checked ~ .app { --state-name: "S5 1.e4 c5 2.Nc3 Nc6 3.Bb5"; --engine-move: "...Nd4"; --eval: "+0.03"; --cand-a: "...Nd4 (+0.03)"; --cand-b: "...g6 (+0.02)"; --cand-c: "...e6 (0.00)"; --fen: "book node"; }
+#s5_qid_nc3:checked ~ .app { --state-name: "S5 1.d4 Nf6 2.c4 e6 3.Nc3"; --engine-move: "...Bb4"; --eval: "0.00"; --cand-a: "...Bb4 (0.00)"; --cand-b: "...d5 (-0.01)"; --cand-c: "...b6 (-0.02)"; --fen: "book node"; }
+#s5_qid_g3:checked ~ .app { --state-name: "S5 1.d4 Nf6 2.c4 e6 3.g3"; --engine-move: "...Bb4+"; --eval: "-0.02"; --cand-a: "...Bb4+ (-0.02)"; --cand-b: "...d5 (+0.01)"; --cand-c: "...b6 (+0.03)"; --fen: "book node"; }
+#s5_ki_c4:checked ~ .app { --state-name: "S5 1.d4 Nf6 2.Nf3 g6 3.c4"; --engine-move: "...Bg7"; --eval: "-0.04"; --cand-a: "...Bg7 (-0.04)"; --cand-b: "...d6 (-0.05)"; --cand-c: "...c5 (-0.07)"; --fen: "book node"; }
+#s5_ki_g3:checked ~ .app { --state-name: "S5 1.d4 Nf6 2.Nf3 g6 3.g3"; --engine-move: "...Bg7"; --eval: "-0.01"; --cand-a: "...Bg7 (-0.01)"; --cand-b: "...d5 (+0.02)"; --cand-c: "...c5 (+0.01)"; --fen: "book node"; }
+#s5_reti_main_c4:checked ~ .app { --state-name: "S5 1.Nf3 d5 2.d4 Nf6 3.c4"; --engine-move: "...e6"; --eval: "0.00"; --cand-a: "...e6 (0.00)"; --cand-b: "...c6 (-0.01)"; --cand-c: "...g6 (-0.03)"; --fen: "book node"; }
+#s5_reti_main_g3:checked ~ .app { --state-name: "S5 1.Nf3 d5 2.d4 Nf6 3.g3"; --engine-move: "...e6"; --eval: "+0.02"; --cand-a: "...e6 (+0.02)"; --cand-b: "...c6 (+0.01)"; --cand-c: "...g6 (-0.01)"; --fen: "book node"; }
+#s5_reti_c6_bg2:checked ~ .app { --state-name: "S5 1.Nf3 d5 2.g3 c6 3.Bg2"; --engine-move: "...Nf6"; --eval: "+0.01"; --cand-a: "...Nf6 (+0.01)"; --cand-b: "...Bg4 (0.00)"; --cand-c: "...Bf5 (-0.01)"; --fen: "book node"; }
+#s5_reti_c6_d4:checked ~ .app { --state-name: "S5 1.Nf3 d5 2.g3 c6 3.d4"; --engine-move: "...Nf6"; --eval: "0.00"; --cand-a: "...Nf6 (0.00)"; --cand-b: "...Bf5 (-0.01)"; --cand-c: "...Bg4 (-0.02)"; --fen: "book node"; }
+#s5_eng4_nf3:checked ~ .app { --state-name: "S5 1.c4 e5 2.Nc3 Nf6 3.Nf3"; --engine-move: "...Bb4"; --eval: "0.00"; --cand-a: "...Bb4 (0.00)"; --cand-b: "...Nc6 (-0.02)"; --cand-c: "...d5 (-0.03)"; --fen: "book node"; }
+#s5_eng4_g3:checked ~ .app { --state-name: "S5 1.c4 e5 2.Nc3 Nf6 3.g3"; --engine-move: "...d5"; --eval: "-0.02"; --cand-a: "...d5 (-0.02)"; --cand-b: "...Bb4 (-0.03)"; --cand-c: "...Nc6 (-0.04)"; --fen: "book node"; }
+#s5_engfi_bg2:checked ~ .app { --state-name: "S5 1.c4 e5 2.g3 Nf6 3.Bg2"; --engine-move: "...d5"; --eval: "-0.01"; --cand-a: "...d5 (-0.01)"; --cand-b: "...c6 (-0.02)"; --cand-c: "...Nc6 (-0.03)"; --fen: "book node"; }
+#s5_engfi_nc3:checked ~ .app { --state-name: "S5 1.c4 e5 2.g3 Nf6 3.Nc3"; --engine-move: "...Bb4"; --eval: "+0.01"; --cand-a: "...Bb4 (+0.01)"; --cand-b: "...d5 (0.00)"; --cand-c: "...c6 (-0.01)"; --fen: "book node"; }
 
-#s4_closed_sicilian:checked ~ .app {
-  --state-name: "S4 line end";
-  --turn: "Line finished";
-  --engine-move: "Book terminal";
-  --result: "Reached: Closed Sicilian branch";
-}
+/* Terminal nodes */
+#s6_sicilian_open:checked ~ .app { --state-name: "S6 terminal"; --eval: "0.00"; --result: "Reached Open Sicilian: ...cxd4 structure"; }
+#s6_sicilian_moscow:checked ~ .app { --state-name: "S6 terminal"; --eval: "+0.01"; --result: "Reached Moscow-style Sicilian: ...Bd7"; }
+#s6_open_sicilian_main:checked ~ .app { --state-name: "S6 terminal"; --eval: "0.00"; --result: "Reached Open Sicilian main shell: ...Nf6"; }
+#s6_open_sicilian_alapin:checked ~ .app { --state-name: "S6 terminal"; --eval: "+0.04"; --result: "Reached Alapin structure after ...Nf6"; }
+#s6_closed_sicilian_gp:checked ~ .app { --state-name: "S6 terminal"; --eval: "+0.07"; --result: "Reached Closed Sicilian Grand Prix shell"; }
+#s6_closed_sicilian_rossolimo:checked ~ .app { --state-name: "S6 terminal"; --eval: "+0.02"; --result: "Reached Rossolimo-like structure with ...Nd4"; }
+#s6_qid_nimzo:checked ~ .app { --state-name: "S6 terminal"; --eval: "0.00"; --result: "Reached Nimzo/QID shell with ...Bb4"; }
+#s6_qid_catalan_shell:checked ~ .app { --state-name: "S6 terminal"; --eval: "-0.01"; --result: "Reached Catalan shell with ...Bb4+"; }
+#s6_ki_main:checked ~ .app { --state-name: "S6 terminal"; --eval: "-0.04"; --result: "Reached King's Indian main shell"; }
+#s6_ki_fianchetto:checked ~ .app { --state-name: "S6 terminal"; --eval: "-0.01"; --result: "Reached King's Indian fianchetto shell"; }
+#s6_reti_mainline:checked ~ .app { --state-name: "S6 terminal"; --eval: "0.00"; --result: "Reached Reti/QGD transition shell"; }
+#s6_reti_kia:checked ~ .app { --state-name: "S6 terminal"; --eval: "+0.01"; --result: "Reached Reti KIA-style shell"; }
+#s6_reti_bg2:checked ~ .app { --state-name: "S6 terminal"; --eval: "+0.01"; --result: "Reached Reti Bg2 shell"; }
+#s6_reti_transpose:checked ~ .app { --state-name: "S6 terminal"; --eval: "0.00"; --result: "Reached Reti transpose to d4 shell"; }
+#s6_eng4_symm:checked ~ .app { --state-name: "S6 terminal"; --eval: "0.00"; --result: "Reached English Four Knights symmetrical shell"; }
+#s6_eng4_reversed:checked ~ .app { --state-name: "S6 terminal"; --eval: "-0.02"; --result: "Reached English reversed central shell"; }
+#s6_engfi_main:checked ~ .app { --state-name: "S6 terminal"; --eval: "-0.01"; --result: "Reached English fianchetto main shell"; }
+#s6_engfi_anti:checked ~ .app { --state-name: "S6 terminal"; --eval: "0.00"; --result: "Reached English anti-fianchetto shell"; }
 
-#s4_qid_setup:checked ~ .app {
-  --state-name: "S4 line end";
-  --turn: "Line finished";
-  --engine-move: "Book terminal";
-  --result: "Reached: Queen's Indian / Nimzo-style setup";
-}
-
-#s4_kings_indian_setup:checked ~ .app {
-  --state-name: "S4 line end";
-  --turn: "Line finished";
-  --engine-move: "Book terminal";
-  --result: "Reached: King's Indian setup";
-}
-
-#s4_reti_main:checked ~ .app {
-  --state-name: "S4 line end";
-  --turn: "Line finished";
-  --engine-move: "Book terminal";
-  --result: "Reached: Reti main setup";
-}
-
-#s4_reti_c6:checked ~ .app {
-  --state-name: "S4 line end";
-  --turn: "Line finished";
-  --engine-move: "Book terminal";
-  --result: "Reached: Reti with ...c6 setup";
-}
-
-#s4_english_four_knights:checked ~ .app {
-  --state-name: "S4 line end";
-  --turn: "Line finished";
-  --engine-move: "Book terminal";
-  --result: "Reached: English Four Knights";
-}
-
-#s4_english_fianchetto:checked ~ .app {
-  --state-name: "S4 line end";
-  --turn: "Line finished";
-  --engine-move: "Book terminal";
-  --result: "Reached: English Fianchetto";
-}
-
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .app {
-    margin: 0.8rem;
-    padding: 0.9rem;
+    margin: 0.7rem;
+    padding: 0.85rem;
   }
 
   .move {
     width: 100%;
     text-align: center;
+  }
+
+  .status p {
+    line-height: 1.3;
   }
 }
